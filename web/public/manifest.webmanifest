@@ -1,0 +1,10 @@
+{
+  "name": "Learning Lab",
+  "short_name": "LearningLab",
+  "description": "Gamified PHP, Laravel & SOLID Learning Platform",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff4f4",
+  "theme_color": "#bb0003",
+  "icons": []
+}

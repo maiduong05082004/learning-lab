@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "Learning Lab",
+    "slug": "learning-lab",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "learninglab",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.maiduong.learninglab"
+    },
+    "android": {
+      "package": "com.maiduong.learninglab",
+      "adaptiveIcon": {
+        "backgroundColor": "#bb0003"
+      }
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
