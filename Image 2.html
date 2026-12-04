@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profile - Learning Lab</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface": "#fff4f4",
+              "primary-fixed-dim": "#ff5b48",
+              "tertiary-fixed": "#b2befd",
+              "on-tertiary-fixed": "#162358",
+              "inverse-primary": "#ff5542",
+              "surface-container-low": "#ffeced",
+              "surface-variant": "#ffd2d4",
+              "on-secondary-fixed": "#2b2f63",
+              "on-surface-variant": "#824c51",
+              "outline-variant": "#de9ca1",
+              "surface-container-high": "#ffdadb",
+              "primary-container": "#ff7764",
+              "surface-container-highest": "#ffd2d4",
+              "secondary-fixed": "#ccceff",
+              "tertiary": "#4c5890",
+              "on-background": "#4d2126",
+              "surface-container-lowest": "#ffffff",
+              "inverse-on-surface": "#cc8c91",
+              "surface-dim": "#ffc6ca",
+              "on-primary-fixed": "#000000",
+              "on-error": "#ffefef",
+              "tertiary-fixed-dim": "#a4b0ee",
+              "primary-dim": "#a40002",
+              "on-tertiary-fixed-variant": "#364278",
+              "outline": "#a1676c",
+              "on-tertiary-container": "#2c396e",
+              "error-dim": "#a70138",
+              "on-secondary-fixed-variant": "#484c81",
+              "secondary": "#53578d",
+              "primary-fixed": "#ff7764",
+              "on-error-container": "#510017",
+              "surface-tint": "#bb0003",
+              "on-primary": "#ffefed",
+              "on-primary-container": "#4f0000",
+              "secondary-dim": "#474b80",
+              "tertiary-dim": "#404c83",
+              "tertiary-container": "#b2befd",
+              "on-surface": "#4d2126",
+              "surface-bright": "#fff4f4",
+              "error-container": "#f74b6d",
+              "on-primary-fixed-variant": "#610001",
+              "surface-container": "#ffe1e2",
+              "secondary-container": "#ccceff",
+              "inverse-surface": "#240307",
+              "on-secondary-container": "#3e4377",
+              "on-tertiary": "#f2f1ff",
+              "primary": "#bb0003",
+              "background": "#fff4f4",
+              "on-secondary": "#f3f1ff",
+              "error": "#b41340",
+              "secondary-fixed-dim": "#bbbffd"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #fff4f4;
+            color: #4d2126;
+            font-family: 'Inter', sans-serif;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #bb0003 0%, #ff7764 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-rose-50/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm dark:shadow-none docked full-width top-0 z-50 fixed">
+<div class="flex justify-between items-center w-full px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="Close up portrait of a young professional male developer with a friendly expression in a modern office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMRcCDr_OyvCAXGg8cW5bF5Z5cX0MUFFcT3B85jFMpQPG9x-ityB2AdiJ8QDI8Y3Q8iuETLeaKDsh3zqY04B8kAreylp5BwYT04GyzEosIpCeXYC92DFVdYhrRTflrEqdfH48cRUVrdDjoMNpSMRMI36jMEMrwv9BUDn_QhuI9ZM7lwAxplwEg_k9RfKaJZc66K1lNQOK34aohgjxHisax_VrPEx4MRw0XCrNYfN3uh1WujB_R0IWMN0thkU00bGKSx9CyuBHD_CVC"/>
+</div>
+<h1 class="font-['Plus_Jakarta_Sans'] font-bold text-lg text-red-600 dark:text-red-400">Learning Lab</h1>
+</div>
+<button class="hover:bg-rose-200/50 dark:hover:bg-slate-800 transition-colors p-2 rounded-full active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-rose-900/60 dark:text-slate-400" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<main class="pt-24 px-6 max-w-2xl mx-auto">
+<!-- Profile Hero Section -->
+<section class="relative mb-12">
+<div class="hero-gradient rounded-xl p-8 flex flex-col items-center text-on-primary shadow-2xl overflow-hidden relative">
+<!-- Abstract patterns background -->
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<path d="M0 100 C 20 0 50 0 100 100 Z" fill="currentColor"></path>
+</svg>
+</div>
+<div class="relative w-28 h-28 mb-4">
+<div class="absolute -inset-2 rounded-full border-4 border-dashed border-white/30"></div>
+<img alt="Avatar" class="w-full h-full rounded-full object-cover border-4 border-white shadow-xl relative z-10" data-alt="Professional profile avatar of a male software architect with a slight smile and modern hairstyle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8lE5-Lt9gkdHUe4RxL8EOEq2n2vwEl-krszrYJ7GXbz8zAXJaLX1CXa1rggu5zs1xcbx-gbCaakfDMAV3ymsZ1WwMIDUpV34Vh29P8CEa9qxk_FuScJs-qwHjaBLrW3ijhmP7LkvsRFyl87KQMzwWrRb5O8GrRU-_iKPnuB27WaX1IE7q1P7QERGjQvry99I6MRIHm4CfRiadOkTuh6_ft6J8PpGD4c1lKmtliSt42WJme4jY84EsTo8kAHm1BA7sLv2kKKDbPLgy"/>
+</div>
+<h2 class="font-headline font-extrabold text-2xl tracking-tight mb-1">Laravel Architect</h2>
+<div class="bg-white/20 backdrop-blur-md px-4 py-1 rounded-full flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<span class="font-bold text-sm">Cấp độ 12</span>
+</div>
+</div>
+<!-- Floating Level Progress -->
+<div class="absolute -bottom-6 left-1/2 -translate-x-1/2 w-4/5 glass-card rounded-lg p-4 shadow-lg">
+<div class="flex justify-between items-end mb-2">
+<span class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Kinh nghiệm</span>
+<span class="text-xs font-bold text-primary">2,450 / 3,000 XP</span>
+</div>
+<div class="h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full w-[82%] relative">
+<div class="absolute right-0 top-0 bottom-0 w-2 bg-white/40 blur-[2px]"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Bento Grid -->
+<section class="grid grid-cols-3 gap-4 mb-10 mt-8">
+<div class="bg-surface-container-low rounded-lg p-4 flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-primary mb-1" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="text-2xl font-headline font-black text-on-surface">5</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter leading-none">Streak</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-4 flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-primary mb-1" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+<span class="text-2xl font-headline font-black text-on-surface">12</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter leading-none">Huy chương</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-4 flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-primary mb-1" style="font-variation-settings: 'FILL' 1;">task_alt</span>
+<span class="text-2xl font-headline font-black text-on-surface">450</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter leading-none">Hoàn thành</span>
+</div>
+</section>
+<!-- Functional Menu List -->
+<nav class="space-y-4 mb-12">
+<a class="group flex items-center justify-between p-5 bg-surface-container-low rounded-lg active:scale-[0.98] transition-all cubic-bezier(0.4,0,0.2,1)" href="#">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary">inventory_2</span>
+</div>
+<div>
+<p class="font-bold text-on-surface leading-tight">My Knowledge Vault</p>
+<p class="text-xs text-on-surface-variant">Kho câu hỏi cá nhân</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:translate-x-1 transition-transform">chevron_right</span>
+</a>
+<!-- IMPORTANT ITEM: ADD KNOWLEDGE -->
+<a class="group flex items-center justify-between p-5 bg-primary-container/10 border-2 border-primary-container/20 rounded-lg active:scale-[0.98] transition-all cubic-bezier(0.4,0,0.2,1) relative overflow-hidden" href="#">
+<div class="absolute top-0 right-0">
+<div class="bg-primary text-white text-[10px] font-black px-3 py-1 rounded-bl-lg uppercase tracking-widest">Mục quan trọng</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<p class="font-bold text-primary-dim leading-tight">Bổ sung câu hỏi học tập</p>
+<span class="bg-primary text-white text-[9px] px-1.5 py-0.5 rounded font-black uppercase">NEW</span>
+</div>
+<p class="text-xs text-primary-dim/70">Dán dữ liệu thô để AI xử lý</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">bolt</span>
+</a>
+<a class="group flex items-center justify-between p-5 bg-surface-container-low rounded-lg active:scale-[0.98] transition-all cubic-bezier(0.4,0,0.2,1)" href="#">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary">history</span>
+</div>
+<div>
+<p class="font-bold text-on-surface leading-tight">Lịch sử học tập</p>
+<p class="text-xs text-on-surface-variant">Xem lại quá trình phát triển</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:translate-x-1 transition-transform">chevron_right</span>
+</a>
+<a class="group flex items-center justify-between p-5 bg-surface-container-low rounded-lg active:scale-[0.98] transition-all cubic-bezier(0.4,0,0.2,1)" href="#">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary">manage_accounts</span>
+</div>
+<div>
+<p class="font-bold text-on-surface leading-tight">Cài đặt tài khoản</p>
+<p class="text-xs text-on-surface-variant">Bảo mật và Thông tin cá nhân</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:translate-x-1 transition-transform">chevron_right</span>
+</a>
+</nav>
+<!-- Logout Button -->
+<button class="w-full flex items-center justify-center gap-3 py-5 rounded-lg border-2 border-outline-variant/30 text-outline font-bold hover:bg-white transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined">logout</span>
+<span>Đăng xuất</span>
+</button>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center pt-3 pb-6 px-4 bg-white/90 dark:bg-slate-950/90 backdrop-blur-2xl rounded-t-[3rem] z-50 shadow-[0_-8px_30px_rgb(77,33,38,0.04)] no-border tonal-shift">
+<a class="flex flex-col items-center justify-center text-rose-900/40 dark:text-slate-500 px-5 py-2 hover:text-red-600 dark:hover:text-red-400 active:scale-90 transition-all cubic-bezier(0.4,0,0.2,1)" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-['Inter'] font-medium text-[11px]">Learn</span>
+</a>
+<a class="flex flex-col items-center justify-center text-rose-900/40 dark:text-slate-500 px-5 py-2 hover:text-red-600 dark:hover:text-red-400 active:scale-90 transition-all cubic-bezier(0.4,0,0.2,1)" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-['Inter'] font-medium text-[11px]">Analyze</span>
+</a>
+<a class="flex flex-col items-center justify-center text-rose-900/40 dark:text-slate-500 px-5 py-2 hover:text-red-600 dark:hover:text-red-400 active:scale-90 transition-all cubic-bezier(0.4,0,0.2,1)" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-['Inter'] font-medium text-[11px]">Stats</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 rounded-full px-5 py-2 scale-110 active:scale-90 transition-all cubic-bezier(0.4,0,0.2,1)" href="#">
+<span class="material-symbols-outlined" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-['Inter'] font-medium text-[11px]">Profile</span>
+</a>
+</nav>
+</body></html>

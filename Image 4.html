@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Learning Lab - Data Analyzer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface": "#fff4f4",
+              "primary-fixed-dim": "#ff5b48",
+              "tertiary-fixed": "#b2befd",
+              "on-tertiary-fixed": "#162358",
+              "inverse-primary": "#ff5542",
+              "surface-container-low": "#ffeced",
+              "surface-variant": "#ffd2d4",
+              "on-secondary-fixed": "#2b2f63",
+              "on-surface-variant": "#824c51",
+              "outline-variant": "#de9ca1",
+              "surface-container-high": "#ffdadb",
+              "primary-container": "#ff7764",
+              "surface-container-highest": "#ffd2d4",
+              "secondary-fixed": "#ccceff",
+              "tertiary": "#4c5890",
+              "on-background": "#4d2126",
+              "surface-container-lowest": "#ffffff",
+              "inverse-on-surface": "#cc8c91",
+              "surface-dim": "#ffc6ca",
+              "on-primary-fixed": "#000000",
+              "on-error": "#ffefef",
+              "tertiary-fixed-dim": "#a4b0ee",
+              "primary-dim": "#a40002",
+              "on-tertiary-fixed-variant": "#364278",
+              "outline": "#a1676c",
+              "on-tertiary-container": "#2c396e",
+              "error-dim": "#a70138",
+              "on-secondary-fixed-variant": "#484c81",
+              "secondary": "#53578d",
+              "primary-fixed": "#ff7764",
+              "on-error-container": "#510017",
+              "surface-tint": "#bb0003",
+              "on-primary": "#ffefed",
+              "on-primary-container": "#4f0000",
+              "secondary-dim": "#474b80",
+              "tertiary-dim": "#404c83",
+              "tertiary-container": "#b2befd",
+              "on-surface": "#4d2126",
+              "surface-bright": "#fff4f4",
+              "error-container": "#f74b6d",
+              "on-primary-fixed-variant": "#610001",
+              "surface-container": "#ffe1e2",
+              "secondary-container": "#ccceff",
+              "inverse-surface": "#240307",
+              "on-secondary-container": "#3e4377",
+              "on-tertiary": "#f2f1ff",
+              "primary": "#bb0003",
+              "background": "#fff4f4",
+              "on-secondary": "#f3f1ff",
+              "error": "#b41340",
+              "secondary-fixed-dim": "#bbbffd"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        background-color: #fff4f4;
+        color: #4d2126;
+        font-family: 'Inter', sans-serif;
+      }
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+      .asymmetric-gradient {
+        background: linear-gradient(135deg, #bb0003 0%, #ff7764 100%);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 z-50 w-full bg-rose-50/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm dark:shadow-none docked full-width">
+<div class="flex justify-between items-center w-full px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="User profile photo" class="w-10 h-10 rounded-full border-2 border-primary-container" data-alt="Close-up portrait of a professional developer in a bright modern studio with soft cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnequVyTl4cSD2POi0qrVP0JjY413KApfTlTQ1AzWRsSTOy56KJPfQDXsL1956xaRvBbYP9DCpDUK4MfknIMzoaKV2mF-E23UAT2-IYUGkFkb-LWvjStiwSNMQD_LjOJLmJiDWKrtkKgCWJtQqvX6fWXwFdBhMSLpMe7jQX0xulz_p300Kbw46QhTGeHAUlXuQ_ue61Z5ij-SZ2LYVPzDM9CfarwblyJvsskLOe75P-UWku6G60CevZP0kPjIL9YEkfsnwQxGgJj-L"/>
+<span class="text-xl font-black text-red-700 dark:text-red-500 tracking-tight font-['Plus_Jakarta_Sans']">Learning Lab</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-rose-200/50 dark:hover:bg-slate-800 transition-colors active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined text-rose-900/60 dark:text-slate-400" data-icon="settings">settings</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pt-24 px-6 max-w-5xl mx-auto space-y-12">
+<!-- Hero Section & Input Canvas -->
+<section class="relative">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<div class="lg:col-span-5 space-y-6">
+<h1 class="font-headline font-extrabold text-5xl lg:text-6xl text-on-surface leading-tight tracking-tight">
+                        Tạo câu hỏi từ <span class="text-primary">dữ liệu</span> của bạn
+                    </h1>
+<p class="text-lg text-on-surface-variant font-medium leading-relaxed">
+                        Dán nội dung về PHP, Laravel hoặc SOLID vào đây để AI tự động tạo câu hỏi ôn tập. Biến kiến thức thô thành lộ trình ghi nhớ thông minh.
+                    </p>
+<div class="hidden lg:block p-6 rounded-xl bg-surface-container-low border-l-4 border-primary">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="lightbulb">lightbulb</span>
+<p class="text-sm font-medium text-on-surface-variant">Thử dán một đoạn code Laravel Controller để xem AI phân tích logic nghiệp vụ của bạn.</p>
+</div>
+</div>
+</div>
+<div class="lg:col-span-7">
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_20px_40px_rgba(77,33,38,0.06)] border border-outline-variant/20">
+<label class="block text-sm font-bold text-on-surface mb-4 uppercase tracking-widest" for="data-input">Nội dung phân tích</label>
+<textarea class="w-full bg-surface-container-low rounded-lg p-6 font-mono text-sm border-none focus:ring-2 focus:ring-primary-container transition-all resize-none text-on-surface" id="data-input" placeholder="Ví dụ: SOLID là gì... hoặc Các tính chất của PHP..." rows="8"></textarea>
+<div class="mt-6 flex justify-end">
+<button class="asymmetric-gradient text-on-primary px-8 py-4 rounded-full font-bold text-lg flex items-center gap-3 shadow-lg hover:scale-105 active:scale-95 transition-all duration-300">
+<span>Phân tích &amp; Tạo câu hỏi</span>
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Preview Section -->
+<section class="space-y-8">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="visibility">visibility</span>
+</div>
+<h2 class="font-headline font-bold text-2xl text-on-surface">Bản xem trước câu hỏi</h2>
+</div>
+<span class="px-4 py-1 rounded-full bg-surface-container text-on-surface-variant text-xs font-bold uppercase tracking-wider">3 câu hỏi mới</span>
+</div>
+<!-- Bento Grid for Flashcards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card 1: SOLID -->
+<div class="group bg-surface-container-low rounded-lg p-8 space-y-6 hover:bg-surface-container transition-all duration-300 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl" data-icon="architecture">architecture</span>
+</div>
+<div class="space-y-2">
+<span class="text-xs font-bold text-primary uppercase tracking-widest">SOLID Principles</span>
+<h3 class="font-headline font-bold text-xl leading-snug">Chữ 'S' trong SOLID đại diện cho nguyên lý nào và ý nghĩa của nó?</h3>
+</div>
+<div class="p-4 rounded-md bg-surface-container-lowest border border-outline-variant/10">
+<p class="text-sm text-on-surface-variant italic">Gợi ý: Liên quan đến trách nhiệm của một Class.</p>
+</div>
+<button class="w-full py-3 rounded-full bg-white text-primary font-bold border border-primary/20 hover:bg-primary hover:text-white transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="bookmark">bookmark</span>
+                        Lưu vào kho
+                    </button>
+</div>
+<!-- Card 2: PHP Properties -->
+<div class="group bg-surface-container-low rounded-lg p-8 space-y-6 hover:bg-surface-container transition-all duration-300 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl" data-icon="code">code</span>
+</div>
+<div class="space-y-2">
+<span class="text-xs font-bold text-primary uppercase tracking-widest">PHP Basics</span>
+<h3 class="font-headline font-bold text-xl leading-snug">Giải thích sự khác biệt giữa public, protected và private trong PHP?</h3>
+</div>
+<div class="p-4 rounded-md bg-surface-container-lowest border border-outline-variant/10">
+<p class="text-sm text-on-surface-variant italic">Gợi ý: Phạm vi truy cập của thuộc tính và phương thức.</p>
+</div>
+<button class="w-full py-3 rounded-full bg-white text-primary font-bold border border-primary/20 hover:bg-primary hover:text-white transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="bookmark">bookmark</span>
+                        Lưu vào kho
+                    </button>
+</div>
+<!-- Card 3: Laravel Dependency Injection -->
+<div class="group bg-surface-container-low rounded-lg p-8 space-y-6 hover:bg-surface-container transition-all duration-300 relative overflow-hidden lg:col-span-1">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl" data-icon="hub">hub</span>
+</div>
+<div class="space-y-2">
+<span class="text-xs font-bold text-primary uppercase tracking-widest">Laravel Advanced</span>
+<h3 class="font-headline font-bold text-xl leading-snug">Làm thế nào Service Container trong Laravel hỗ trợ Dependency Injection?</h3>
+</div>
+<div class="p-4 rounded-md bg-surface-container-lowest border border-outline-variant/10">
+<p class="text-sm text-on-surface-variant italic">Gợi ý: Tự động resolve dependencies qua constructor.</p>
+</div>
+<button class="w-full py-3 rounded-full bg-white text-primary font-bold border border-primary/20 hover:bg-primary hover:text-white transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="bookmark">bookmark</span>
+                        Lưu vào kho
+                    </button>
+</div>
+</div>
+</section>
+<!-- Stats Backdrop Decoration -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-8 py-12">
+<div class="bg-primary/5 rounded-xl p-8 flex items-center gap-6">
+<div class="w-16 h-16 rounded-lg asymmetric-gradient flex items-center justify-center text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-3xl" data-icon="query_stats">query_stats</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-xl">Độ chính xác AI</h4>
+<p class="text-on-surface-variant">Phân tích đạt độ chính xác 98.4% cho các tài liệu kỹ thuật PHP/Laravel.</p>
+</div>
+</div>
+<div class="bg-secondary/5 rounded-xl p-8 flex items-center gap-6">
+<div class="w-16 h-16 rounded-lg bg-secondary flex items-center justify-center text-white shadow-lg shadow-secondary/20">
+<span class="material-symbols-outlined text-3xl" data-icon="history_edu">history_edu</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-xl">Tổng câu hỏi</h4>
+<p class="text-on-surface-variant">Bạn đã tạo 1,240 câu hỏi từ 45 nguồn dữ liệu khác nhau.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center pt-3 pb-6 px-4 bg-white/90 dark:bg-slate-950/90 backdrop-blur-2xl shadow-[0_-8px_30px_rgb(77,33,38,0.04)] z-50 rounded-t-[3rem]">
+<a class="flex flex-col items-center justify-center text-rose-900/40 dark:text-slate-500 px-5 py-2 hover:text-red-600 dark:hover:text-red-400 active:scale-90 transition-all cubic-bezier(0.4,0,0.2,1)" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-['Inter'] font-medium text-[11px] mt-1">Learn</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 rounded-full px-5 py-2 scale-110 active:scale-90 transition-all cubic-bezier(0.4,0,0.2,1)" href="#">
+<span class="material-symbols-outlined" data-icon="psychology" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span class="font-['Inter'] font-medium text-[11px] mt-1">Analyze</span>
+</a>
+<a class="flex flex-col items-center justify-center text-rose-900/40 dark:text-slate-500 px-5 py-2 hover:text-red-600 dark:hover:text-red-400 active:scale-90 transition-all cubic-bezier(0.4,0,0.2,1)" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-['Inter'] font-medium text-[11px] mt-1">Stats</span>
+</a>
+<a class="flex flex-col items-center justify-center text-rose-900/40 dark:text-slate-500 px-5 py-2 hover:text-red-600 dark:hover:text-red-400 active:scale-90 transition-all cubic-bezier(0.4,0,0.2,1)" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-['Inter'] font-medium text-[11px] mt-1">Profile</span>
+</a>
+</nav>
+</body></html>
