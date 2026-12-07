@@ -39,6 +39,12 @@
           "backgroundColor": "#fff4f4"
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "9a068093-f8d1-426c-a57c-ae8973c522be"
+      }
+    },
+    "owner": "duongkhongkich"
   }
 }
