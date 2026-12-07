@@ -1,14 +1,24 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { api } from "../api/client";
 import type { UserProfile } from "../types";
 
 interface UpgradeGuestCardProps {
   onUpgraded: (token: string, user: UserProfile) => void;
+  openSignal?: number;
 }
 
 /** Shown to guests: turns the guest into a real account in place, so no progress is lost. */
-export const UpgradeGuestCard: React.FC<UpgradeGuestCardProps> = ({ onUpgraded }) => {
+export const UpgradeGuestCard: React.FC<UpgradeGuestCardProps> = ({
+  onUpgraded,
+  openSignal = 0,
+}) => {
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (openSignal > 0) {
+      setOpen(true);
+    }
+  }, [openSignal]);
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

@@ -18,6 +18,10 @@
 
 .material-symbols-outlined {
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  /* Until the icon font loads (display=swap) the ligature name shows as text: keep it to one icon's width. */
+  width: 1em;
+  overflow: hidden;
+  flex-shrink: 0;
 }
 
 .material-symbols-filled {

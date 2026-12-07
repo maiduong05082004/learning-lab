@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "../api/client";
 import type { QuestionItem, StudySessionRecord, UserProfile } from "../types";
 
@@ -8,7 +8,7 @@ interface BackHeaderProps {
   onBack: () => void;
 }
 
-const BackHeader: React.FC<BackHeaderProps> = ({ title, subtitle, onBack }) => (
+export const BackHeader: React.FC<BackHeaderProps> = ({ title, subtitle, onBack }) => (
   <div className="flex items-center gap-3">
     <button
       type="button"
@@ -402,7 +402,7 @@ export const SettingsView: React.FC<{
             </p>
           </div>
           <a
-            href="/privacy.html"
+            href={`${import.meta.env.BASE_URL}privacy.html`}
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm font-bold text-primary hover:underline shrink-0"
@@ -487,41 +487,54 @@ export const SettingsView: React.FC<{
 
 export const AuthView: React.FC<{
   onAuthenticated: (token: string, user: UserProfile) => void;
-  onCancel?: () => void;
-  /** Signed in as a guest: "register" upgrades that guest in place so its progress is kept. */
-  upgradeGuest?: boolean;
-}> = ({ onAuthenticated, onCancel, upgradeGuest = false }) => {
+}> = ({ onAuthenticated }) => {
   const [isRegister, setIsRegister] = useState(false);
   const [email, setEmail] = useState("");
   const [username, setUsername] = useState("");
   const [title, setTitle] = useState("Laravel Architect");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  // One request at a time for the whole form. A ref, not state: two clicks in one frame both see the old state.
+  const busyRef = useRef(false);
+  const [busy, setBusy] = useState<"submit" | "demo" | null>(null);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const exclusive = async (kind: "submit" | "demo", action: () => Promise<void>) => {
+    if (busyRef.current) return;
+    busyRef.current = true;
+    setBusy(kind);
+    try {
+      await action();
+    } finally {
+      busyRef.current = false;
+      setBusy(null);
+    }
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setError("");
-    try {
-      const res = !isRegister
-        ? await api.login(email, password)
-        : upgradeGuest
-          ? await api.upgradeGuest({ email, username, password, title: title.trim().length >= 2 ? title : undefined })
+    return exclusive("submit", async () => {
+      setError("");
+      try {
+        const res = !isRegister
+          ? await api.login(email, password)
           : await api.register({ email, username, password, title });
-      onAuthenticated(res.access_token, res.user);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Đăng nhập thất bại");
-    }
+        onAuthenticated(res.access_token, res.user);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Đăng nhập thất bại");
+      }
+    });
   };
 
-  const handleDemo = async () => {
-    setError("");
-    try {
-      const res = await api.guestLogin();
-      onAuthenticated(res.access_token, res.user);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Không thể tạo tài khoản khách");
-    }
-  };
+  const handleDemo = () =>
+    exclusive("demo", async () => {
+      setError("");
+      try {
+        const res = await api.guestLogin();
+        onAuthenticated(res.access_token, res.user);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Không thể tạo tài khoản khách");
+      }
+    });
 
   return (
     <div className="max-w-md mx-auto bg-surface-lowest dark:bg-slate-800 rounded-[2rem] p-8 craft-shadow space-y-6">
@@ -530,11 +543,7 @@ export const AuthView: React.FC<{
           {isRegister ? "Tạo tài khoản Learning Lab" : "Đăng nhập Learning Lab"}
         </h2>
         <p className="text-xs text-on-surface-variant dark:text-slate-400">
-          {!upgradeGuest
-            ? "Đồng bộ tiến độ học tập trên Web, Android và iOS"
-            : isRegister
-              ? "Tiến độ của tài khoản khách hiện tại sẽ được giữ lại."
-              : "Đăng nhập tài khoản khác sẽ rời tài khoản khách hiện tại."}
+          Đồng bộ tiến độ học tập trên Web, Android và iOS
         </p>
       </div>
 
@@ -577,9 +586,10 @@ export const AuthView: React.FC<{
         {error && <p className="text-xs font-bold text-primary">{error}</p>}
         <button
           type="submit"
-          className="w-full py-3.5 rounded-full hero-gradient text-white font-bold shadow-lg"
+          disabled={busy !== null}
+          className="w-full py-3.5 rounded-full hero-gradient text-white font-bold shadow-lg disabled:opacity-60"
         >
-          {isRegister ? "Đăng ký & Bắt đầu học" : "Đăng nhập"}
+          {busy === "submit" ? "Đang xử lý..." : isRegister ? "Đăng ký & Bắt đầu học" : "Đăng nhập"}
         </button>
       </form>
 
@@ -587,26 +597,19 @@ export const AuthView: React.FC<{
         <button
           type="button"
           onClick={() => void handleDemo()}
-          className="w-full py-3 rounded-full bg-secondary-container text-on-secondary-container font-bold text-sm"
+          disabled={busy !== null}
+          className="w-full py-3 rounded-full bg-secondary-container text-on-secondary-container font-bold text-sm disabled:opacity-60"
         >
-          Dùng thử không cần đăng ký
+          {busy === "demo" ? "Đang tạo tài khoản khách..." : "Dùng thử không cần đăng ký"}
         </button>
         <button
           type="button"
           onClick={() => setIsRegister((v) => !v)}
-          className="w-full text-xs font-bold text-on-surface-variant dark:text-slate-300 py-1"
+          disabled={busy !== null}
+          className="w-full text-xs font-bold text-on-surface-variant dark:text-slate-300 py-1 disabled:opacity-60"
         >
           {isRegister ? "Đã có tài khoản? Đăng nhập" : "Chưa có tài khoản? Đăng ký mới"}
         </button>
-        {onCancel && (
-          <button
-            type="button"
-            onClick={onCancel}
-            className="w-full text-xs text-outline py-1"
-          >
-            Quay lại
-          </button>
-        )}
       </div>
     </div>
   );

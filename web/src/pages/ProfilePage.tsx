@@ -1,6 +1,27 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import type { ProfileSubView, UserProfile } from "../types";
 import { UpgradeGuestCard } from "../components/UpgradeGuestCard";
+
+function getSignOutPromptConfig(isGuest: boolean) {
+  if (isGuest) {
+    return {
+      title: "Tài khoản khách chưa lưu, đăng xuất sẽ mất tiến độ",
+      message:
+        "Bạn đang dùng tài khoản khách. Nếu đăng xuất hoặc đổi tài khoản ngay bây giờ, toàn bộ XP, chuỗi ngày học và câu hỏi đã tạo sẽ không thể khôi phục. Tài khoản khách sẽ bị xoá khỏi máy chủ.",
+      keepProgressLabel: "Tạo tài khoản để giữ",
+      confirmLabel: "Vẫn đăng xuất",
+      cancelLabel: "Huỷ",
+    };
+  }
+  return {
+    title: "Đăng xuất / Đổi tài khoản?",
+    message:
+      "Phiên đăng nhập hiện tại sẽ kết thúc. Bạn có thể đăng nhập lại bất cứ lúc nào bằng email và mật khẩu.",
+    keepProgressLabel: undefined,
+    confirmLabel: "Đăng xuất",
+    cancelLabel: "Huỷ",
+  };
+}
 
 interface ProfilePageProps {
   user: UserProfile;
@@ -17,6 +38,34 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
   onLogout,
   onUpgraded,
 }) => {
+  const upgradeCardRef = useRef<HTMLDivElement>(null);
+  const [upgradeOpenSignal, setUpgradeOpenSignal] = useState(0);
+  const [showSignOutPrompt, setShowSignOutPrompt] = useState(false);
+
+  const promptConfig = getSignOutPromptConfig(user.is_guest);
+
+  useEffect(() => {
+    if (!showSignOutPrompt) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setShowSignOutPrompt(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [showSignOutPrompt]);
+
+  const handleKeepProgress = () => {
+    setShowSignOutPrompt(false);
+    setUpgradeOpenSignal((n) => n + 1);
+    requestAnimationFrame(() => {
+      upgradeCardRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  };
+
+  const handleConfirmLogout = () => {
+    setShowSignOutPrompt(false);
+    onLogout();
+  };
+
   const initials =
     user.username
       .split(" ")
@@ -71,7 +120,11 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
         </div>
       </section>
 
-      {user.is_guest && <UpgradeGuestCard onUpgraded={onUpgraded} />}
+      {user.is_guest && (
+        <div ref={upgradeCardRef}>
+          <UpgradeGuestCard onUpgraded={onUpgraded} openSignal={upgradeOpenSignal} />
+        </div>
+      )}
 
       {/* Stats Bento Grid */}
       <section className="grid grid-cols-3 gap-4 pt-2">
@@ -114,6 +167,27 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
               </p>
               <p className="text-xs text-on-surface-variant dark:text-slate-400">
                 Kho câu hỏi cá nhân
+              </p>
+            </div>
+          </div>
+          <span className="material-symbols-outlined text-outline-variant group-hover:translate-x-1 transition-transform">
+            chevron_right
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onOpenSubView("library")}
+          className="w-full text-left group flex items-center justify-between p-5 bg-surface-low dark:bg-slate-800 rounded-2xl active:scale-[0.98] transition-all"
+        >
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 rounded-full bg-white dark:bg-slate-900 flex items-center justify-center shadow-sm">
+              <span className="material-symbols-outlined text-primary">library_books</span>
+            </div>
+            <div>
+              <p className="font-bold text-on-surface dark:text-white leading-tight">Thư viện câu hỏi</p>
+              <p className="text-xs text-on-surface-variant dark:text-slate-400">
+                Gói câu hỏi soạn sẵn theo chủ đề, thêm vào Vault để học ngay
               </p>
             </div>
           </div>
@@ -208,12 +282,79 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
       {/* Switch / Logout Button */}
       <button
         type="button"
-        onClick={onLogout}
+        onClick={() => setShowSignOutPrompt(true)}
         className="w-full flex items-center justify-center gap-3 py-4 rounded-2xl bg-surface-low dark:bg-slate-800 text-outline dark:text-slate-300 font-bold hover:bg-white dark:hover:bg-slate-700 transition-colors active:scale-95"
       >
         <span className="material-symbols-outlined">logout</span>
         <span>Đăng xuất / Đổi tài khoản</span>
       </button>
+
+      {showSignOutPrompt && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="signout-prompt-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowSignOutPrompt(false);
+          }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+        >
+          <div className="w-full max-w-md rounded-3xl bg-surface-lowest dark:bg-slate-800 p-6 craft-shadow space-y-4">
+            <h3
+              id="signout-prompt-title"
+              className="font-headline font-extrabold text-lg text-primary"
+            >
+              {promptConfig.title}
+            </h3>
+            <p className="text-sm text-on-surface-variant dark:text-slate-300 leading-relaxed">
+              {promptConfig.message}
+            </p>
+
+            {promptConfig.keepProgressLabel ? (
+              <div className="space-y-2.5 pt-1">
+                <button
+                  type="button"
+                  onClick={handleKeepProgress}
+                  className="w-full py-3 rounded-full hero-gradient text-white font-bold text-sm shadow-lg"
+                >
+                  {promptConfig.keepProgressLabel}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleConfirmLogout}
+                  className="w-full py-3 rounded-full border-2 border-primary text-primary font-bold text-sm"
+                >
+                  {promptConfig.confirmLabel}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowSignOutPrompt(false)}
+                  className="w-full py-2 text-xs font-bold text-outline"
+                >
+                  {promptConfig.cancelLabel}
+                </button>
+              </div>
+            ) : (
+              <div className="flex gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setShowSignOutPrompt(false)}
+                  className="flex-1 py-3 rounded-full bg-surface-low dark:bg-slate-700 text-on-surface dark:text-white font-bold text-sm"
+                >
+                  {promptConfig.cancelLabel}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleConfirmLogout}
+                  className="flex-1 py-3 rounded-full bg-primary text-white font-bold text-sm"
+                >
+                  {promptConfig.confirmLabel}
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

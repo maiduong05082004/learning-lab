@@ -1,10 +1,17 @@
-import React, { useCallback, useEffect, useState } from "react";
-import { api } from "../api/client";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { ApiError, api } from "../api/client";
+import { SessionSummary } from "../components/SessionSummary";
+import { StudyCard } from "../components/StudyCard";
+import { createGradeLock } from "../learn/gradeLock";
+import { goalProgress, summarizeSession, type GoalProgress, type SessionAnswer } from "../learn/sessionSummary";
+import { RATING_KEYS, claimShortcutKey, isFlipKey, isNextKey, optionIndexForKey } from "../learn/shortcuts";
 import type { QuestionItem, StudyAnswerResponse } from "../types";
 
 interface LearnPageProps {
   onStudyProgress: () => void;
   onGoAnalyze: () => void;
+  /** Opens Profile → Thư viện câu hỏi; the empty Learn screen offers it before the AI analyzer. */
+  onOpenLibrary?: () => void;
 }
 
 const CATEGORIES = [
@@ -17,7 +24,7 @@ const CATEGORIES = [
   "Custom Notes",
 ];
 
-export const LearnPage: React.FC<LearnPageProps> = ({ onStudyProgress, onGoAnalyze }) => {
+export const LearnPage: React.FC<LearnPageProps> = ({ onStudyProgress, onGoAnalyze, onOpenLibrary }) => {
   const [studyMode, setStudyMode] = useState<"flashcard" | "quiz">("flashcard");
   const [queueFilter, setQueueFilter] = useState<"due" | "all">("due");
   const [category, setCategory] = useState<string>("All");
@@ -28,16 +35,31 @@ export const LearnPage: React.FC<LearnPageProps> = ({ onStudyProgress, onGoAnaly
   const [showAnswer, setShowAnswer] = useState<boolean>(false);
   const [selectedOpt, setSelectedOpt] = useState<number | null>(null);
   const [lastResult, setLastResult] = useState<StudyAnswerResponse | null>(null);
-  const [sessionStats, setSessionStats] = useState({ total: 0, correct: 0, xp: 0 });
+  const [answers, setAnswers] = useState<SessionAnswer[]>([]);
   const [sessionDone, setSessionDone] = useState<boolean>(false);
+  const [goal, setGoal] = useState<GoalProgress | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [submitting, setSubmitting] = useState<boolean>(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [canSkipCard, setCanSkipCard] = useState<boolean>(false);
+  const [gradeLock] = useState(createGradeLock);
+  // Bumped by every loadQueue: an answer or queue that comes back after the round changed is dropped (review P13 N1).
+  const roundRef = useRef(0);
   const [startedAt, setStartedAt] = useState<number>(() => Date.now());
+  const [finishedAt, setFinishedAt] = useState<number>(() => Date.now());
 
   const loadQueue = useCallback(async () => {
+    const round = ++roundRef.current;
     setLoading(true);
+    // An answer of the old round may still be on its way: it no longer locks or disables any card (the card is hidden
+    // while the queue loads, and stays usable if loading fails).
+    gradeLock.release();
+    setSubmitting(false);
+    setSubmitError(null);
+    setCanSkipCard(false);
     try {
       const res = await api.getStudyQueue({ mode: queueFilter, category, limit: 10 });
+      if (round !== roundRef.current) return;
       setQueue(res.items);
       setDueCount(res.due_count);
       setIsFallback(res.is_fallback_practice);
@@ -46,12 +68,13 @@ export const LearnPage: React.FC<LearnPageProps> = ({ onStudyProgress, onGoAnaly
       setSelectedOpt(null);
       setLastResult(null);
       setSessionDone(false);
-      setSessionStats({ total: 0, correct: 0, xp: 0 });
+      setAnswers([]);
+      setGoal(null);
       setStartedAt(Date.now());
     } finally {
-      setLoading(false);
+      if (round === roundRef.current) setLoading(false);
     }
-  }, [queueFilter, category]);
+  }, [queueFilter, category, gradeLock]);
 
   useEffect(() => {
     void loadQueue();
@@ -59,53 +82,132 @@ export const LearnPage: React.FC<LearnPageProps> = ({ onStudyProgress, onGoAnaly
 
   const current = queue[index];
 
-  const handleSubmitQuality = async (quality: number, optIdx?: number) => {
-    if (!current || submitting) return;
+  // Callers take gradeLock first: it stops a second click or key press for the same card, even one that lands after
+  // the answer came back but before React re-rendered, while the old key listener is still attached (review P13 M2).
+  const sendAnswer = async (card: QuestionItem, quality: number, optIdx?: number) => {
     setSubmitting(true);
+    setSubmitError(null);
+    setCanSkipCard(false);
+    const round = roundRef.current;
+    let graded = false;
     try {
       const res = await api.submitAnswer({
-        question_id: current.id,
+        question_id: card.id,
         quality,
         selected_option_index: optIdx,
         mode: queueFilter === "due" ? "due_review" : studyMode,
       });
+      // The server counted the answer even if the round has changed since: refresh XP and the due count (review P13 N6).
+      onStudyProgress();
+      if (round !== roundRef.current) return;
+      graded = true;
       setLastResult(res);
       setShowAnswer(true);
-      const nextStats = {
-        total: sessionStats.total + 1,
-        correct: sessionStats.correct + (res.is_correct ? 1 : 0),
-        xp: sessionStats.xp + res.xp_earned,
-      };
-      setSessionStats(nextStats);
-      onStudyProgress();
+      const nextAnswers = [...answers, { question: card, correct: res.is_correct, xp: res.xp_earned }];
+      setAnswers(nextAnswers);
 
-      // Auto record session when finishing last card
+      // Record the session after the last card. Not awaited: the next round must not wait for it to finish.
       if (index + 1 >= queue.length) {
-        const duration = Math.max(5, Math.round((Date.now() - startedAt) / 1000));
-        await api.completeSession({
-          mode: queueFilter === "due" ? "due_review" : studyMode,
-          category,
-          total_questions: nextStats.total,
-          correct_count: nextStats.correct,
-          xp_earned: nextStats.xp,
-          duration_seconds: duration,
-        });
+        const now = Date.now();
+        setFinishedAt(now);
+        const summary = summarizeSession(nextAnswers, 0);
+        api
+          .completeSession({
+            mode: queueFilter === "due" ? "due_review" : studyMode,
+            category,
+            total_questions: summary.total,
+            correct_count: summary.correct,
+            xp_earned: summary.xp,
+            duration_seconds: Math.max(5, Math.round((now - startedAt) / 1000)),
+          })
+          .catch(() => undefined);
+      }
+    } catch (err) {
+      if (round === roundRef.current) {
+        if (optIdx !== undefined) setSelectedOpt(null);
+        if (err instanceof ApiError && err.status === 401) {
+          setSubmitError("Phiên đăng nhập đã hết hạn, hãy tải lại trang");
+          setCanSkipCard(false);
+        } else if (err instanceof ApiError && err.status >= 400 && err.status < 500) {
+          setSubmitError(err.message || "Không gửi được câu trả lời");
+          setCanSkipCard(true);
+        } else {
+          setSubmitError("Không gửi được, thử lại");
+          setCanSkipCard(false);
+        }
       }
     } finally {
-      setSubmitting(false);
+      // A new round has reset the lock and `submitting` when it started.
+      if (round === roundRef.current) {
+        gradeLock.settle(graded);
+        setSubmitting(false);
+      }
     }
   };
 
+  const handleSubmitQuality = (quality: number) => {
+    if (!current || !gradeLock.take()) return;
+    void sendAnswer(current, quality);
+  };
+
+  const chooseOption = (idx: number) => {
+    if (!current || lastResult !== null || !gradeLock.take()) return;
+    setSelectedOpt(idx);
+    void sendAnswer(current, idx === current.correct_index ? 5 : 1, idx);
+  };
+
   const handleNext = () => {
+    setSubmitError(null);
+    setCanSkipCard(false);
     if (index + 1 >= queue.length) {
+      if (lastResult === null) setFinishedAt(Date.now());
       setSessionDone(true);
+      api
+        .getStatsOverview()
+        .then((stats) => setGoal(goalProgress(stats.today_reviews, stats.daily_goal)))
+        .catch(() => setGoal(null));
       return;
     }
+    gradeLock.release();
     setIndex((prev) => prev + 1);
     setShowAnswer(false);
     setSelectedOpt(null);
     setLastResult(null);
   };
+
+  // Keyboard shortcuts for the card being studied; the wrong-card review (WrongCardReview) has its own.
+  // Registered on every screen state so that Space/Enter never presses a clicked header button (claimShortcutKey).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!claimShortcutKey(e) || loading || sessionDone || !current) return;
+      const answered = lastResult !== null;
+      if (studyMode === "quiz" && !answered) {
+        const idx = optionIndexForKey(e.key);
+        if (idx !== null && idx < current.options.length) {
+          e.preventDefault();
+          chooseOption(idx);
+        }
+      } else if (studyMode === "flashcard" && !showAnswer) {
+        if (isFlipKey(e.key)) {
+          e.preventDefault();
+          setShowAnswer(true);
+        }
+      } else if (!answered) {
+        const quality = RATING_KEYS[e.key];
+        if (quality) {
+          e.preventDefault();
+          handleSubmitQuality(quality);
+        }
+      } else if (isNextKey(e.key)) {
+        e.preventDefault();
+        handleNext();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  const sessionXp = answers.reduce((sum, a) => sum + a.xp, 0);
 
   return (
     <div className="space-y-8">
@@ -187,49 +289,34 @@ export const LearnPage: React.FC<LearnPageProps> = ({ onStudyProgress, onGoAnaly
           <span className="material-symbols-outlined text-5xl text-primary">auto_stories</span>
           <h3 className="font-headline font-bold text-xl">Chưa có câu hỏi ở chủ đề này</h3>
           <p className="text-sm text-on-surface-variant dark:text-slate-400">
-            Hãy chuyển sang tab Analyze để AI tạo câu hỏi mới từ ghi chú hoặc code của bạn.
+            Thêm một gói câu hỏi có sẵn, hoặc để AI tạo câu hỏi từ ghi chú hay code của bạn.
           </p>
-          <button
-            type="button"
-            onClick={onGoAnalyze}
-            className="hero-gradient text-white px-6 py-3 rounded-full font-bold shadow-lg"
-          >
-            Tạo câu hỏi bằng AI
-          </button>
-        </div>
-      ) : sessionDone ? (
-        <div className="bg-surface-lowest dark:bg-slate-800 rounded-[2rem] p-8 md:p-10 craft-shadow text-center space-y-6">
-          <div className="w-20 h-20 mx-auto rounded-full hero-gradient flex items-center justify-center text-white shadow-xl">
-            <span className="material-symbols-outlined text-4xl material-symbols-filled">
-              workspace_premium
-            </span>
-          </div>
-          <div>
-            <h3 className="font-headline font-extrabold text-3xl text-on-surface dark:text-white">
-              Hoàn thành phiên ôn tập!
-            </h3>
-            <p className="text-on-surface-variant dark:text-slate-300 mt-2">
-              Bạn đã trả lời đúng {sessionStats.correct}/{sessionStats.total} câu và nhận thêm{" "}
-              <strong className="text-primary">+{sessionStats.xp} XP</strong>.
-            </p>
-          </div>
           <div className="flex justify-center gap-3 flex-wrap">
-            <button
-              type="button"
-              onClick={() => void loadQueue()}
-              className="hero-gradient text-white px-7 py-3.5 rounded-full font-bold shadow-lg hover:scale-[1.02] transition-transform"
-            >
-              Học thêm lượt mới
-            </button>
+            {onOpenLibrary && (
+              <button
+                type="button"
+                onClick={onOpenLibrary}
+                className="hero-gradient text-white px-6 py-3 rounded-full font-bold shadow-lg"
+              >
+                Thêm gói câu hỏi
+              </button>
+            )}
             <button
               type="button"
               onClick={onGoAnalyze}
-              className="bg-secondary-container text-on-secondary-container px-7 py-3.5 rounded-full font-bold"
+              className="bg-secondary-container text-on-secondary-container px-6 py-3 rounded-full font-bold"
             >
-              Nạp thêm kiến thức
+              Tạo câu hỏi bằng AI
             </button>
           </div>
         </div>
+      ) : sessionDone ? (
+        <SessionSummary
+          summary={summarizeSession(answers, (finishedAt - startedAt) / 1000)}
+          goal={goal}
+          onRestart={() => void loadQueue()}
+          onGoAnalyze={onGoAnalyze}
+        />
       ) : (
         <div className="space-y-5">
           {/* Progress Bar ("The Laravel Pulse") */}
@@ -239,7 +326,7 @@ export const LearnPage: React.FC<LearnPageProps> = ({ onStudyProgress, onGoAnaly
                 Câu {index + 1} / {queue.length}
                 {isFallback ? " · Luyện tập tự do" : ""}
               </span>
-              <span className="text-primary">+{sessionStats.xp} XP phiên này</span>
+              <span className="text-primary">+{sessionXp} XP phiên này</span>
             </div>
             <div className="h-2.5 bg-surface-highest dark:bg-slate-700 rounded-full overflow-hidden">
               <div
@@ -251,139 +338,37 @@ export const LearnPage: React.FC<LearnPageProps> = ({ onStudyProgress, onGoAnaly
             </div>
           </div>
 
-          {/* Study Card */}
-          <div className="bg-surface-lowest dark:bg-slate-800 rounded-[2rem] p-6 md:p-8 craft-shadow space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span className="px-3 py-1 rounded-full bg-surface-container text-primary text-xs font-bold uppercase tracking-wider">
-                  {current.category}
-                </span>
-                <span className="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold">
-                  {current.topic_tag}
-                </span>
-              </div>
-              <span className="text-xs font-semibold text-on-surface-variant dark:text-slate-400">
-                Độ khó: {current.difficulty}
-              </span>
+          {submitError && (
+            <div
+              role="alert"
+              className="rounded-2xl bg-rose-100 dark:bg-rose-900/40 text-rose-900 dark:text-rose-200 px-4 py-3 text-sm font-semibold flex flex-wrap items-center justify-center gap-3 text-center"
+            >
+              <span>{submitError}</span>
+              {canSkipCard && (
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  className="px-3 py-1 rounded-full bg-rose-900/10 dark:bg-rose-200/20 hover:bg-rose-900/20 font-bold text-xs underline"
+                >
+                  Sang câu tiếp
+                </button>
+              )}
             </div>
+          )}
 
-            <h3 className="font-headline font-bold text-2xl text-on-surface dark:text-white leading-snug">
-              {current.question}
-            </h3>
-
-            {current.code_snippet && (
-              <pre className="bg-surface-low dark:bg-slate-900 rounded-2xl p-4 overflow-x-auto font-mono text-xs md:text-sm text-on-surface dark:text-indigo-200">
-                <code>{current.code_snippet}</code>
-              </pre>
-            )}
-
-            {current.hint && (
-              <div className="bg-surface-low dark:bg-slate-900/60 rounded-xl p-4 flex items-start gap-3">
-                <span className="material-symbols-outlined text-primary text-lg mt-0.5">
-                  lightbulb
-                </span>
-                <p className="text-sm text-on-surface-variant dark:text-slate-300 italic">
-                  Gợi ý: {current.hint}
-                </p>
-              </div>
-            )}
-
-            {/* Mode: Quiz vs Flashcard */}
-            {studyMode === "quiz" ? (
-              <div className="space-y-3">
-                {current.options.map((opt, idx) => {
-                  const answered = lastResult !== null;
-                  const isCorrectOpt = idx === current.correct_index;
-                  const isChosen = selectedOpt === idx;
-                  let btnStyle =
-                    "bg-surface-low dark:bg-slate-900/60 text-on-surface dark:text-slate-100 hover:bg-surface-container";
-                  if (answered) {
-                    if (isCorrectOpt) {
-                      btnStyle = "bg-emerald-100 dark:bg-emerald-900/40 text-emerald-900 dark:text-emerald-200";
-                    } else if (isChosen) {
-                      btnStyle = "bg-rose-200 dark:bg-rose-900/50 text-rose-900 dark:text-rose-200";
-                    }
-                  }
-                  return (
-                    <button
-                      key={idx}
-                      type="button"
-                      disabled={answered || submitting}
-                      onClick={() => {
-                        setSelectedOpt(idx);
-                        void handleSubmitQuality(idx === current.correct_index ? 5 : 1, idx);
-                      }}
-                      className={`w-full text-left p-4 rounded-2xl font-medium transition-all flex items-center gap-3 ${btnStyle}`}
-                    >
-                      <span className="w-7 h-7 rounded-full bg-white/80 dark:bg-slate-800 text-xs font-extrabold flex items-center justify-center shrink-0">
-                        {String.fromCharCode(65 + idx)}
-                      </span>
-                      <span className="text-sm md:text-base">{opt}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            ) : !showAnswer ? (
-              <button
-                type="button"
-                onClick={() => setShowAnswer(true)}
-                className="w-full py-4 rounded-full hero-gradient text-white font-bold text-base shadow-lg hover:scale-[1.01] transition-transform"
-              >
-                Lật xem đáp án chi tiết
-              </button>
-            ) : null}
-
-            {/* Answer & SM-2 Rating Controls */}
-            {showAnswer && (
-              <div className="space-y-4 pt-2">
-                <div className="bg-surface-container/60 dark:bg-slate-900 rounded-2xl p-5 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-extrabold uppercase tracking-wider text-primary">
-                      Đáp án chuẩn
-                    </span>
-                    {lastResult && (
-                      <span className="text-xs font-bold text-secondary dark:text-indigo-300">
-                        +{lastResult.xp_earned} XP · Ôn lại sau {lastResult.interval_days} ngày
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-sm md:text-base text-on-surface dark:text-slate-100 leading-relaxed">
-                    {current.answer}
-                  </p>
-                </div>
-
-                {lastResult === null ? (
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                    {[
-                      { label: "Quên rồi", sub: "10 phút", q: 1, cls: "bg-rose-100 text-rose-900" },
-                      { label: "Hơi khó", sub: "12 giờ", q: 3, cls: "bg-amber-100 text-amber-900" },
-                      { label: "Nhớ ổn", sub: "1-6 ngày", q: 4, cls: "bg-secondary-container text-on-secondary-container" },
-                      { label: "Quá dễ", sub: "+30 XP", q: 5, cls: "hero-gradient text-white" },
-                    ].map((btn) => (
-                      <button
-                        key={btn.q}
-                        type="button"
-                        disabled={submitting}
-                        onClick={() => void handleSubmitQuality(btn.q)}
-                        className={`p-3 rounded-2xl font-bold text-center transition-transform active:scale-95 ${btn.cls}`}
-                      >
-                        <div className="text-sm">{btn.label}</div>
-                        <div className="text-[11px] opacity-80">{btn.sub}</div>
-                      </button>
-                    ))}
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={handleNext}
-                    className="w-full py-4 rounded-full hero-gradient text-white font-bold text-base shadow-lg hover:scale-[1.01] transition-transform"
-                  >
-                    {index + 1 >= queue.length ? "Xem tổng kết phiên học" : "Câu tiếp theo →"}
-                  </button>
-                )}
-              </div>
-            )}
-          </div>
+          <StudyCard
+            question={current}
+            studyMode={studyMode}
+            showAnswer={showAnswer}
+            selectedOpt={selectedOpt}
+            lastResult={lastResult}
+            submitting={submitting}
+            isLast={index + 1 >= queue.length}
+            onFlip={() => setShowAnswer(true)}
+            onChoose={chooseOption}
+            onRate={handleSubmitQuality}
+            onNext={handleNext}
+          />
         </div>
       )}
     </div>

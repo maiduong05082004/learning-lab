@@ -1,5 +1,5 @@
 export type TabKey = "learn" | "analyze" | "stats" | "profile";
-export type ProfileSubView = "main" | "vault" | "history" | "settings" | "auth";
+export type ProfileSubView = "main" | "vault" | "library" | "history" | "settings";
 
 export interface Badge {
   code: string;
@@ -28,6 +28,8 @@ export interface UserProfile {
   reminder_time: string;
   reminder_enabled: boolean;
   preferred_topics: string[];
+  /** False until the first-run guide is finished or skipped (P12). */
+  onboarded: boolean;
   ai_provider: "builtin" | "gemini" | "openai";
   badges_unlocked: number;
   badges: Badge[];
@@ -128,4 +130,20 @@ export interface StatsOverview {
   weekly_activity: { date: string; label: string; reviews: number; xp: number }[];
   topic_breakdown: { category: string; total: number; mastered: number; due_now: number }[];
   schedule_days: { date: string; label: string; due_count: number }[];
+}
+
+/** A built-in question pack (GET /api/packs). installed_count counts the pack's cards already in the Vault. */
+export interface ContentPack {
+  id: string;
+  title: string;
+  description: string;
+  category: string;
+  question_count: number;
+  installed_count: number;
+}
+
+export interface PackInstallResponse {
+  pack: ContentPack;
+  added: number;
+  unlocked_badges: Badge[];
 }

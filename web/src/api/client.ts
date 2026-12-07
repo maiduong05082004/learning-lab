@@ -1,6 +1,8 @@
 import type {
   AnalyzeResponse,
   AnalyzedCardDraft,
+  ContentPack,
+  PackInstallResponse,
   QuestionItem,
   StatsOverview,
   StudyAnswerResponse,
@@ -37,32 +39,84 @@ export function setStoredToken(token: string | null): void {
   }
 }
 
-async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+const DELETE_ACCOUNT_TIMEOUT_MS = 5000;
+
+type ApiRequestInit = RequestInit & { timeoutMs?: number };
+
+async function request<T>(path: string, init: ApiRequestInit = {}): Promise<T> {
+  const { timeoutMs, ...fetchInit } = init;
   const token = getStoredToken();
-  const headers = new Headers(init.headers);
-  if (!headers.has("Content-Type") && init.body) {
+  const headers = new Headers(fetchInit.headers);
+  if (!headers.has("Content-Type") && fetchInit.body) {
     headers.set("Content-Type", "application/json");
   }
   if (token) {
     headers.set("Authorization", `Bearer ${token}`);
   }
 
-  const res = await fetch(path, { ...init, headers });
-  if (!res.ok) {
-    let detail = `HTTP ${res.status}`;
-    try {
-      const errBody = await res.json();
-      if (typeof errBody?.detail === "string" && errBody.detail) {
-        detail = errBody.detail;
-      } else if (Array.isArray(errBody?.detail) && typeof errBody.detail[0]?.msg === "string") {
-        detail = errBody.detail[0].msg;
+  let controller: AbortController | undefined;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let onCallerAbort: (() => void) | undefined;
+  let timedOut = false;
+  if (timeoutMs !== undefined && timeoutMs > 0) {
+    controller = new AbortController();
+    if (fetchInit.signal) {
+      if (fetchInit.signal.aborted) {
+        controller.abort(fetchInit.signal.reason);
+      } else {
+        onCallerAbort = () => controller?.abort(fetchInit.signal?.reason);
+        fetchInit.signal.addEventListener("abort", onCallerAbort, { once: true });
       }
-    } catch {
-      // ignore non-json error body
     }
-    throw new ApiError(detail, res.status);
+    timer = setTimeout(() => {
+      timedOut = true;
+      controller?.abort();
+    }, timeoutMs);
   }
-  return res.json() as Promise<T>;
+
+  try {
+    const res = await fetch(path, {
+      ...fetchInit,
+      headers,
+      signal: controller ? controller.signal : fetchInit.signal,
+    });
+    if (!res.ok) {
+      let detail = `HTTP ${res.status}`;
+      try {
+        const errBody = await res.json();
+        if (typeof errBody?.detail === "string" && errBody.detail) {
+          detail = errBody.detail;
+        } else if (Array.isArray(errBody?.detail) && typeof errBody.detail[0]?.msg === "string") {
+          detail = errBody.detail[0].msg;
+        }
+      } catch {
+        // ignore non-json error body
+      }
+      throw new ApiError(detail, res.status);
+    }
+    return (await res.json()) as T;
+  } catch (err) {
+    if (err instanceof ApiError) throw err;
+    const errName = typeof err === "object" && err !== null ? (err as { name?: unknown }).name : undefined;
+    const errMsg = typeof err === "object" && err !== null ? (err as { message?: unknown }).message : undefined;
+    if (errName === "AbortError" || errName === "TimeoutError") {
+      if (fetchInit.signal?.aborted && !timedOut) throw err;
+      throw new ApiError("Máy chủ phản hồi quá lâu, vui lòng thử lại.", 0);
+    }
+    if (
+      err instanceof TypeError ||
+      errName === "TypeError" ||
+      (typeof errMsg === "string" && /network|fetch/i.test(errMsg))
+    ) {
+      throw new ApiError("Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.", 0);
+    }
+    throw err;
+  } finally {
+    if (timer !== undefined) clearTimeout(timer);
+    if (onCallerAbort && fetchInit.signal) {
+      fetchInit.signal.removeEventListener("abort", onCallerAbort);
+    }
+  }
 }
 
 export const api = {
@@ -101,6 +155,7 @@ export const api = {
     request<{ deleted: boolean }>("/api/auth/me", {
       method: "DELETE",
       body: JSON.stringify(password ? { password } : {}),
+      timeoutMs: DELETE_ACCOUNT_TIMEOUT_MS,
     }),
 
   listQuestions: (params?: { category?: string; search?: string; due_only?: boolean }) => {
@@ -180,4 +235,9 @@ export const api = {
   getStudyHistory: () => request<{ items: StudySessionRecord[] }>("/api/study/history"),
 
   getStatsOverview: () => request<StatsOverview>("/api/stats/overview"),
+
+  listPacks: () => request<{ items: ContentPack[] }>("/api/packs"),
+
+  installPack: (packId: string) =>
+    request<PackInstallResponse>(`/api/packs/${encodeURIComponent(packId)}/install`, { method: "POST" }),
 };
