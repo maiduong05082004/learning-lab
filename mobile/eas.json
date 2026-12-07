@@ -11,12 +11,20 @@
       },
       "ios": {
         "simulator": true
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://nhomkinhphuonghong.com",
+        "EXPO_PUBLIC_PRIVACY_URL": "https://nhomkinhphuonghong.com/learn/privacy.html"
       }
     },
     "production": {
       "autoIncrement": true,
       "android": {
         "buildType": "app-bundle"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://nhomkinhphuonghong.com",
+        "EXPO_PUBLIC_PRIVACY_URL": "https://nhomkinhphuonghong.com/learn/privacy.html"
       }
     }
   },

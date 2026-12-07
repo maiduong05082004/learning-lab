@@ -11,7 +11,6 @@ import {
 } from "react-native";
 import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
-import { Ionicons } from "@expo/vector-icons";
 import {
   getStoredToken,
   isAuthError,
@@ -21,8 +20,12 @@ import {
 import { useKeyboardVisible } from "./src/hooks/useKeyboardVisible";
 import { resolveBack } from "./src/navigation/backNavigation";
 import { syncDailyReminder } from "./src/notifications/dailyReminder";
+import { guideSignInAction, needsOnboarding } from "./src/onboarding/onboardingPlan";
 import { AnalyzeScreen } from "./src/screens/AnalyzeScreen";
+import { BottomNavBar, TopAppBar } from "./src/screens/AppChrome";
 import { LearnScreen } from "./src/screens/LearnScreen";
+import { LibraryScreen } from "./src/screens/LibraryScreen";
+import { OnboardingScreen } from "./src/screens/OnboardingScreen";
 import { ProfileScreen } from "./src/screens/ProfileScreen";
 import { StatsScreen } from "./src/screens/StatsScreen";
 import {
@@ -33,13 +36,6 @@ import {
 } from "./src/screens/VaultAndSettingsScreens";
 import { DARK_PALETTE, LIGHT_PALETTE, RADII } from "./src/theme/tokens";
 import type { ProfileSubView, TabKey, UserProfile } from "./src/types";
-
-const NAV_TABS: { key: TabKey; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
-  { key: "learn", label: "Learn", icon: "school" },
-  { key: "analyze", label: "Analyze", icon: "sparkles" },
-  { key: "stats", label: "Stats", icon: "bar-chart" },
-  { key: "profile", label: "Profile", icon: "person" },
-];
 
 export default function App() {
   return (
@@ -149,15 +145,44 @@ function LearningLabApp() {
     syncReminder({ enabled: reminderEnabled, time: reminderTime }, true);
   };
 
-  const handleAccountDeleted = useCallback(async () => {
-    await setStoredToken(null);
-    void syncDailyReminder({ enabled: false, time: "", dueCount: 0 }, false).catch(() => undefined);
-    setUser(null);
-    setDueCount(0);
-    setActiveTab("learn");
-    setSubView("main");
-    setSignedOut(true);
-  }, []);
+  const isGuestUser = user?.is_guest ?? false;
+  const handleSignOut = useCallback(
+    async (deleteGuestOnServer = false) => {
+      if (deleteGuestOnServer && isGuestUser) {
+        try {
+          await mobileApi.deleteAccount();
+        } catch {
+          // Best-effort: network/server failure must not block local sign-out; cron cleans up later.
+        }
+      }
+      await setStoredToken(null);
+      void syncDailyReminder({ enabled: false, time: "", dueCount: 0 }, false).catch(() => undefined);
+      reminderPromptedRef.current = false;
+      setUser(null);
+      setDueCount(0);
+      setActiveTab("learn");
+      setSubView("main");
+      setSignedOut(true);
+    },
+    [isGuestUser]
+  );
+
+  // The guide's "Đăng nhập" link: only a guest still in the guide is deleted (same rule as web, review P12b S1).
+  const signInFromGuide = async () => {
+    let me: UserProfile | null = null;
+    try {
+      me = await mobileApi.getMe();
+    } catch (err) {
+      if (!isAuthError(err)) throw err; // offline: the guide shows the error and nothing is deleted
+    }
+    const action = guideSignInAction(me);
+    if (action === "close-guide" && me) {
+      setUser(me);
+      void refreshProfile().catch(() => undefined);
+      return;
+    }
+    await handleSignOut(action === "delete-guest");
+  };
 
   if (loading) {
     return (
@@ -180,10 +205,16 @@ function LearningLabApp() {
         <AuthScreen
           palette={palette}
           onAuthenticated={(token, nextUser) => {
-            void setStoredToken(token);
-            setUser(nextUser);
-            setSignedOut(false);
-            void refreshProfile();
+            void (async () => {
+              await setStoredToken(token);
+              setUser(nextUser);
+              setSignedOut(false);
+              try {
+                await refreshProfile();
+              } catch {
+                // nextUser is already applied; stats will refresh on next focus/action.
+              }
+            })();
           }}
         />
       </SafeAreaView>
@@ -209,6 +240,30 @@ function LearningLabApp() {
     );
   }
 
+  if (needsOnboarding(user)) {
+    return (
+      <SafeAreaView style={[styles.root, { backgroundColor: palette.surface }]}>
+        <StatusBar style={darkMode ? "light" : "dark"} />
+        <OnboardingScreen
+          palette={palette}
+          user={user}
+          onDone={(saved, reminder) => {
+            setUser(saved);
+            setActiveTab("learn");
+            setSubView("main");
+            if (reminder?.enabled) {
+              // Right after the learner picked a time: the moment to ask for notification permission.
+              reminderPromptedRef.current = true;
+              syncReminder(reminder, true);
+            }
+            void refreshProfile().catch(() => undefined);
+          }}
+          onSignIn={signInFromGuide}
+        />
+      </SafeAreaView>
+    );
+  }
+
   return (
     <SafeAreaView
       edges={["top", "left", "right"]}
@@ -216,38 +271,15 @@ function LearningLabApp() {
     >
       <StatusBar style={darkMode ? "light" : "dark"} />
 
-      {/* Top App Bar */}
-      <View style={[styles.topBar, { backgroundColor: palette.surface }]}>
-        <View style={styles.brandRow}>
-          <View style={[styles.brandBadge, { backgroundColor: palette.primary }]}>
-            <Text style={{ color: "#fff", fontWeight: "900", fontSize: 13 }}>LL</Text>
-          </View>
-          <View>
-            <Text style={[styles.brandTitle, { color: palette.primary }]}>Learning Lab</Text>
-            <Text style={{ color: palette.onSurfaceVariant, fontSize: 11 }}>
-              {Platform.OS.toUpperCase()} · PHP & Laravel Craft
-            </Text>
-          </View>
-        </View>
-        <View style={{ flexDirection: "row", gap: 8 }}>
-          <TouchableOpacity onPress={() => setDarkMode((d) => !d)} style={styles.iconBtn}>
-            <Ionicons
-              name={darkMode ? "sunny-outline" : "moon-outline"}
-              size={20}
-              color={palette.onSurfaceVariant}
-            />
-          </TouchableOpacity>
-          <TouchableOpacity
-            onPress={() => {
-              setActiveTab("profile");
-              setSubView("settings");
-            }}
-            style={styles.iconBtn}
-          >
-            <Ionicons name="settings-outline" size={20} color={palette.onSurfaceVariant} />
-          </TouchableOpacity>
-        </View>
-      </View>
+      <TopAppBar
+        palette={palette}
+        darkMode={darkMode}
+        onToggleDarkMode={() => setDarkMode((d) => !d)}
+        onOpenSettings={() => {
+          setActiveTab("profile");
+          setSubView("settings");
+        }}
+      />
 
       {/* Main Content */}
       <View style={{ flex: 1 }}>
@@ -259,6 +291,10 @@ function LearningLabApp() {
               askReminderAfterStudy();
             }}
             onGoAnalyze={() => setActiveTab("analyze")}
+            onOpenLibrary={() => {
+              setActiveTab("profile");
+              setSubView("library");
+            }}
           />
         )}
         {activeTab === "analyze" && (
@@ -279,7 +315,7 @@ function LearningLabApp() {
                 user={user}
                 onOpenSubView={setSubView}
                 onGoAnalyze={() => setActiveTab("analyze")}
-                onLogout={() => setSubView("auth")}
+                onLogout={() => void handleSignOut(true)}
                 onUpgraded={async (token, nextUser) => {
                   await setStoredToken(token);
                   setUser(nextUser);
@@ -291,6 +327,17 @@ function LearningLabApp() {
                 palette={palette}
                 onBack={() => setSubView("main")}
                 onVaultChanged={() => void refreshProfile()}
+              />
+            )}
+            {subView === "library" && (
+              <LibraryScreen
+                palette={palette}
+                onBack={() => setSubView("main")}
+                onVaultChanged={() => void refreshProfile()}
+                onGoLearn={() => {
+                  setSubView("main");
+                  setActiveTab("learn");
+                }}
               />
             )}
             {subView === "history" && (
@@ -310,125 +357,30 @@ function LearningLabApp() {
                     true
                   );
                 }}
-                onAccountDeleted={() => void handleAccountDeleted()}
-              />
-            )}
-            {subView === "auth" && (
-              <AuthScreen
-                palette={palette}
-                upgradeGuest={user.is_guest}
-                onCancel={() => setSubView("main")}
-                onAuthenticated={(token, nextUser) => {
-                  void setStoredToken(token);
-                  setUser(nextUser);
-                  setSubView("main");
-                  void refreshProfile();
-                }}
+                onAccountDeleted={() => void handleSignOut(false)}
               />
             )}
           </>
         )}
       </View>
 
-      {/* Bottom Tab Bar: hidden while typing so it never sits on top of the focused input */}
-      <View
-        style={[
-          styles.bottomNav,
-          { backgroundColor: palette.glassBg, paddingBottom: 16 + insets.bottom },
-          keyboardVisible && styles.hidden,
-        ]}
-      >
-        {NAV_TABS.map((tab) => {
-          const active = activeTab === tab.key;
-          return (
-            <TouchableOpacity
-              key={tab.key}
-              onPress={() => {
-                setActiveTab(tab.key);
-                if (tab.key === "profile") setSubView("main");
-              }}
-              style={[
-                styles.navBtn,
-                active && { backgroundColor: palette.surfaceContainer },
-              ]}
-            >
-              <Ionicons
-                name={tab.icon}
-                size={20}
-                color={active ? palette.primary : palette.outline}
-              />
-              <Text
-                style={{
-                  color: active ? palette.primary : palette.outline,
-                  fontSize: 11,
-                  fontWeight: active ? "800" : "600",
-                }}
-              >
-                {tab.label}
-              </Text>
-              {tab.key === "learn" && dueCount > 0 && (
-                <View style={[styles.dueBadge, { backgroundColor: palette.primary }]}>
-                  <Text style={{ color: "#fff", fontSize: 9, fontWeight: "900" }}>{dueCount}</Text>
-                </View>
-              )}
-            </TouchableOpacity>
-          );
-        })}
-      </View>
+      <BottomNavBar
+        palette={palette}
+        activeTab={activeTab}
+        dueCount={dueCount}
+        bottomInset={insets.bottom}
+        hidden={keyboardVisible}
+        onSelectTab={(tab) => {
+          setActiveTab(tab);
+          if (tab === "profile") setSubView("main");
+        }}
+      />
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
-  hidden: { display: "none" },
   centered: { flex: 1, justifyContent: "center", alignItems: "center" },
   retryBtn: { paddingHorizontal: 24, paddingVertical: 12, borderRadius: RADII.full },
-  topBar: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    paddingHorizontal: 18,
-    paddingVertical: 12,
-  },
-  brandRow: { flexDirection: "row", alignItems: "center", gap: 10 },
-  brandBadge: { width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center" },
-  brandTitle: { fontSize: 17, fontWeight: "800" },
-  iconBtn: { padding: 8 },
-  bottomNav: {
-    position: "absolute",
-    left: 0,
-    right: 0,
-    bottom: 0,
-    flexDirection: "row",
-    justifyContent: "space-around",
-    paddingTop: 10,
-    paddingHorizontal: 12,
-    borderTopLeftRadius: 32,
-    borderTopRightRadius: 32,
-    shadowColor: "#4d2126",
-    shadowOpacity: 0.08,
-    shadowRadius: 18,
-    shadowOffset: { width: 0, height: -4 },
-    elevation: 10,
-  },
-  navBtn: {
-    alignItems: "center",
-    justifyContent: "center",
-    paddingHorizontal: 16,
-    paddingVertical: 7,
-    borderRadius: RADII.full,
-    gap: 2,
-  },
-  dueBadge: {
-    position: "absolute",
-    top: 2,
-    right: 6,
-    minWidth: 16,
-    height: 16,
-    borderRadius: 8,
-    paddingHorizontal: 4,
-    alignItems: "center",
-    justifyContent: "center",
-  },
 });

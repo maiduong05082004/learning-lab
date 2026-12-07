@@ -4,17 +4,20 @@ import { Platform } from "react-native";
 import type {
   AnalyzeResponse,
   AnalyzedCardDraft,
+  ContentPack,
+  PackInstallResponse,
   QuestionItem,
   StatsOverview,
   StudyAnswerResponse,
   StudySessionRecord,
   UserProfile,
 } from "../types";
+import { releaseApiUrl } from "./releaseApiUrl";
 import { readToken, writeToken } from "./tokenStorage";
 
 const API_URL_KEY = "learning_lab_api_url";
 
-/** Server URL baked in at build time (EAS profile env). Release builds use only this. */
+/** Server URL baked in at build time (EAS profile env). Release builds use only this, over HTTPS only. */
 const BUILD_API_URL = (process.env.EXPO_PUBLIC_API_URL ?? "").replace(/\/+$/, "");
 
 /** Only development builds let the user point the app at another server (LAN IP, emulator). */
@@ -58,12 +61,7 @@ let cachedToken: string | null = null;
 
 export async function getApiBaseUrl(): Promise<string> {
   if (cachedBaseUrl) return cachedBaseUrl;
-  if (!canEditApiUrl) {
-    if (!BUILD_API_URL) {
-      throw new Error("Bản build thiếu EXPO_PUBLIC_API_URL: không biết địa chỉ server.");
-    }
-    return BUILD_API_URL;
-  }
+  if (!canEditApiUrl) return releaseApiUrl(BUILD_API_URL);
   const saved = await AsyncStorage.getItem(API_URL_KEY);
   cachedBaseUrl = (saved || inferDefaultApiUrl()).replace(/\/+$/, "");
   return cachedBaseUrl;
@@ -88,35 +86,87 @@ export async function setStoredToken(token: string | null): Promise<void> {
   await writeToken(token);
 }
 
-async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+const DELETE_ACCOUNT_TIMEOUT_MS = 5000;
+
+type ApiRequestInit = RequestInit & { timeoutMs?: number };
+
+async function request<T>(path: string, init: ApiRequestInit = {}): Promise<T> {
+  const { timeoutMs, ...fetchInit } = init;
   const [baseUrl, token] = await Promise.all([getApiBaseUrl(), getStoredToken()]);
   const headers: Record<string, string> = {
-    ...(init.headers as Record<string, string> | undefined),
+    ...(fetchInit.headers as Record<string, string> | undefined),
   };
-  if (init.body && !headers["Content-Type"]) {
+  if (fetchInit.body && !headers["Content-Type"]) {
     headers["Content-Type"] = "application/json";
   }
   if (token) {
     headers["Authorization"] = `Bearer ${token}`;
   }
 
-  const res = await fetch(`${baseUrl}${path}`, { ...init, headers });
-  if (!res.ok) {
-    let detail = `HTTP ${res.status}`;
-    try {
-      const errBody = await res.json();
-      if (typeof errBody.detail === "string") {
-        detail = errBody.detail;
-      } else if (Array.isArray(errBody.detail) && typeof errBody.detail[0]?.msg === "string") {
-        // FastAPI 422: list of validation errors; show the first one
-        detail = errBody.detail[0].msg;
+  let controller: AbortController | undefined;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let onCallerAbort: (() => void) | undefined;
+  let timedOut = false;
+  if (timeoutMs !== undefined && timeoutMs > 0) {
+    controller = new AbortController();
+    if (fetchInit.signal) {
+      if (fetchInit.signal.aborted) {
+        controller.abort(fetchInit.signal.reason);
+      } else {
+        onCallerAbort = () => controller?.abort(fetchInit.signal?.reason);
+        fetchInit.signal.addEventListener("abort", onCallerAbort, { once: true });
       }
-    } catch {
-      // non-JSON error body: keep the HTTP status as the message
     }
-    throw new ApiError(detail, res.status);
+    timer = setTimeout(() => {
+      timedOut = true;
+      controller?.abort();
+    }, timeoutMs);
   }
-  return res.json() as Promise<T>;
+
+  try {
+    const res = await fetch(`${baseUrl}${path}`, {
+      ...fetchInit,
+      headers,
+      signal: controller ? controller.signal : fetchInit.signal,
+    });
+    if (!res.ok) {
+      let detail = `HTTP ${res.status}`;
+      try {
+        const errBody = await res.json();
+        if (typeof errBody.detail === "string") {
+          detail = errBody.detail;
+        } else if (Array.isArray(errBody.detail) && typeof errBody.detail[0]?.msg === "string") {
+          // FastAPI 422: list of validation errors; show the first one
+          detail = errBody.detail[0].msg;
+        }
+      } catch {
+        // non-JSON error body: keep the HTTP status as the message
+      }
+      throw new ApiError(detail, res.status);
+    }
+    return (await res.json()) as T;
+  } catch (err) {
+    if (err instanceof ApiError) throw err;
+    const errName = typeof err === "object" && err !== null ? (err as { name?: unknown }).name : undefined;
+    const errMsg = typeof err === "object" && err !== null ? (err as { message?: unknown }).message : undefined;
+    if (errName === "AbortError" || errName === "TimeoutError") {
+      if (fetchInit.signal?.aborted && !timedOut) throw err;
+      throw new ApiError("Máy chủ phản hồi quá lâu, vui lòng thử lại.", 0);
+    }
+    if (
+      err instanceof TypeError ||
+      errName === "TypeError" ||
+      (typeof errMsg === "string" && /network|fetch/i.test(errMsg))
+    ) {
+      throw new ApiError("Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.", 0);
+    }
+    throw err;
+  } finally {
+    if (timer !== undefined) clearTimeout(timer);
+    if (onCallerAbort && fetchInit.signal) {
+      fetchInit.signal.removeEventListener("abort", onCallerAbort);
+    }
+  }
 }
 
 export const mobileApi = {
@@ -155,6 +205,7 @@ export const mobileApi = {
     request<{ deleted: boolean }>("/api/auth/me", {
       method: "DELETE",
       body: JSON.stringify(password ? { password } : {}),
+      timeoutMs: DELETE_ACCOUNT_TIMEOUT_MS,
     }),
 
   listQuestions: (params?: { category?: string; search?: string }) => {
@@ -232,4 +283,9 @@ export const mobileApi = {
   getStudyHistory: () => request<{ items: StudySessionRecord[] }>("/api/study/history"),
 
   getStatsOverview: () => request<StatsOverview>("/api/stats/overview"),
+
+  listPacks: () => request<{ items: ContentPack[] }>("/api/packs"),
+
+  installPack: (packId: string) =>
+    request<PackInstallResponse>(`/api/packs/${encodeURIComponent(packId)}/install`, { method: "POST" }),
 };

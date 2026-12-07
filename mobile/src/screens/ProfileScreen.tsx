@@ -1,8 +1,9 @@
-import React from "react";
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import React, { useRef, useState } from "react";
+import { Modal, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
 import { canEditApiUrl } from "../api/client";
+import { getSignOutPromptConfig } from "../auth/signOutPrompt";
 import { CraftPalette, RADII } from "../theme/tokens";
 import type { ProfileSubView, UserProfile } from "../types";
 import { UpgradeGuestCard } from "./UpgradeGuestCard";
@@ -24,6 +25,13 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   onLogout,
   onUpgraded,
 }) => {
+  const scrollRef = useRef<ScrollView>(null);
+  const upgradeCardYRef = useRef(0);
+  const [upgradeOpenSignal, setUpgradeOpenSignal] = useState(0);
+  const [showSignOutPrompt, setShowSignOutPrompt] = useState(false);
+
+  const promptConfig = getSignOutPromptConfig(user.is_guest);
+
   const initials =
     user.username
       .split(" ")
@@ -32,8 +40,26 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       .map((p) => p[0]?.toUpperCase() ?? "")
       .join("") || "LA";
 
+  const handleKeepProgress = () => {
+    setShowSignOutPrompt(false);
+    setUpgradeOpenSignal((n) => n + 1);
+    requestAnimationFrame(() => {
+      scrollRef.current?.scrollTo({ y: Math.max(0, upgradeCardYRef.current - 12), animated: true });
+    });
+  };
+
+  const handleConfirmLogout = () => {
+    setShowSignOutPrompt(false);
+    onLogout();
+  };
+
   return (
-    <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
+    <>
+      <ScrollView
+        ref={scrollRef}
+        contentContainerStyle={styles.container}
+        showsVerticalScrollIndicator={false}
+      >
       {/* Hero Gradient Profile Card */}
       <View style={styles.heroWrap}>
         <LinearGradient
@@ -78,7 +104,19 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         </View>
       </View>
 
-      {user.is_guest && <UpgradeGuestCard palette={palette} onUpgraded={onUpgraded} />}
+      {user.is_guest && (
+        <View
+          onLayout={(e) => {
+            upgradeCardYRef.current = e.nativeEvent.layout.y;
+          }}
+        >
+          <UpgradeGuestCard
+            palette={palette}
+            onUpgraded={onUpgraded}
+            openSignal={upgradeOpenSignal}
+          />
+        </View>
+      )}
 
       {/* Bento Stats */}
       <View style={styles.bentoRow}>
@@ -114,6 +152,22 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             </Text>
             <Text style={{ color: palette.onSurfaceVariant, fontSize: 12 }}>
               Kho câu hỏi cá nhân
+            </Text>
+          </View>
+          <Ionicons name="chevron-forward" size={20} color={palette.outlineVariant} />
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          onPress={() => onOpenSubView("library")}
+          style={[styles.menuCard, { backgroundColor: palette.surfaceLow }]}
+        >
+          <View style={[styles.menuIcon, { backgroundColor: palette.surfaceLowest }]}>
+            <Ionicons name="library-outline" size={22} color={palette.primary} />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={[styles.menuTitle, { color: palette.onSurface }]}>Thư viện câu hỏi</Text>
+            <Text style={{ color: palette.onSurfaceVariant, fontSize: 12 }}>
+              Gói câu hỏi soạn sẵn theo chủ đề, thêm vào Vault để học ngay
             </Text>
           </View>
           <Ionicons name="chevron-forward" size={20} color={palette.outlineVariant} />
@@ -179,7 +233,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       </View>
 
       <TouchableOpacity
-        onPress={onLogout}
+        onPress={() => setShowSignOutPrompt(true)}
         style={[styles.logoutBtn, { backgroundColor: palette.surfaceLow }]}
       >
         <Ionicons name="log-out-outline" size={18} color={palette.outline} />
@@ -188,6 +242,73 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         </Text>
       </TouchableOpacity>
     </ScrollView>
+
+    <Modal
+      visible={showSignOutPrompt}
+      transparent
+      animationType="fade"
+      onRequestClose={() => setShowSignOutPrompt(false)}
+    >
+      <View style={styles.modalBackdrop}>
+        <View style={[styles.modalCard, { backgroundColor: palette.surfaceLowest }]}>
+          <Text style={[styles.modalTitle, { color: palette.primary }]}>{promptConfig.title}</Text>
+          <Text style={[styles.modalMessage, { color: palette.onSurfaceVariant }]}>
+            {promptConfig.message}
+          </Text>
+
+          {promptConfig.keepProgressLabel ? (
+            <View style={{ gap: 10, marginTop: 4 }}>
+              <TouchableOpacity onPress={handleKeepProgress}>
+                <LinearGradient
+                  colors={[palette.primary, palette.primaryContainer]}
+                  style={styles.modalPrimaryBtn}
+                >
+                  <Text style={{ color: "#fff", fontWeight: "800", fontSize: 14 }}>
+                    {promptConfig.keepProgressLabel}
+                  </Text>
+                </LinearGradient>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={handleConfirmLogout}
+                style={[styles.modalOutlineBtn, { borderColor: palette.primary }]}
+              >
+                <Text style={{ color: palette.primary, fontWeight: "800", fontSize: 14 }}>
+                  {promptConfig.confirmLabel}
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => setShowSignOutPrompt(false)}
+                style={styles.modalCancelLink}
+              >
+                <Text style={{ color: palette.outline, fontWeight: "700", fontSize: 13 }}>
+                  {promptConfig.cancelLabel}
+                </Text>
+              </TouchableOpacity>
+            </View>
+          ) : (
+            <View style={{ flexDirection: "row", gap: 10, marginTop: 4 }}>
+              <TouchableOpacity
+                onPress={() => setShowSignOutPrompt(false)}
+                style={[styles.modalHalfBtn, { backgroundColor: palette.surfaceLow }]}
+              >
+                <Text style={{ color: palette.onSurface, fontWeight: "700", fontSize: 14 }}>
+                  {promptConfig.cancelLabel}
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={handleConfirmLogout}
+                style={[styles.modalHalfBtn, { backgroundColor: palette.primary }]}
+              >
+                <Text style={{ color: "#fff", fontWeight: "800", fontSize: 14 }}>
+                  {promptConfig.confirmLabel}
+                </Text>
+              </TouchableOpacity>
+            </View>
+          )}
+        </View>
+      </View>
+    </Modal>
+  </>
   );
 };
 
@@ -279,5 +400,46 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingVertical: 15,
     borderRadius: 18,
+  },
+  modalBackdrop: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,0.48)",
+    justifyContent: "center",
+    padding: 20,
+  },
+  modalCard: {
+    borderRadius: RADII.lg,
+    padding: 20,
+    gap: 12,
+  },
+  modalTitle: {
+    fontSize: 17,
+    fontWeight: "800",
+    lineHeight: 23,
+  },
+  modalMessage: {
+    fontSize: 13,
+    lineHeight: 20,
+  },
+  modalPrimaryBtn: {
+    borderRadius: RADII.full,
+    paddingVertical: 13,
+    alignItems: "center",
+  },
+  modalOutlineBtn: {
+    borderWidth: 1.5,
+    borderRadius: RADII.full,
+    paddingVertical: 12,
+    alignItems: "center",
+  },
+  modalHalfBtn: {
+    flex: 1,
+    borderRadius: RADII.full,
+    paddingVertical: 12,
+    alignItems: "center",
+  },
+  modalCancelLink: {
+    alignItems: "center",
+    paddingVertical: 6,
   },
 });

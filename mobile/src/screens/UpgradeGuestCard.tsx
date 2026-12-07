@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
@@ -9,11 +9,22 @@ import type { UserProfile } from "../types";
 interface UpgradeGuestCardProps {
   palette: CraftPalette;
   onUpgraded: (token: string, user: UserProfile) => Promise<void>;
+  openSignal?: number;
 }
 
 /** Shown to guests: turns the guest into a real account in place, so no progress is lost. */
-export const UpgradeGuestCard: React.FC<UpgradeGuestCardProps> = ({ palette, onUpgraded }) => {
+export const UpgradeGuestCard: React.FC<UpgradeGuestCardProps> = ({
+  palette,
+  onUpgraded,
+  openSignal = 0,
+}) => {
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (openSignal > 0) {
+      setOpen(true);
+    }
+  }, [openSignal]);
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

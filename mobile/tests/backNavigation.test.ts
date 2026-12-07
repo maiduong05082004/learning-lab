@@ -3,7 +3,7 @@ import test from "node:test";
 import { resolveBack, type NavState } from "../src/navigation/backNavigation.ts";
 
 const tabs = ["learn", "analyze", "stats", "profile"] as const;
-const subViews = ["main", "vault", "history", "settings", "auth"] as const;
+const subViews = ["main", "vault", "library", "history", "settings"] as const;
 
 test("profile sub-screens go back to the profile screen", () => {
   for (const subView of subViews.filter((s) => s !== "main")) {

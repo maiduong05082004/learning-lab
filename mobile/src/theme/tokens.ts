@@ -93,3 +93,12 @@ export const RADII = {
   xl: 34,
   full: 9999,
 };
+
+/** Soft shadow of the big content cards (study card, summary, loading and empty states). */
+export const CARD_SHADOW = {
+  shadowColor: "#4d2126",
+  shadowOpacity: 0.06,
+  shadowRadius: 16,
+  shadowOffset: { width: 0, height: 8 },
+  elevation: 3,
+};
