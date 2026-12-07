@@ -3,14 +3,15 @@
 from __future__ import annotations
 
 import json
+import secrets
 import sqlite3
 from datetime import datetime, timezone
 from typing import Any
+from uuid import uuid4
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Body, Depends, HTTPException, status
 
 from ..auth import (
-    DEMO_USER_EMAIL,
     create_access_token,
     get_current_user,
     hash_password,
@@ -18,7 +19,15 @@ from ..auth import (
 )
 from ..database import get_db
 from ..gamification import BADGE_CATALOG, compute_level_progress
-from ..schemas import LoginRequest, ProfileUpdateRequest, RegisterRequest
+from ..guests import GUEST_EMAIL_DOMAIN, is_guest_email
+from ..rate_limit import rate_limit
+from ..schemas import (
+    DeleteAccountRequest,
+    LoginRequest,
+    ProfileUpdateRequest,
+    RegisterRequest,
+    UpgradeGuestRequest,
+)
 from ..seed import STARTER_QUESTIONS
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
@@ -58,6 +67,7 @@ def serialize_user(conn: sqlite3.Connection, user: dict[str, Any]) -> dict[str, 
     return {
         "id": user["id"],
         "email": user["email"],
+        "is_guest": is_guest_email(str(user["email"])),
         "username": user["username"],
         "title": user["title"],
         "avatar_url": user["avatar_url"],
@@ -80,27 +90,10 @@ def serialize_user(conn: sqlite3.Connection, user: dict[str, Any]) -> dict[str, 
     }
 
 
-@router.post("/register", status_code=status.HTTP_201_CREATED)
-def register(payload: RegisterRequest, db: sqlite3.Connection = Depends(get_db)) -> dict[str, Any]:
-    """Create a new learner account with starter questions."""
-    email = payload.email.strip().lower()
-    existing = db.execute("SELECT id FROM users WHERE email = ?", (email,)).fetchone()
-    if existing:
-        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Email đã được đăng ký")
-
-    now_iso = datetime.now(timezone.utc).isoformat()
-    cur = db.execute(
-        """
-        INSERT INTO users (email, username, title, password_hash, created_at)
-        VALUES (?, ?, ?, ?, ?)
-        """,
-        (email, payload.username.strip(), payload.title.strip(), hash_password(payload.password), now_iso),
-    )
-    user_id = cur.lastrowid
-
-    # Give new users 6 essential starter flashcards so Learn works immediately
-    for q in STARTER_QUESTIONS[:6]:
-        db.execute(
+def _seed_starter_questions(conn: sqlite3.Connection, user_id: int, questions: list[dict[str, Any]], now_iso: str) -> None:
+    """Insert starter questions into a newly created user's Knowledge Vault."""
+    for q in questions:
+        conn.execute(
             """
             INSERT INTO questions (
                 user_id, category, topic_tag, question, hint, answer, code_snippet,
@@ -125,12 +118,86 @@ def register(payload: RegisterRequest, db: sqlite3.Connection = Depends(get_db))
             ),
         )
 
+
+@router.post(
+    "/register",
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(rate_limit("auth_register", limit=5, window_seconds=60))],
+)
+def register(payload: RegisterRequest, db: sqlite3.Connection = Depends(get_db)) -> dict[str, Any]:
+    """Create a new learner account with starter questions."""
+    email = payload.email.strip().lower()
+    if email.endswith(GUEST_EMAIL_DOMAIN):
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail="Email không hợp lệ",
+        )
+    existing = db.execute("SELECT id FROM users WHERE email = ?", (email,)).fetchone()
+    if existing:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Email đã được đăng ký")
+
+    now_iso = datetime.now(timezone.utc).isoformat()
+    try:
+        cur = db.execute(
+            """
+            INSERT INTO users (email, username, title, password_hash, created_at)
+            VALUES (?, ?, ?, ?, ?)
+            """,
+            (email, payload.username.strip(), payload.title.strip(), hash_password(payload.password), now_iso),
+        )
+    except sqlite3.IntegrityError as exc:  # same email registered between the check above and this INSERT
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Email đã được đăng ký") from exc
+    user_id = cur.lastrowid
+
+    # Give new users 6 essential starter flashcards so Learn works immediately
+    _seed_starter_questions(db, user_id, STARTER_QUESTIONS[:6], now_iso)
+
     user = dict(db.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone())
     token = create_access_token(user_id, email)
     return {"access_token": token, "token_type": "bearer", "user": serialize_user(db, user)}
 
 
-@router.post("/login")
+@router.post(
+    "/upgrade",
+    dependencies=[Depends(rate_limit("auth_upgrade", limit=5, window_seconds=60))],
+)
+def upgrade_guest(
+    payload: UpgradeGuestRequest,
+    user: dict[str, Any] = Depends(get_current_user),
+    db: sqlite3.Connection = Depends(get_db),
+) -> dict[str, Any]:
+    """Turn the current guest into a registered account in place, keeping every question, log and badge."""
+    if not is_guest_email(str(user["email"])):
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Tài khoản này đã được đăng ký")
+    email = payload.email.lower()
+    if email.endswith(GUEST_EMAIL_DOMAIN):
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail="Email không hợp lệ")
+    columns = ["email = ?", "username = ?", "password_hash = ?"]
+    values: list[Any] = [email, payload.username, hash_password(payload.password)]
+    title = (payload.title or "").strip()
+    if title:  # blank or omitted: keep the current title (the register form may send an empty one)
+        columns.append("title = ?")
+        values.append(title)
+    try:
+        # "AND email = <guest email>": if a parallel request already upgraded this guest, nothing matches.
+        cur = db.execute(
+            f"UPDATE users SET {', '.join(columns)} WHERE id = ? AND email = ?",
+            (*values, user["id"], user["email"]),
+        )
+    except sqlite3.IntegrityError as exc:  # UNIQUE(email): also covers two upgrades racing for one email
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Email đã được đăng ký") from exc
+    if cur.rowcount == 0:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Tài khoản này đã được đăng ký")
+
+    refreshed = dict(db.execute("SELECT * FROM users WHERE id = ?", (user["id"],)).fetchone())
+    token = create_access_token(refreshed["id"], email)
+    return {"access_token": token, "token_type": "bearer", "user": serialize_user(db, refreshed)}
+
+
+@router.post(
+    "/login",
+    dependencies=[Depends(rate_limit("auth_login", limit=10, window_seconds=60))],
+)
 def login(payload: LoginRequest, db: sqlite3.Connection = Depends(get_db)) -> dict[str, Any]:
     """Authenticate an existing learner."""
     email = payload.email.strip().lower()
@@ -143,13 +210,31 @@ def login(payload: LoginRequest, db: sqlite3.Connection = Depends(get_db)) -> di
     return {"access_token": token, "token_type": "bearer", "user": serialize_user(db, user)}
 
 
-@router.post("/guest")
+@router.post(
+    "/guest",
+    dependencies=[Depends(rate_limit("auth_guest", limit=10, window_seconds=60))],
+)
 def guest_demo_login(db: sqlite3.Connection = Depends(get_db)) -> dict[str, Any]:
-    """Instant demo login for the seeded Laravel Architect profile."""
-    row = db.execute("SELECT * FROM users WHERE email = ?", (DEMO_USER_EMAIL,)).fetchone()
-    if not row:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Demo account unavailable")
-    user = dict(row)
+    """Create an isolated guest account with starter questions."""
+    now_iso = datetime.now(timezone.utc).isoformat()
+    guest_email = f"guest-{uuid4().hex[:12]}{GUEST_EMAIL_DOMAIN}"
+    cur = db.execute(
+        """
+        INSERT INTO users (email, username, title, password_hash, created_at)
+        VALUES (?, ?, ?, ?, ?)
+        """,
+        (
+            guest_email,
+            "Khách",
+            "Laravel Learner",
+            hash_password(secrets.token_urlsafe(24)),
+            now_iso,
+        ),
+    )
+    user_id = cur.lastrowid
+    _seed_starter_questions(db, user_id, STARTER_QUESTIONS, now_iso)
+
+    user = dict(db.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone())
     token = create_access_token(user["id"], user["email"])
     return {"access_token": token, "token_type": "bearer", "user": serialize_user(db, user)}
 
@@ -204,3 +289,33 @@ def update_me(
 
     refreshed = dict(db.execute("SELECT * FROM users WHERE id = ?", (user["id"],)).fetchone())
     return serialize_user(db, refreshed)
+
+
+@router.delete("/me")
+def delete_me(
+    payload: DeleteAccountRequest = Body(default_factory=DeleteAccountRequest),
+    user: dict[str, Any] = Depends(get_current_user),
+    db: sqlite3.Connection = Depends(get_db),
+) -> dict[str, bool]:
+    """Delete current user and all associated data from SQLite."""
+    is_guest = is_guest_email(str(user["email"]))
+    if not is_guest:
+        if not payload.password:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+                detail="Vui lòng nhập mật khẩu để xác nhận xoá tài khoản",
+            )
+        if not verify_password(payload.password, user["password_hash"]):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Mật khẩu không đúng",
+            )
+
+    user_id = user["id"]
+    db.execute("DELETE FROM study_logs WHERE user_id = ?", (user_id,))
+    db.execute("DELETE FROM study_sessions WHERE user_id = ?", (user_id,))
+    db.execute("DELETE FROM user_badges WHERE user_id = ?", (user_id,))
+    db.execute("DELETE FROM analysis_history WHERE user_id = ?", (user_id,))
+    db.execute("DELETE FROM questions WHERE user_id = ?", (user_id,))
+    db.execute("DELETE FROM users WHERE id = ?", (user_id,))
+    return {"deleted": True}

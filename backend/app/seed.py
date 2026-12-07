@@ -6,6 +6,7 @@ import json
 import sqlite3
 from datetime import datetime, timedelta, timezone
 
+from . import config
 from .auth import DEMO_USER_EMAIL, hash_password
 from .gamification import compute_level_progress
 
@@ -255,7 +256,10 @@ STARTER_QUESTIONS = [
 
 
 def seed_demo_data(conn: sqlite3.Connection) -> None:
-    """Ensure the demo user and starter Knowledge Vault exist."""
+    """Ensure the demo user and starter Knowledge Vault exist outside production."""
+    if config.ENV == "production":
+        return
+
     existing = conn.execute("SELECT id FROM users WHERE email = ?", (DEMO_USER_EMAIL,)).fetchone()
     if existing:
         return

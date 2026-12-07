@@ -12,12 +12,13 @@ from fastapi import APIRouter, Depends
 from ..analyzer import analyze_technical_content
 from ..auth import get_current_user
 from ..database import get_db
+from ..rate_limit import rate_limit
 from ..schemas import AnalyzeRequest
 
 router = APIRouter(prefix="/api/analyze", tags=["analyze"])
 
 
-@router.post("")
+@router.post("", dependencies=[Depends(rate_limit("analyze", limit=15, window_seconds=60))])
 async def analyze_content(
     payload: AnalyzeRequest,
     user: dict[str, Any] = Depends(get_current_user),

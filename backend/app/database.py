@@ -84,6 +84,9 @@ CREATE TABLE IF NOT EXISTS study_logs (
 );
 
 CREATE INDEX IF NOT EXISTS idx_study_logs_user_date ON study_logs(user_id, reviewed_at);
+CREATE INDEX IF NOT EXISTS idx_study_logs_question ON study_logs(question_id);
+CREATE INDEX IF NOT EXISTS idx_study_logs_session ON study_logs(session_id);
+CREATE INDEX IF NOT EXISTS idx_study_sessions_user ON study_sessions(user_id);
 
 CREATE TABLE IF NOT EXISTS user_badges (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -103,6 +106,9 @@ CREATE TABLE IF NOT EXISTS analysis_history (
     provider_used TEXT NOT NULL,
     created_at TEXT NOT NULL
 );
+
+-- Every foreign-key child column is indexed: ON DELETE CASCADE would otherwise scan the whole table per row.
+CREATE INDEX IF NOT EXISTS idx_analysis_history_user ON analysis_history(user_id);
 """
 
 

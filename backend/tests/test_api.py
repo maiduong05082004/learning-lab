@@ -17,7 +17,7 @@ def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     from app import config
     from app.main import create_app
 
-    config.DB_PATH = db_file
+    monkeypatch.setattr(config, "DB_PATH", db_file)
     app = create_app()
     with TestClient(app) as test_client:
         yield test_client
@@ -32,9 +32,10 @@ def test_health_and_guest_demo(client: TestClient):
     assert guest.status_code == 200
     data = guest.json()
     assert data["token_type"] == "bearer"
-    assert data["user"]["level"] == 12
-    assert data["user"]["current_level_xp"] == 2450
-    assert data["user"]["next_level_xp"] == 3000
+    assert data["user"]["email"].startswith("guest-")
+    assert data["user"]["level"] == 1
+    assert data["user"]["current_level_xp"] == 0
+    assert data["user"]["next_level_xp"] == 250
     assert data["user"]["vault_count"] >= 15
 
 
