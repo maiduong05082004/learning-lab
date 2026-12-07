@@ -30,7 +30,7 @@ try {
   const me = await api('/auth/me');
   check('a new guest starts in the first-run guide (P12)', me.body?.onboarded === false, `onboarded=${me.body?.onboarded}`);
   const packs = await api('/packs');
-  check('the question library has 6 packs (P11)', packs.body?.items?.length === 6, `${packs.body?.items?.length} packs`);
+  check('the question library has 10 packs (P11 + P15)', packs.body?.items?.length === 10, `${packs.body?.items?.length} packs`);
   const queue = await api('/study/queue?mode=all&limit=20');
   const answers = (queue.body?.items ?? []).map((q) => q.correct_index);
   check('starter answers are not all option A (P11)', answers.length >= 6 && new Set(answers).size > 1, `correct_index ${answers.join('')}`);

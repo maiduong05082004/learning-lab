@@ -51,7 +51,7 @@ Selector chỉ ghi lại phần trong khối của nó. Sau khi sửa app trong 
 2. Mở File Manager vào `~/learning-lab-api`, upload zip, Extract (ghi đè), rồi xoá zip.
 3. Nếu `requirements.txt` đổi: vào Setup Python App, mở app, bấm **Run Pip Install** với `requirements.txt`. Selector có thể báo "content type … doesn't equal": đó chỉ là phép so sánh với trang mẫu `text/html` lúc tạo app, không phải lỗi.
 4. Bấm **Restart**, rồi kiểm `curl https://nhomkinhphuonghong.com/api/health`.
-5. Sau khi cập nhật cả web (bên dưới), chạy ở máy dev: `node deploy/cpanel/smoke.mjs https://nhomkinhphuonghong.com`. Script dùng một tài khoản khách tạm và xoá nó khi chạy xong. Script kiểm `/api/health`, khách mới bắt đầu ở màn hướng dẫn, Thư viện có 6 gói, đáp án câu khởi đầu không còn luôn là A, và web chạy được ở `/learn/`. Mọi dòng phải là `PASS`. Có dòng `FAIL` thì khôi phục từ file sao lưu ở bước 0 rồi báo lại.
+5. Sau khi cập nhật cả web (bên dưới), chạy ở máy dev: `node deploy/cpanel/smoke.mjs https://nhomkinhphuonghong.com`. Script dùng một tài khoản khách tạm và xoá nó khi chạy xong. Script kiểm `/api/health`, khách mới bắt đầu ở màn hướng dẫn, Thư viện có 10 gói, đáp án câu khởi đầu không còn luôn là A, và web chạy được ở `/learn/`. Mọi dòng phải là `PASS`. Có dòng `FAIL` thì khôi phục từ file sao lưu ở bước 0 rồi báo lại.
 
 Web: build `cd web && npx vite build --base=/learn/`, zip nội dung `dist/`, upload vào `~/public_html/learn/` rồi Extract. Chỉ ghi vào thư mục `learn/`.
 
