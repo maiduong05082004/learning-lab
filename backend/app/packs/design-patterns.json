@@ -1,0 +1,190 @@
+{
+  "id": "design-patterns",
+  "title": "Design Patterns",
+  "description": "Các mẫu thiết kế hay gặp trong PHP và Laravel: Singleton, Factory, Repository, Observer, Decorator, Adapter...",
+  "category": "OOP & Design Patterns",
+  "order": 6,
+  "questions": [
+    {
+      "topic_tag": "Strategy Pattern",
+      "question": "Strategy Pattern giải quyết bài toán gì và khác gì với Factory Pattern?",
+      "hint": "Một pattern trả lời câu hỏi \"làm việc này theo cách nào\", pattern kia trả lời \"tạo object nào\".",
+      "answer": "Strategy Pattern đóng gói một họ thuật toán có thể thay thế linh hoạt lúc runtime (ví dụ chiến lược tính phí vận chuyển); Factory Pattern tập trung vào việc tạo ra đúng instance mà không lộ logic khởi tạo.",
+      "code_snippet": "class ShippingContext { public function __construct(private ShippingStrategy $strategy) {} }",
+      "options": [
+        "Strategy chỉ dùng cho database còn Factory chỉ dùng cho frontend",
+        "Cả hai bắt buộc dùng kế thừa đa tầng; Strategy cho thuật toán, Factory cho dữ liệu",
+        "Strategy hoán đổi thuật toán lúc runtime; Factory đóng gói việc khởi tạo đối tượng",
+        "Factory thay thế hoàn toàn Strategy vì cũng chọn được class phù hợp lúc runtime"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "starter_order": 15
+    },
+    {
+      "topic_tag": "Singleton",
+      "question": "Singleton đảm bảo điều gì, và nhược điểm chính là gì?",
+      "hint": "Một instance duy nhất, nhưng phải trả giá.",
+      "answer": "Chỉ có một instance và một điểm truy cập toàn cục. Nhược điểm: trạng thái toàn cục, phụ thuộc bị giấu, khó test. Trong Laravel nên đăng ký bằng `$this->app->singleton()` rồi inject, thay vì tự viết `getInstance()`.",
+      "code_snippet": "",
+      "options": [
+        "Mỗi request tạo một instance riêng; nhược điểm là tốn RAM khi có nhiều request",
+        "Chỉ một instance toàn cục; nhược điểm là trạng thái toàn cục, khó test",
+        "Class không có phương thức; không có nhược điểm",
+        "Chỉ dùng cho kết nối database"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Factory Method",
+      "question": "Factory Method giải quyết vấn đề gì?",
+      "hint": "Ai quyết định class cụ thể nào được tạo?",
+      "answer": "Tách việc tạo object khỏi nơi dùng: lớp con hoặc phương thức factory quyết định class cụ thể nào được tạo, code gọi chỉ biết interface.",
+      "code_snippet": "",
+      "options": [
+        "Đảm bảo chỉ có một instance và trả lại chính instance đó ở mọi lần gọi",
+        "Sao chép một object có sẵn để tạo object mới mà không cần gọi constructor",
+        "Tách việc tạo object khỏi nơi dùng, code gọi chỉ biết interface",
+        "Lưu object vào database"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Repository",
+      "question": "Repository Pattern trong Laravel dùng để làm gì?",
+      "hint": "Lớp đứng giữa nghiệp vụ và nơi lưu dữ liệu.",
+      "answer": "Đặt một lớp giữa nghiệp vụ và tầng lưu trữ, lộ ra các phương thức như `findActiveByEmail()` và giấu chi tiết Eloquent/SQL. Dễ đổi nguồn dữ liệu và mock khi test. Với app nhỏ có thể thừa, vì Eloquent đã là một lớp trừu tượng.",
+      "code_snippet": "",
+      "options": [
+        "Giấu truy vấn sau phương thức nghiệp vụ, dễ đổi nguồn dữ liệu và mock khi test",
+        "Thay thế hoàn toàn migration",
+        "Tạo sẵn giao diện quản trị CRUD cho từng Model, giống Laravel Nova",
+        "Tăng tốc truy vấn bằng cách tự cache mọi kết quả Eloquent vào Redis trong 1 giờ"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Observer",
+      "question": "Observer Pattern xuất hiện ở đâu trong Laravel?",
+      "hint": "Ai phát sự kiện, ai lắng nghe?",
+      "answer": "Model Observer (`creating`, `updated`...) và Event/Listener: đối tượng phát sự kiện, nhiều observer đăng ký nhận mà bên phát không cần biết họ là ai.",
+      "code_snippet": "",
+      "options": [
+        "Route group và Controller resource",
+        "Migration và Seeder",
+        "Route Model Binding và Form Request",
+        "Model Observer và Event/Listener"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Decorator",
+      "question": "Decorator Pattern khác kế thừa ở điểm nào?",
+      "hint": "Bọc object lúc chạy.",
+      "answer": "Bọc object bằng một object khác cùng interface để thêm hành vi lúc chạy (vd. `CachedUserRepository` bọc `EloquentUserRepository`). Xếp chồng được nhiều lớp mà không cần tạo lớp con cho mọi tổ hợp.",
+      "code_snippet": "final class CachedUserRepository implements UserRepository {\n    public function __construct(private UserRepository $inner) {}\n\n    public function find(int $id): ?User {\n        return Cache::remember(\"user:$id\", 60, fn () => $this->inner->find($id));\n    }\n}",
+      "options": [
+        "Decorator sửa trực tiếp code class gốc nhưng giữ nguyên tên các phương thức",
+        "Thêm hành vi lúc chạy bằng cách bọc object cùng interface, xếp chồng được",
+        "Decorator chỉ dùng được cho giao diện",
+        "Decorator bắt buộc `extends` class gốc rồi ghi đè phương thức cần thêm hành vi"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Adapter",
+      "question": "Adapter Pattern dùng khi nào?",
+      "hint": "Hai interface không khớp nhau.",
+      "answer": "Khi cần dùng một class hoặc thư viện có interface không khớp với interface hệ thống mong đợi: viết lớp adapter chuyển đổi lời gọi. Vd. bọc SDK SMS của nhà cung cấp vào interface `SmsSender` của mình.",
+      "code_snippet": "",
+      "options": [
+        "Khi cần tạo object phức tạp qua nhiều bước cấu hình trước khi dùng được",
+        "Khi muốn chỉ có một instance",
+        "Khi cần dùng thư viện có interface không khớp với interface hệ thống mong đợi",
+        "Khi cần lưu lịch sử thay đổi của object để hoàn tác về trạng thái trước đó"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Builder",
+      "question": "Query Builder của Laravel (`DB::table('users')->where(...)->orderBy(...)->get()`) là ví dụ của pattern nào?",
+      "hint": "Dựng object qua nhiều bước.",
+      "answer": "Builder: tạo một đối tượng phức tạp (ở đây là câu SQL) qua nhiều bước rõ nghĩa, thay vì một constructor với quá nhiều tham số.",
+      "code_snippet": "",
+      "options": [
+        "Builder",
+        "Singleton",
+        "Observer",
+        "Adapter"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Facade",
+      "question": "Laravel Facade như `Cache::get()` thực chất hoạt động thế nào?",
+      "hint": "Có phải phương thức static thật không?",
+      "answer": "Là proxy tĩnh: `__callStatic` lấy object thật từ Service Container theo `getFacadeAccessor()` rồi gọi phương thức trên đó. Không phải phương thức static thật, nên vẫn mock được bằng `Cache::shouldReceive()`.",
+      "code_snippet": "",
+      "options": [
+        "Là class chỉ có phương thức static thật, logic viết thẳng trong class Facade",
+        "Là alias của hàm global",
+        "Là Singleton tự viết trong mỗi class, giữ instance trong thuộc tính static",
+        "Proxy tĩnh lấy object thật từ Service Container rồi gọi phương thức trên đó"
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Chain of Responsibility",
+      "question": "Pipeline middleware của Laravel (`$next($request)`) là ví dụ của pattern nào?",
+      "hint": "Mỗi mắt xích quyết định xử lý tiếp hay dừng.",
+      "answer": "Chain of Responsibility: request đi qua chuỗi handler; mỗi handler xử lý rồi gọi `$next($request)`, hoặc dừng chuỗi (vd. trả 401).",
+      "code_snippet": "",
+      "options": [
+        "Prototype",
+        "Chain of Responsibility",
+        "Singleton",
+        "Composite"
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Null Object",
+      "question": "Null Object Pattern giúp gì?",
+      "hint": "Bớt những câu `if ($x !== null)`.",
+      "answer": "Thay vì trả null rồi kiểm tra `if ($logger !== null)` khắp nơi, trả về một object cùng interface nhưng không làm gì (vd. `NullLogger`), code gọi bình thường.",
+      "code_snippet": "",
+      "options": [
+        "Xoá object khỏi bộ nhớ sớm hơn bằng cách gán null ngay sau khi dùng xong",
+        "Cho phép thuộc tính kiểu object nhận null mà không cần khai báo `?Type`",
+        "Thay null bằng object cùng interface nhưng không làm gì, bỏ được kiểm tra null",
+        "Tự động bắt mọi exception"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Command",
+      "question": "Một Laravel Job như `dispatch(new SendInvoice($order))` thể hiện pattern nào?",
+      "hint": "Đóng gói một yêu cầu thành object.",
+      "answer": "Command: đóng gói một yêu cầu thành object chứa đủ dữ liệu để thực thi sau, nên có thể xếp hàng, thử lại, ghi log.",
+      "code_snippet": "",
+      "options": [
+        "Command",
+        "Facade",
+        "Proxy",
+        "Decorator"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    }
+  ]
+}

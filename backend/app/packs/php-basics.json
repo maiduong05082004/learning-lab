@@ -1,0 +1,193 @@
+{
+  "id": "php-basics",
+  "title": "PHP cơ bản",
+  "description": "Cú pháp và tính năng hiện đại của PHP 8: so sánh, match, enum, readonly, autoload, exception.",
+  "category": "PHP Basics",
+  "order": 1,
+  "questions": [
+    {
+      "topic_tag": "Visibility",
+      "question": "Giải thích sự khác biệt giữa public, protected và private trong PHP?",
+      "hint": "Phạm vi truy cập của thuộc tính và phương thức.",
+      "answer": "`public` truy cập từ mọi nơi; `protected` truy cập trong chính class và các class kế thừa; `private` chỉ truy cập nội bộ trong class khai báo.",
+      "code_snippet": "protected string $secretKey; private int $internalId;",
+      "options": [
+        "public: mọi nơi; protected: chỉ trong class khai báo; private: class & class con",
+        "public: mọi nơi; protected: class & class con; private: chỉ trong class khai báo",
+        "public: mọi nơi; protected và private đều cho class con đọc, chỉ khác quyền ghi",
+        "public và protected hoàn toàn giống nhau"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner",
+      "starter_order": 6
+    },
+    {
+      "topic_tag": "PHP 8+",
+      "question": "Constructor Property Promotion trong PHP 8 giúp ích gì cho code OOP?",
+      "hint": "Đoạn code không có dòng `$this->users = $users;` nào. Vậy thuộc tính được tạo ở đâu?",
+      "answer": "Cho phép khai báo visibility (`public/private/protected/readonly`) và kiểu dữ liệu ngay trong tham số `__construct`, giảm code boilerplate khi inject dependencies.",
+      "code_snippet": "public function __construct(private readonly UserRepository $users) {}",
+      "options": [
+        "Tự động tạo getter/setter public cho mọi thuộc tính private của class",
+        "Cho phép gọi constructor nhiều lần trên cùng một object",
+        "Cho phép bỏ qua kiểu dữ liệu của thuộc tính vì PHP tự suy ra từ giá trị được gán",
+        "Khai báo và tự động gán thuộc tính ngay trong tham số __construct"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "starter_order": 7
+    },
+    {
+      "topic_tag": "Trait vs Interface",
+      "question": "Khi nào nên dùng Trait thay vì kế thừa (Inheritance) trong PHP?",
+      "hint": "PHP chỉ hỗ trợ đơn kế thừa class.",
+      "answer": "Dùng Trait khi muốn chia sẻ tập phương thức tái sử dụng ngang hàng (như `SoftDeletes`, `HasUuid`) giữa nhiều class không có quan hệ cha-con trực tiếp.",
+      "code_snippet": "class Invoice extends Model { use HasFactory, SoftDeletes; }",
+      "options": [
+        "Khi muốn định nghĩa hợp đồng bắt buộc mà class nào dùng cũng phải tự viết thân hàm",
+        "Khi muốn khởi tạo trực tiếp đối tượng bằng `new MyTrait()`",
+        "Khi cần tái sử dụng code ngang hàng giữa nhiều class không cùng cây kế thừa",
+        "Trait thay thế hoàn toàn Interface, nên dùng trait thì không cần khai báo interface nữa"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "starter_order": 8
+    },
+    {
+      "topic_tag": "Strict Types",
+      "question": "`declare(strict_types=1);` ở đầu file PHP có tác dụng gì?",
+      "hint": "Kiểm soát ép kiểu ngầm định (type juggling) khi truyền tham số/trả về.",
+      "answer": "Bắt buộc kiểm tra đúng kiểu dữ liệu khi gọi hàm từ file đó (không tự ép `'123'` thành `123`), ném `TypeError` nếu sai kiểu.",
+      "code_snippet": "<?php\ndeclare(strict_types=1);",
+      "options": [
+        "Tắt ép kiểu ngầm định ở lời gọi hàm trong file đó và báo TypeError khi sai kiểu",
+        "Bắt buộc mọi biến trong file phải khai báo kiểu trước khi dùng, giống TypeScript",
+        "Chỉ có tác dụng với câu lệnh SQL",
+        "Bật kiểm tra kiểu chặt cho mọi file của dự án, kể cả thư viện trong vendor, chỉ bằng 1 dòng"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "starter_order": 9
+    },
+    {
+      "topic_tag": "So sánh",
+      "question": "Khác biệt giữa `==` và `===` trong PHP là gì?",
+      "hint": "Một toán tử có ép kiểu, một toán tử thì không.",
+      "answer": "`==` so sánh lỏng: ép kiểu hai vế rồi mới so. `===` so sánh nghiêm ngặt: phải cùng giá trị và cùng kiểu. Từ PHP 8, `0 == \"abc\"` là false (trước đó là true), nhưng vẫn nên dùng `===` để tránh bất ngờ.",
+      "code_snippet": "var_dump(\"1\" == 1);  // true\nvar_dump(\"1\" === 1); // false",
+      "options": [
+        "`===` chỉ dùng để so sánh object",
+        "`==` so sánh cả giá trị lẫn kiểu, còn `===` so sánh thêm cả địa chỉ bộ nhớ",
+        "`==` ép kiểu rồi so sánh, `===` so sánh cả giá trị lẫn kiểu",
+        "Từ PHP 8 hai toán tử cho kết quả giống nhau vì PHP 8 đã bỏ hẳn ép kiểu khi so sánh"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Toán tử",
+      "question": "Toán tử `??` (null coalescing) khác `?:` (Elvis) thế nào?",
+      "hint": "Một toán tử kiểm tra null, một toán tử kiểm tra truthy.",
+      "answer": "`$a ?? $b` trả `$a` nếu `$a` tồn tại và khác null, không báo warning khi biến hoặc khoá mảng chưa định nghĩa. `$a ?: $b` trả `$a` nếu `$a` truthy, nên `0`, `''`, `'0'` cũng rơi về `$b`, và vẫn báo warning nếu `$a` chưa định nghĩa.",
+      "code_snippet": "$page = $_GET['page'] ?? 1;",
+      "options": [
+        "`??` chỉ xét null hoặc chưa định nghĩa; `?:` xét mọi giá trị falsy",
+        "Hai toán tử giống nhau, `??` chỉ là cách viết ngắn hơn có từ PHP 7",
+        "`?:` không báo warning khi khoá mảng chưa tồn tại, còn `??` thì có",
+        "`??` ép vế trái sang boolean trước, giống `?:` nhưng chạy nhanh hơn"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "PHP 8+",
+      "question": "Biểu thức `match` (PHP 8) khác `switch` ở điểm nào?",
+      "hint": "Nghĩ về kiểu so sánh, giá trị trả về và `break`.",
+      "answer": "`match` so sánh nghiêm ngặt (`===`), là biểu thức trả về giá trị, không cần `break` (không rơi xuống nhánh sau), và ném `UnhandledMatchError` khi không khớp nhánh nào mà thiếu `default`.",
+      "code_snippet": "$label = match ($status) {\n    'paid' => 'Đã thanh toán',\n    'pending', 'new' => 'Chờ xử lý',\n    default => 'Không rõ',\n};",
+      "options": [
+        "`match` so sánh lỏng `==` như `switch`, nhưng trả về giá trị và không cần `break`",
+        "`match` so sánh `===`, trả về giá trị, không rơi nhánh và báo lỗi khi không khớp",
+        "`match` so sánh `===` nhưng vẫn rơi nhánh nếu thiếu `break`, và trả về null khi không khớp",
+        "`match` chỉ nhận số nguyên"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Enum",
+      "question": "Backed Enum (PHP 8.1) như `enum Status: string` dùng để làm gì?",
+      "hint": "Mỗi case có một giá trị vô hướng đi kèm.",
+      "answer": "Gom các giá trị cố định thành một kiểu riêng, mỗi case gắn một giá trị `string`/`int`, thay cho hằng số rời rạc. `Status::from('paid')` đổi giá trị thành case (ném `ValueError` nếu sai), `Status::tryFrom()` trả null. Laravel cast được cột DB sang enum.",
+      "code_snippet": "enum Status: string {\n    case Paid = 'paid';\n    case Pending = 'pending';\n}\n\n$status = Status::from('paid'); // Status::Paid",
+      "options": [
+        "Tạo bảng tra cứu trong database cho các trạng thái, đồng bộ bằng migration tự sinh",
+        "Thay thế interface khi cần đa hình",
+        "Khai báo hằng số toàn cục kiểu string, đổi được giá trị lúc chạy bằng `setValue()`",
+        "Tập case cố định, mỗi case gắn một giá trị; lấy case từ giá trị bằng `from()`/`tryFrom()`"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "PHP 8+",
+      "question": "Thuộc tính `readonly` (PHP 8.1) có đặc điểm gì?",
+      "hint": "Gán được mấy lần?",
+      "answer": "Chỉ được gán một lần, từ bên trong class (thường trong constructor); gán lại sẽ ném `Error`. Thuộc tính `readonly` bắt buộc khai báo kiểu. Hợp với Value Object và DTO bất biến.",
+      "code_snippet": "final class Money {\n    public function __construct(\n        public readonly int $amount,\n        public readonly string $currency,\n    ) {}\n}",
+      "options": [
+        "Đọc được từ mọi nơi, nhưng bên trong class vẫn gán lại được nhiều lần",
+        "Tự động trở thành `static`",
+        "Chỉ gán được một lần từ trong class, gán lại ném `Error`",
+        "Giá trị được cache giữa các request"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Composer",
+      "question": "Khai báo `\"psr-4\": { \"App\\\\\": \"app/\" }` trong `composer.json` có nghĩa là gì?",
+      "hint": "Namespace tương ứng với thư mục.",
+      "answer": "PSR-4 ánh xạ tiền tố namespace sang thư mục: class `App\\Http\\Controllers\\UserController` nằm ở `app/Http/Controllers/UserController.php`. Composer sinh `vendor/autoload.php` để nạp class khi được dùng lần đầu. Thêm mapping mới thì chạy `composer dump-autoload`.",
+      "code_snippet": "",
+      "options": [
+        "Class trong namespace `App\\` được tự nạp từ `app/`, theo đúng đường dẫn namespace",
+        "Mọi file PHP trong `app/` được `require` ngay khi nạp `vendor/autoload.php`",
+        "Chỉ class tên bắt đầu bằng `App` mới được nạp",
+        "Composer gộp toàn bộ class trong `app/` thành một file duy nhất để nạp nhanh hơn khi chạy"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Exception",
+      "question": "Khối `finally` trong `try/catch/finally` chạy khi nào?",
+      "hint": "Có exception hay không thì nó vẫn chạy.",
+      "answer": "`finally` luôn chạy sau `try`/`catch`, dù có exception hay không, kể cả khi `try` đã `return`. Ngoại lệ duy nhất là script dừng hẳn (`exit()`, lỗi fatal). Dùng để giải phóng tài nguyên: đóng file, nhả khoá.",
+      "code_snippet": "$fp = fopen($path, 'r');\ntry {\n    return parse($fp);\n} finally {\n    fclose($fp);\n}",
+      "options": [
+        "Chỉ chạy khi `try` kết thúc bình thường, không có exception hay `return`",
+        "Chỉ chạy khi `catch` bắt được lỗi, thường dùng để ghi log exception",
+        "Chạy trước khối `try`",
+        "Luôn chạy, kể cả khi `try` đã `return` hoặc ném exception"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Closure",
+      "question": "Arrow function `fn ($x) => ...` (PHP 7.4) khác closure `function ($x) use (...)` thế nào?",
+      "hint": "Biến của phạm vi cha được bắt ra sao?",
+      "answer": "Arrow function tự bắt biến của phạm vi cha theo giá trị, chỉ chứa một biểu thức và tự trả về kết quả. Closure thường phải liệt kê biến trong `use`; muốn sửa biến bên ngoài thì dùng `use (&$x)`.",
+      "code_snippet": "$rate = 1.1;\n$withTax = array_map(fn ($p) => $p * $rate, $prices);",
+      "options": [
+        "Arrow function bắt biến phạm vi cha theo tham chiếu nên sửa được biến bên ngoài",
+        "Arrow function tự bắt biến phạm vi cha theo giá trị và chỉ chứa một biểu thức",
+        "Arrow function phải liệt kê biến cần dùng trong `use`, nhưng được viết nhiều câu lệnh",
+        "Closure không dùng được với `array_map`"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    }
+  ]
+}

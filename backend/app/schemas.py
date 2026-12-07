@@ -68,8 +68,9 @@ class ProfileUpdateRequest(RequestModel):
     daily_goal: int | None = Field(default=None, ge=1, le=100)
     reminder_time: str | None = Field(default=None, pattern=r"^([01]\d|2[0-3]):[0-5]\d$")
     reminder_enabled: bool | None = None
-    preferred_topics: list[str] | None = None
+    preferred_topics: list[Annotated[str, StringConstraints(max_length=80)]] | None = Field(default=None, max_length=20)
     ai_provider: Literal["builtin", "gemini", "openai"] | None = None
+    onboarded: Literal[True] | None = None  # finishing the first-run guide cannot be undone
 
 
 class QuestionCreate(RequestModel):

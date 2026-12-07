@@ -1,0 +1,194 @@
+{
+  "id": "solid",
+  "title": "Nguyên lý SOLID",
+  "description": "Năm nguyên lý SOLID qua ví dụ PHP/Laravel: dấu hiệu vi phạm và cách sửa.",
+  "category": "SOLID Principles",
+  "order": 3,
+  "questions": [
+    {
+      "topic_tag": "SRP",
+      "question": "Chữ 'S' trong SOLID đại diện cho nguyên lý nào và ý nghĩa của nó?",
+      "hint": "Liên quan đến trách nhiệm của một Class.",
+      "answer": "Single Responsibility Principle (SRP): Một class chỉ nên đảm nhận một trách nhiệm duy nhất và chỉ có một lý do để thay đổi.",
+      "code_snippet": "class OrderCalculator { public function total(Order $order): int { ... } }",
+      "options": [
+        "Static Routing Pattern — Định tuyến tĩnh cho mọi Controller để tăng tốc xử lý",
+        "Single Responsibility Principle — Mỗi class chỉ có một lý do để thay đổi",
+        "Service Registry Policy — Đăng ký toàn bộ class vào config",
+        "Shared Resource Pool — Dùng chung một instance cho mọi request để tiết kiệm bộ nhớ"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner",
+      "starter_order": 1
+    },
+    {
+      "topic_tag": "OCP",
+      "question": "Làm sao áp dụng Open/Closed Principle (OCP) khi thêm cổng thanh toán mới trong Laravel?",
+      "hint": "Sử dụng Interface và đa hình thay vì sửa chuỗi if/else trong Service.",
+      "answer": "Định nghĩa interface `PaymentGateway` với hàm `charge()`. Mỗi cổng thanh toán (VNPay, Momo, Stripe) implement interface này, giúp mở rộng dễ dàng mà không sửa code xử lý đơn hàng cũ.",
+      "code_snippet": "interface PaymentGateway { public function charge(int $amount): PaymentResult; }",
+      "options": [
+        "Thêm một nhánh case cho cổng mới vào switch có sẵn trong OrderController",
+        "Copy Controller cũ thành PaymentV2Controller rồi sửa riêng phần gọi cổng mới",
+        "Dùng biến toàn cục $_SESSION['gateway'] để xử lý",
+        "Tạo PaymentGateway interface và bind implementation qua Service Container"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate",
+      "starter_order": 2
+    },
+    {
+      "topic_tag": "LSP",
+      "question": "Vi phạm Liskov Substitution Principle (LSP) thường biểu hiện như thế nào trong PHP?",
+      "hint": "Code đang gọi qua kiểu cha có còn chạy đúng khi nhận một object lớp con không?",
+      "answer": "LSP bị vi phạm khi class con ghi đè phương thức của class cha nhưng ném exception (vd. `LogicException`, `BadMethodCallException`), thu hẹp kiểu đầu vào hoặc phá vỡ hợp đồng đầu ra khiến code gọi qua kiểu cha bị lỗi.",
+      "code_snippet": "class ReadOnlyStorage extends Storage { public function save() { throw new LogicException(); } }",
+      "options": [
+        "Class con có thêm nhiều phương thức private và thuộc tính mà class cha không có",
+        "Class con nằm ở namespace khác với class cha",
+        "Class con ném exception hoặc phá vỡ hợp đồng hành vi khi thay thế class cha",
+        "Class cha là abstract class có constructor"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "starter_order": 3
+    },
+    {
+      "topic_tag": "ISP",
+      "question": "Interface Segregation Principle (ISP) khuyên chúng ta xử lý các Interface quá lớn như thế nào?",
+      "hint": "Không ép class phải implement những method mà nó không dùng.",
+      "answer": "Chia nhỏ Interface tổng quát thành nhiều Interface chuyên biệt theo vai trò (Role Interface), để mỗi class chỉ phụ thuộc vào đúng những phương thức nó thực sự cần.",
+      "code_snippet": "interface CanExportCsv { public function toCsv(): string; }",
+      "options": [
+        "Tách Interface lớn thành các Interface nhỏ chuyên biệt theo nhu cầu client",
+        "Gộp tất cả method vào một BaseInterface duy nhất để mọi class cùng tuân theo",
+        "Loại bỏ hoàn toàn Interface và chỉ dùng trait",
+        "Giữ Interface lớn, class nào không cần method thì để thân hàm trả về null"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "starter_order": 4
+    },
+    {
+      "topic_tag": "DIP",
+      "question": "Dependency Inversion Principle (DIP) yêu cầu tầng nghiệp vụ (High-level) và tầng hạ tầng (Low-level) phụ thuộc vào gì?",
+      "hint": "Cả hai cùng hướng về một lớp trừu tượng chung.",
+      "answer": "Cả module cấp cao và module cấp thấp đều nên phụ thuộc vào abstraction (Interface/Contract), không để tầng nghiệp vụ phụ thuộc trực tiếp vào chi tiết cụ thể như MySQL hay SMTP.",
+      "code_snippet": "$this->app->bind(MailDriver::class, SesMailDriver::class);",
+      "options": [
+        "Module cấp cao phải new trực tiếp class cấp thấp bên trong constructor",
+        "Module cấp thấp phụ thuộc ngược vào Controller",
+        "Cả hai cùng phụ thuộc vào Abstraction (Interface/Contract)",
+        "Chỉ phụ thuộc qua file helper toàn cục"
+      ],
+      "correct_index": 2,
+      "difficulty": "advanced",
+      "starter_order": 5
+    },
+    {
+      "topic_tag": "SRP",
+      "question": "Dấu hiệu nào cho thấy một controller Laravel vi phạm SRP?",
+      "hint": "Đếm số lý do khiến class phải sửa.",
+      "answer": "Class phải sửa vì nhiều lý do khác nhau: vd. `UserController` vừa validate, vừa tính nghiệp vụ, vừa gửi email, vừa xuất Excel. Tách thành FormRequest, Service/Action, Notification, Export.",
+      "code_snippet": "",
+      "options": [
+        "Controller có nhiều route và nhiều action cho cùng một resource",
+        "Controller kế thừa `Controller` gốc",
+        "Controller nhận service qua Dependency Injection thay vì tự tạo bằng `new`",
+        "Controller vừa validate, tính nghiệp vụ, gửi mail và xuất file"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "OCP",
+      "question": "Đoạn code bên dưới vi phạm nguyên lý nào, và vì sao?",
+      "hint": "Thêm định dạng mới thì phải làm gì?",
+      "answer": "Vi phạm OCP: mỗi lần thêm định dạng mới phải sửa hàm này. Cách sửa: interface `ReportExporter`, mỗi định dạng một class, chọn class theo map hoặc qua container.",
+      "code_snippet": "function export(string $type, array $rows): string {\n    switch ($type) {\n        case 'pdf': return $this->toPdf($rows);\n        case 'csv': return $this->toCsv($rows);\n        // thêm 'xlsx' => phải sửa hàm này\n    }\n}",
+      "options": [
+        "OCP, vì thêm định dạng mới phải sửa lại hàm `export()`",
+        "SRP, vì một hàm vừa nhận tham số `$type` vừa trả về dữ liệu đã xuất",
+        "LSP, vì câu lệnh `switch` làm lớp con không thay được lớp cha",
+        "Không vi phạm nguyên lý nào"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "LSP",
+      "question": "Vì sao `Square extends Rectangle` là ví dụ kinh điển vi phạm LSP?",
+      "hint": "Code dùng Rectangle kỳ vọng điều gì khi gọi `setWidth()`?",
+      "answer": "Code dùng `Rectangle` kỳ vọng `setWidth()` không đổi chiều cao. `Square` buộc hai cạnh bằng nhau nên phá vỡ kỳ vọng đó; thay `Square` vào chỗ `Rectangle` cho diện tích sai.",
+      "code_snippet": "function stretch(Rectangle $r): int {\n    $r->setWidth(5);\n    $r->setHeight(4);\n    return $r->area(); // kỳ vọng 20, Square trả 16\n}",
+      "options": [
+        "Vì Square có ít thuộc tính hơn Rectangle nên không gọi được `setHeight()` của lớp cha",
+        "Square phá vỡ kỳ vọng của Rectangle: đổi chiều rộng không được làm đổi chiều cao",
+        "Vì PHP không cho kế thừa class hình học",
+        "Vì Square nên là interface"
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "ISP",
+      "question": "Interface `Worker` có `work()` và `eat()`, nhưng `Robot` buộc phải cài `eat()` rỗng. Thiết kế này vi phạm nguyên lý nào?",
+      "hint": "Client bị ép phụ thuộc vào phương thức không dùng.",
+      "answer": "ISP: không nên ép class phụ thuộc vào phương thức nó không dùng. Tách thành `Workable` và `Feedable`; `Robot` chỉ implement `Workable`.",
+      "code_snippet": "",
+      "options": [
+        "Single Responsibility Principle (SRP)",
+        "Open/Closed Principle (OCP)",
+        "Interface Segregation Principle (ISP)",
+        "Dependency Inversion Principle (DIP)"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "DIP",
+      "question": "Dependency Inversion Principle (DIP) và Dependency Injection (DI) khác nhau thế nào?",
+      "hint": "Một cái là nguyên lý, một cái là kỹ thuật.",
+      "answer": "DIP là nguyên lý thiết kế: module cấp cao và cấp thấp cùng phụ thuộc abstraction. DI là kỹ thuật truyền phụ thuộc từ bên ngoài vào (qua constructor, setter). DI giúp hiện thực DIP, nhưng inject một class cụ thể thì vẫn chưa đạt DIP.",
+      "code_snippet": "",
+      "options": [
+        "DIP là nguyên lý phụ thuộc abstraction; DI là kỹ thuật truyền phụ thuộc từ ngoài vào",
+        "Hai tên gọi của cùng một thứ",
+        "DI là nguyên lý thiết kế trong SOLID, còn DIP là tên container DI có sẵn trong Laravel",
+        "DIP chỉ áp dụng cho database"
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "LSP",
+      "question": "Theo LSP, lớp con ghi đè một phương thức được phép thay đổi điều kiện đầu vào (precondition) thế nào?",
+      "hint": "Code gọi qua kiểu cha chỉ biết điều kiện của lớp cha.",
+      "answer": "Lớp con chỉ được giữ nguyên hoặc nới lỏng điều kiện đầu vào, và giữ nguyên hoặc làm chặt hơn cam kết đầu ra. `Discount::apply()` nhận mọi số tiền ≥ 0 thì `VipDiscount::apply()` không được từ chối số tiền dưới 100.000, vì code gọi qua `Discount` không biết điều kiện đó.",
+      "code_snippet": "class VipDiscount extends Discount {\n    public function apply(int $amount): int {\n        if ($amount < 100_000) throw new InvalidArgumentException();\n        return parent::apply($amount);\n    }\n}",
+      "options": [
+        "Được đòi hỏi chặt hơn, vì lớp con chuyên biệt hơn nên xử lý ít trường hợp hơn",
+        "Thay đổi tuỳ ý, miễn là giữ nguyên tên phương thức và số lượng tham số",
+        "Không được ghi đè phương thức của lớp cha, chỉ được thêm phương thức mới",
+        "Chỉ được giữ nguyên hoặc nới lỏng, không được đòi hỏi chặt hơn lớp cha"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Áp dụng SOLID",
+      "question": "Khi nào áp dụng SOLID quá tay trở thành vấn đề?",
+      "hint": "YAGNI.",
+      "answer": "Khi tạo interface và lớp trừu tượng cho mọi thứ dù chỉ có một cài đặt và chưa có nhu cầu thay đổi: code dài, khó đọc (over-engineering). Chỉ tách khi có lý do thay đổi thật.",
+      "code_snippet": "",
+      "options": [
+        "Không bao giờ: càng nhiều interface và lớp trừu tượng thì code càng dễ bảo trì, dễ test",
+        "Khi tạo interface cho mọi thứ dù chỉ có một cài đặt và chưa có nhu cầu thay đổi",
+        "Khi project dùng Laravel",
+        "Khi class có hơn 3 phương thức, vì SOLID giới hạn số phương thức của mỗi class"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    }
+  ]
+}

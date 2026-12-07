@@ -1,0 +1,255 @@
+"""P11: built-in question packs, the pack library API and starter cards drawn from the packs."""
+
+from __future__ import annotations
+
+import json
+import sqlite3
+import threading
+import time
+from collections import Counter
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.packs import PACKS, load_packs
+from app.seed import STARTER_QUESTIONS
+
+# Categories the Learn screen can filter by (web/src/pages/LearnPage.tsx, mobile/src/screens/LearnScreen.tsx).
+LEARN_CATEGORIES = {"SOLID Principles", "PHP Basics", "Laravel Advanced", "Database & SQL", "OOP & Design Patterns"}
+
+
+@pytest.fixture()
+def env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    db_file = tmp_path / "packs.db"
+    monkeypatch.setenv("LEARNING_LAB_DB_PATH", str(db_file))
+
+    from app import config
+    from app.main import create_app
+
+    monkeypatch.setattr(config, "DB_PATH", db_file)
+    with TestClient(create_app()) as client:
+        yield client, db_file
+
+
+def auth(token: str) -> dict[str, str]:
+    return {"Authorization": f"Bearer {token}"}
+
+
+def register(client: TestClient, email: str) -> str:
+    res = client.post("/api/auth/register", json={"email": email, "username": "Lan", "password": "secret123"})
+    assert res.status_code == 201, res.text
+    return res.json()["access_token"]
+
+
+def packs_by_id(client: TestClient, token: str) -> dict[str, dict]:
+    res = client.get("/api/packs", headers=auth(token))
+    assert res.status_code == 200, res.text
+    return {p["id"]: p for p in res.json()["items"]}
+
+
+def vault_questions(db_file: Path, token_user_id: int) -> list[str]:
+    with sqlite3.connect(db_file) as conn:
+        return [r[0] for r in conn.execute("SELECT question FROM questions WHERE user_id = ?", (token_user_id,))]
+
+
+# ---- pack files -------------------------------------------------------------------------------
+
+
+def test_six_packs_load_in_learning_order_with_learn_categories():
+    assert list(PACKS) == ["php-basics", "oop", "solid", "laravel", "sql", "design-patterns"]
+    for pack in PACKS.values():
+        assert pack.category in LEARN_CATEGORIES, pack.id
+        assert 10 <= len(pack.questions) <= 15, pack.id
+
+
+def test_correct_answers_are_not_always_the_first_option():
+    positions = Counter(q.correct_index for p in PACKS.values() for q in p.questions)
+    total = sum(positions.values())
+    assert all(positions[i] / total >= 0.15 for i in range(4)), positions
+    for pack in PACKS.values():
+        assert len({q.correct_index for q in pack.questions}) >= 3, pack.id
+
+
+def strictly_longest_correct(packs) -> int:
+    """How many questions have a correct option longer than every other option."""
+    count = 0
+    for pack in packs:
+        for q in pack.questions:
+            lengths = [len(o) for o in q.options]
+            if lengths[q.correct_index] == max(lengths) and lengths.count(max(lengths)) == 1:
+                count += 1
+    return count
+
+
+def test_the_longest_option_is_rarely_the_answer():
+    """Review P11 S1: picking the longest option used to be right in 63 of 72 questions."""
+    total = sum(len(p.questions) for p in PACKS.values())
+    assert strictly_longest_correct(PACKS.values()) / total <= 0.25  # no better than a blind guess
+    for pack in PACKS.values():
+        assert strictly_longest_correct([pack]) <= 4, pack.id
+
+
+def test_starter_cards_come_from_the_packs_in_order():
+    assert len(STARTER_QUESTIONS) == 15
+    # Registration seeds the first 6: the five SOLID cards and Visibility, as before P11.
+    assert [q["topic_tag"] for q in STARTER_QUESTIONS[:6]] == ["SRP", "OCP", "LSP", "ISP", "DIP", "Visibility"]
+    pack_texts = {q.question for p in PACKS.values() for q in p.questions}
+    assert all(q["question"] in pack_texts for q in STARTER_QUESTIONS)
+    assert len({q["correct_index"] for q in STARTER_QUESTIONS}) == 4
+
+
+def write_pack(directory: Path, pack_id: str, **overrides) -> None:
+    question = {
+        "topic_tag": "T", "question": f"Câu hỏi của {pack_id}?", "hint": "", "answer": "Đáp án",
+        "code_snippet": "", "options": ["A", "B", "C", "D"], "correct_index": 1, "difficulty": "beginner",
+    }
+    question.update(overrides.pop("question_overrides", {}))
+    doc = {"id": pack_id, "title": "Gói thử", "description": "Mô tả", "category": "PHP Basics", "order": 1, "questions": [question]}
+    doc.update(overrides)
+    (directory / f"{pack_id}.json").write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        {"question_overrides": {"correct_index": 4}},
+        {"question_overrides": {"options": ["A", "A", "C", "D"]}},
+        {"question_overrides": {"options": ["A", "B", "C"]}},
+        {"question_overrides": {"question": " Có khoảng trắng ở đầu?"}},
+        {"question_overrides": {"unknown_field": 1}},
+        {"id": "khac-ten-file"},
+    ],
+)
+def test_a_broken_pack_file_stops_loading(tmp_path: Path, case: dict):
+    write_pack(tmp_path, "goi-loi", **case)
+    with pytest.raises(ValueError):
+        load_packs(tmp_path)
+
+
+def test_the_same_question_in_two_packs_stops_loading(tmp_path: Path):
+    write_pack(tmp_path, "goi-a", question_overrides={"question": "Câu hỏi giống nhau?"})
+    write_pack(tmp_path, "goi-b", order=2, question_overrides={"question": "Câu hỏi giống nhau?"})
+    with pytest.raises(ValueError, match="cả gói"):
+        load_packs(tmp_path)
+
+
+def test_two_packs_with_the_same_order_stop_loading(tmp_path: Path):
+    write_pack(tmp_path, "goi-a")
+    write_pack(tmp_path, "goi-b")
+    with pytest.raises(ValueError, match="order"):
+        load_packs(tmp_path)
+
+
+def test_list_is_in_learning_order(env):
+    client, _ = env
+    res = client.get("/api/packs", headers=auth(register(client, "lan@example.com")))
+    assert [p["id"] for p in res.json()["items"]] == list(PACKS)
+
+
+# ---- API --------------------------------------------------------------------------------------
+
+
+def test_packs_require_a_token(env):
+    client, _ = env
+    assert client.get("/api/packs").status_code == 401
+    assert client.post("/api/packs/sql/install").status_code == 401
+
+
+def test_list_counts_the_starter_cards_a_new_account_already_has(env):
+    client, _ = env
+    packs = packs_by_id(client, register(client, "lan@example.com"))
+    assert packs["solid"]["installed_count"] == 5
+    assert packs["oop"]["installed_count"] == 0
+    assert packs["php-basics"]["installed_count"] == 1
+    assert packs["sql"] == {
+        "id": "sql", "title": "SQL & Database", "description": PACKS["sql"].description,
+        "category": "Database & SQL", "question_count": 12, "installed_count": 0,
+    }
+
+    guest = client.post("/api/auth/guest").json()["access_token"]
+    guest_packs = packs_by_id(client, guest)
+    assert sum(p["installed_count"] for p in guest_packs.values()) == len(STARTER_QUESTIONS)
+
+
+def test_install_adds_only_missing_cards_and_is_idempotent(env):
+    client, db_file = env
+    token = register(client, "lan@example.com")
+    user_id = client.get("/api/auth/me", headers=auth(token)).json()["id"]
+
+    first = client.post("/api/packs/solid/install", headers=auth(token))
+    assert first.status_code == 200, first.text
+    assert first.json()["added"] == 7  # 12 cards, 5 already seeded at registration
+    assert first.json()["pack"]["installed_count"] == 12
+
+    again = client.post("/api/packs/solid/install", headers=auth(token)).json()
+    assert again["added"] == 0 and again["unlocked_badges"] == []
+
+    texts = vault_questions(db_file, user_id)
+    assert len(texts) == len(set(texts)) == 6 + 7
+
+
+def test_installed_cards_keep_the_pack_answer_and_can_be_studied(env):
+    client, db_file = env
+    token = register(client, "lan@example.com")
+    assert client.post("/api/packs/sql/install", headers=auth(token)).json()["added"] == 12
+
+    pack_card = PACKS["sql"].questions[-1]
+    with sqlite3.connect(db_file) as conn:
+        qid, correct, source, category = conn.execute(
+            "SELECT id, correct_index, source_type, category FROM questions WHERE question = ?", (pack_card.question,)
+        ).fetchone()
+    assert (correct, source, category) == (pack_card.correct_index, "seed", "Database & SQL")
+
+    res = client.post("/api/study/answer", headers=auth(token),
+                      json={"question_id": qid, "quality": 1, "selected_option_index": correct, "mode": "quiz"})
+    assert res.status_code == 200 and res.json()["is_correct"] is True
+
+
+def test_one_users_install_does_not_show_for_another(env):
+    client, _ = env
+    a, b = register(client, "a@example.com"), register(client, "b@example.com")
+    client.post("/api/packs/sql/install", headers=auth(a))
+    assert packs_by_id(client, a)["sql"]["installed_count"] == 12
+    assert packs_by_id(client, b)["sql"]["installed_count"] == 0
+
+
+def test_unknown_pack_is_404_and_bad_id_is_422(env):
+    client, _ = env
+    token = register(client, "lan@example.com")
+    missing = client.post("/api/packs/docker/install", headers=auth(token))
+    assert missing.status_code == 404 and missing.json()["detail"] == "Không tìm thấy gói câu hỏi"
+
+    bad = client.post("/api/packs/Bad_ID/install", headers=auth(token))
+    assert bad.status_code == 422
+    assert bad.json()["detail"][0]["msg"].startswith("Mã gói")
+
+
+def test_two_installs_at_once_do_not_duplicate_cards(env, monkeypatch: pytest.MonkeyPatch):
+    client, db_file = env
+    token = register(client, "lan@example.com")
+    user_id = client.get("/api/auth/me", headers=auth(token)).json()["id"]
+
+    from app.routers import packs as packs_router
+
+    real = packs_router.owned_questions
+
+    def slow_owned(db, uid):  # widen the read-then-insert window so a missing lock shows up every run
+        owned = real(db, uid)
+        time.sleep(0.3)
+        return owned
+
+    monkeypatch.setattr(packs_router, "owned_questions", slow_owned)
+    results: list[int] = []
+    threads = [
+        threading.Thread(target=lambda: results.append(client.post("/api/packs/oop/install", headers=auth(token)).json()["added"]))
+        for _ in range(2)
+    ]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+
+    assert sorted(results) == [0, 12]
+    texts = vault_questions(db_file, user_id)
+    assert len(texts) == len(set(texts))

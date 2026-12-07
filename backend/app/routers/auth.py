@@ -83,6 +83,7 @@ def serialize_user(conn: sqlite3.Connection, user: dict[str, Any]) -> dict[str, 
         "reminder_enabled": bool(user["reminder_enabled"]),
         "preferred_topics": topics,
         "ai_provider": user["ai_provider"],
+        "onboarded": user["onboarded_at"] is not None,
         "badges_unlocked": len(unlocked_map),
         "badges": badges,
         "vault_count": vault_count,
@@ -282,6 +283,9 @@ def update_me(
     if payload.ai_provider is not None:
         updates.append("ai_provider = ?")
         values.append(payload.ai_provider)
+    if payload.onboarded:
+        updates.append("onboarded_at = COALESCE(onboarded_at, ?)")
+        values.append(datetime.now(timezone.utc).isoformat())
 
     if updates:
         values.append(user["id"])

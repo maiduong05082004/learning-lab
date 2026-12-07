@@ -1,0 +1,190 @@
+{
+  "id": "sql",
+  "title": "SQL & Database",
+  "description": "JOIN, GROUP BY, index, EXPLAIN, transaction, chuẩn hoá, phân trang và chống SQL injection.",
+  "category": "Database & SQL",
+  "order": 5,
+  "questions": [
+    {
+      "topic_tag": "Indexing",
+      "question": "Nguyên tắc chọn thứ tự cột trong Composite Index `(user_id, status, created_at)` là gì?",
+      "hint": "Quy tắc tiền tố trái nhất (Leftmost Prefix Rule) và độ chọn lọc (selectivity).",
+      "answer": "Đặt cột lọc bằng (`=`) có độ chọn lọc cao ở đầu (`user_id`, `status`), cột lọc khoảng (`>`, `BETWEEN`, `ORDER BY`) ở cuối (`created_at`) để tận dụng Leftmost Prefix của B-Tree.",
+      "code_snippet": "CREATE INDEX idx_orders_user_status_date ON orders (user_id, status, created_at);",
+      "options": [
+        "Luôn đặt cột có nhiều giá trị khác nhau nhất lên đầu, bất kể truy vấn lọc thế nào",
+        "Thứ tự cột không quan trọng, MySQL tự sắp lại cột trong index cho hợp với truy vấn",
+        "Chỉ tạo Composite Index trên các cột NULL",
+        "Ưu tiên cột lọc bằng (=) trước, cột lọc khoảng/sắp xếp (range/ORDER BY) ở sau"
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced",
+      "starter_order": 14
+    },
+    {
+      "topic_tag": "JOIN",
+      "question": "INNER JOIN khác LEFT JOIN thế nào?",
+      "hint": "Hàng không khớp ở bảng phải thì sao?",
+      "answer": "INNER JOIN chỉ giữ các hàng khớp ở cả hai bảng. LEFT JOIN giữ mọi hàng của bảng trái; cột của bảng phải là NULL khi không có hàng khớp.",
+      "code_snippet": "SELECT u.name, COUNT(o.id) AS orders\nFROM users u\nLEFT JOIN orders o ON o.user_id = u.id\nGROUP BY u.id;",
+      "options": [
+        "LEFT giữ mọi hàng của bảng phải; INNER giữ mọi hàng bảng trái, thiếu thì điền NULL",
+        "INNER chỉ giữ hàng khớp cả hai bảng; LEFT giữ mọi hàng bảng trái, thiếu thì NULL",
+        "Hai loại cho kết quả giống nhau",
+        "INNER JOIN luôn chậm hơn LEFT JOIN"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "GROUP BY",
+      "question": "Khác biệt giữa `WHERE` và `HAVING` là gì?",
+      "hint": "Lọc trước hay sau khi gộp nhóm?",
+      "answer": "`WHERE` lọc từng hàng trước khi `GROUP BY`. `HAVING` lọc các nhóm sau khi gộp, nên dùng được hàm tổng hợp như `COUNT(*) > 5`.",
+      "code_snippet": "SELECT user_id, COUNT(*) AS total\nFROM orders\nWHERE status = 'paid'\nGROUP BY user_id\nHAVING COUNT(*) > 5;",
+      "options": [
+        "`HAVING` chỉ dùng với `JOIN`",
+        "`WHERE` lọc nhóm sau khi gộp, còn `HAVING` lọc từng hàng trước khi gộp",
+        "Hai mệnh đề thay thế cho nhau được",
+        "`WHERE` lọc hàng trước khi gộp, `HAVING` lọc nhóm sau khi gộp"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "SQL Injection",
+      "question": "Cách đúng để chống SQL injection trong PHP là gì?",
+      "hint": "Đừng nối chuỗi input vào câu SQL.",
+      "answer": "Dùng prepared statement với tham số ràng buộc (PDO `prepare` + `execute([$email])`). Eloquent và Query Builder tự làm việc này. Không nối input vào chuỗi SQL; `addslashes()` không đủ an toàn.",
+      "code_snippet": "$stmt = $pdo->prepare('SELECT * FROM users WHERE email = ?');\n$stmt->execute([$email]);",
+      "options": [
+        "Dùng prepared statement với tham số ràng buộc",
+        "Dùng `addslashes()` cho mọi input",
+        "Chỉ kiểm tra input ở JavaScript phía trình duyệt",
+        "Đổi tên bảng thành tên khó đoán"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "ACID",
+      "question": "Chữ \"I\" trong ACID nghĩa là gì?",
+      "hint": "Các transaction chạy cùng lúc.",
+      "answer": "Isolation (cô lập): các transaction chạy đồng thời không thấy trạng thái dở dang của nhau. Mức độ cô lập tuỳ isolation level (READ COMMITTED, REPEATABLE READ, SERIALIZABLE).",
+      "code_snippet": "",
+      "options": [
+        "Index: mọi truy vấn trong transaction phải dùng index để không khoá cả bảng",
+        "Integrity: dữ liệu luôn thoả mọi ràng buộc khoá ngoại sau mỗi transaction",
+        "Isolation: transaction đồng thời không thấy trạng thái dở dang của nhau",
+        "Increment: id luôn tự tăng"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Chuẩn hoá",
+      "question": "Chuẩn hoá (normalization) dữ liệu nhằm mục đích gì?",
+      "hint": "Tên và địa chỉ khách lặp lại ở mỗi đơn hàng.",
+      "answer": "Giảm dư thừa và lỗi khi cập nhật bằng cách tách bảng theo phụ thuộc dữ liệu (1NF, 2NF, 3NF). Vd. tách `customers` khỏi `orders` thay vì lặp tên, địa chỉ khách ở mỗi đơn.",
+      "code_snippet": "",
+      "options": [
+        "Gộp dữ liệu liên quan vào một bảng rộng để truy vấn không cần JOIN, đọc nhanh hơn",
+        "Giảm dư thừa và lỗi cập nhật bằng cách tách bảng theo phụ thuộc dữ liệu",
+        "Mã hoá toàn bộ cột nhạy cảm",
+        "Tự động tạo index cho mọi cột"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "EXPLAIN",
+      "question": "Lệnh `EXPLAIN SELECT ...` trong MySQL dùng để làm gì?",
+      "hint": "Kế hoạch thực thi.",
+      "answer": "Xem kế hoạch thực thi của truy vấn: có dùng index không (cột `key`), kiểu truy cập (`type`), ước tính số hàng phải quét (`rows`). `type = ALL` nghĩa là quét toàn bảng.",
+      "code_snippet": "",
+      "options": [
+        "Xem kế hoạch thực thi: index nào được dùng, quét bao nhiêu hàng",
+        "Giải thích lỗi cú pháp của câu SQL và gợi ý cách sửa từng vị trí sai",
+        "Chạy truy vấn rồi lưu kết quả vào cache để lần sau trả về nhanh hơn",
+        "Xuất kết quả ra file CSV"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Indexing",
+      "question": "Nhược điểm của việc tạo quá nhiều index là gì?",
+      "hint": "Mỗi lần ghi dữ liệu thì sao?",
+      "answer": "Mỗi INSERT/UPDATE/DELETE phải cập nhật thêm mọi index liên quan nên ghi chậm hơn và tốn dung lượng. Index trên cột ít giá trị khác nhau (độ chọn lọc thấp) thường không giúp đọc nhanh hơn.",
+      "code_snippet": "",
+      "options": [
+        "Đọc dữ liệu chậm hơn vì MySQL phải duyệt hết mọi index trước mỗi câu SELECT",
+        "Không có nhược điểm nào",
+        "Mỗi bảng chỉ được tối đa 3 index, vượt quá thì lệnh CREATE INDEX báo lỗi",
+        "Ghi dữ liệu chậm hơn và tốn dung lượng; index độ chọn lọc thấp ít tác dụng"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Indexing",
+      "question": "Vì sao `WHERE name LIKE '%son'` không dùng được index B-tree trên cột `name`?",
+      "hint": "B-tree sắp xếp theo phần nào của chuỗi?",
+      "answer": "B-tree sắp theo tiền tố của chuỗi. Wildcard ở đầu khiến database không biết bắt đầu tìm từ đâu nên phải quét toàn bộ. `LIKE 'son%'` thì dùng được index. Tìm từ khoá trong văn bản nên dùng full-text index.",
+      "code_snippet": "",
+      "options": [
+        "Vì `LIKE` không bao giờ dùng được index, kể cả với mẫu `'son%'`",
+        "Vì cột `name` kiểu VARCHAR, index chỉ áp dụng cho phép so sánh bằng (=)",
+        "B-tree sắp theo tiền tố, wildcard ở đầu buộc phải quét toàn bộ",
+        "Vì index chỉ dùng cho số nguyên"
+      ],
+      "correct_index": 2,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Indexing",
+      "question": "Trong MySQL, `WHERE YEAR(created_at) = 2026` có vấn đề gì về hiệu năng?",
+      "hint": "Bọc cột trong hàm.",
+      "answer": "Bọc cột trong hàm khiến index trên `created_at` không dùng được, database phải tính `YEAR()` cho từng hàng. Viết lại thành khoảng giá trị để dùng được index.",
+      "code_snippet": "-- dùng được index\nWHERE created_at >= '2026-01-01'\n  AND created_at <  '2027-01-01'",
+      "options": [
+        "Không có vấn đề, MySQL tự viết lại `YEAR()` thành khoảng ngày để dùng index",
+        "Bọc cột trong hàm làm mất tác dụng index; nên viết thành khoảng ngày",
+        "`YEAR()` chỉ chạy được trên PostgreSQL",
+        "Phải thêm `LIMIT` thì mới chạy"
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "COUNT",
+      "question": "`COUNT(*)` khác `COUNT(email)` thế nào?",
+      "hint": "Giá trị NULL.",
+      "answer": "`COUNT(*)` đếm mọi hàng. `COUNT(email)` chỉ đếm các hàng có `email` khác NULL.",
+      "code_snippet": "",
+      "options": [
+        "`COUNT(*)` đếm mọi hàng, `COUNT(email)` bỏ qua hàng có email NULL",
+        "`COUNT(email)` đếm số email khác nhau, giống hệt `COUNT(DISTINCT email)`",
+        "Hai cách luôn cho cùng kết quả",
+        "`COUNT(*)` bỏ qua hàng có NULL ở bất kỳ cột nào, `COUNT(email)` thì không"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Phân trang",
+      "question": "Vì sao `LIMIT 20 OFFSET 100000` chậm, và khắc phục thế nào?",
+      "hint": "Database vẫn phải đọc qua những hàng bị bỏ.",
+      "answer": "Database vẫn phải đọc rồi bỏ qua 100.000 hàng đầu. Dùng keyset (cursor) pagination: lọc theo khoá của hàng cuối trang trước, vd. `WHERE id < :last_id ORDER BY id DESC LIMIT 20`. Laravel có `cursorPaginate()`.",
+      "code_snippet": "SELECT * FROM posts\nWHERE id < :last_id\nORDER BY id DESC\nLIMIT 20;",
+      "options": [
+        "Vì `LIMIT` không dùng được với `ORDER BY`",
+        "Vì OFFSET lớn khoá cả bảng trong lúc đọc; nên tăng `innodb_buffer_pool_size`",
+        "Không chậm: OFFSET nhảy thẳng tới hàng thứ 100000 nhờ index khoá chính",
+        "Phải đọc rồi bỏ qua mọi hàng phía trước; dùng keyset/cursor pagination"
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced"
+    }
+  ]
+}

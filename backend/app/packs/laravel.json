@@ -1,0 +1,193 @@
+{
+  "id": "laravel",
+  "title": "Laravel thực chiến",
+  "description": "Container, Eloquent, Queue, middleware, Form Request, migration, event và transaction trong Laravel.",
+  "category": "Laravel Advanced",
+  "order": 4,
+  "questions": [
+    {
+      "topic_tag": "Service Container",
+      "question": "Làm thế nào Service Container trong Laravel hỗ trợ Dependency Injection?",
+      "hint": "Tự động resolve dependencies qua constructor.",
+      "answer": "Service Container sử dụng PHP Reflection API để kiểm tra type-hint của constructor/method, tự động khởi tạo hoặc lấy instance đã bind/singleton và truyền vào lúc runtime.",
+      "code_snippet": "$this->app->singleton(MetricsClient::class, fn () => new MetricsClient(config('services.metrics')));",
+      "options": [
+        "Quét thư mục app khi deploy rồi sinh sẵn một file PHP chứa mọi object đã khởi tạo",
+        "Dùng Reflection API để tự động resolve các type-hint và inject implementation đã bind",
+        "Chỉ hoạt động khi viết facade static",
+        "Đọc danh sách dependency khai báo trong file .env rồi khởi tạo theo đúng thứ tự đã liệt kê"
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced",
+      "starter_order": 10
+    },
+    {
+      "topic_tag": "Eloquent ORM",
+      "question": "Cách phát hiện và xử lý lỗi N+1 Query trong Laravel Eloquent?",
+      "hint": "Đếm số truy vấn khi lặp 20 đơn hàng và đọc `$order->customer` trong vòng lặp.",
+      "answer": "Dùng `with()` hoặc `load()` để Eager Load: mỗi quan hệ chỉ tốn thêm 1 truy vấn dù có bao nhiêu bản ghi (ví dụ trên: 1 truy vấn `orders` + 3 truy vấn cho `customer`, `items`, `items.product`, cộng 1 truy vấn đếm của `paginate`). Đồng thời bật `Model::preventLazyLoading(!app()->isProduction())` trong AppServiceProvider để phát hiện sớm.",
+      "code_snippet": "Order::with(['customer', 'items.product'])->paginate(20);",
+      "options": [
+        "Chuyển toàn bộ quan hệ thành raw string JSON",
+        "Gọi quan hệ bên trong vòng lặp foreach và bật cache query cho từng lần lặp",
+        "Dùng ::with() để Eager Load và preventLazyLoading() ở môi trường local",
+        "Tắt query log trong Telescope và tăng `max_connections` để chịu thêm truy vấn"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "starter_order": 11
+    },
+    {
+      "topic_tag": "Queue & Jobs",
+      "question": "Tại sao nên đẩy tác vụ gửi email hoặc gọi AI API vào Laravel Queue (`ShouldQueue`)?",
+      "hint": "Trải nghiệm người dùng (response time) và khả năng retry khi lỗi tạm thời.",
+      "answer": "Queue giúp HTTP request trả phản hồi tức thì cho người dùng, xử lý bất đồng bộ ở background worker, hỗ trợ retry/backoff và kiểm soát tải hệ thống.",
+      "code_snippet": "class AnalyzeNoteJob implements ShouldQueue { public int $tries = 3; }",
+      "options": [
+        "Để email được gửi xong trước khi trả response, bảo đảm người dùng nhận mail ngay",
+        "Vì Laravel chặn gửi email trong Controller để tránh lộ cấu hình SMTP ra response",
+        "Để lưu toàn bộ email vào localStorage",
+        "Giảm thời gian phản hồi HTTP, xử lý nền và hỗ trợ retry tự động khi lỗi"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate",
+      "starter_order": 12
+    },
+    {
+      "topic_tag": "Lifecycle",
+      "question": "Phân biệt `register()` và `boot()` trong một Laravel ServiceProvider?",
+      "hint": "Thứ tự khởi tạo các service trong container.",
+      "answer": "`register()` chỉ dùng để bind service vào Container (chưa chắc các service khác đã sẵn sàng). `boot()` chạy sau khi tất cả provider đã register xong, an toàn để đăng ký route, event, observer hoặc view composer.",
+      "code_snippet": "public function register(): void { $this->app->bind(...); }\npublic function boot(): void { Gate::define(...); }",
+      "options": [
+        "register() chỉ bind vào Container; boot() chạy sau khi mọi provider đã đăng ký xong",
+        "boot() chạy trước register(), nên mọi binding phải đặt trong boot() mới dùng được",
+        "register() dùng để chạy migration, còn boot() dùng để build asset Vite trước mỗi request",
+        "Hai phương thức giống hệt nhau, chỉ khác tên gọi"
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced",
+      "starter_order": 13
+    },
+    {
+      "topic_tag": "Middleware",
+      "question": "Middleware trong Laravel dùng để làm gì?",
+      "hint": "Lớp lọc quanh request.",
+      "answer": "Lọc request HTTP trước hoặc sau khi tới controller: xác thực (`auth`), CSRF, giới hạn tần suất (`throttle`), ghi log... Gắn theo route, theo nhóm hoặc toàn cục.",
+      "code_snippet": "",
+      "options": [
+        "Định nghĩa cấu trúc bảng và quan hệ giữa các Model trước khi chạy migration",
+        "Thay thế cho Eloquent Model",
+        "Lọc request trước/sau controller: xác thực, CSRF, throttle, log",
+        "Biên dịch Blade thành HTML và nén asset trước khi trả response cho trình duyệt"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Form Request",
+      "question": "Lợi ích chính của Form Request (`php artisan make:request`) là gì?",
+      "hint": "Validation đi đâu?",
+      "answer": "Đưa validation và phân quyền (`authorize()`) ra khỏi controller. Laravel validate trước khi vào action; sai thì tự redirect về hoặc trả 422 JSON. `$request->validated()` chỉ trả dữ liệu đã hợp lệ.",
+      "code_snippet": "",
+      "options": [
+        "Tách validation và phân quyền khỏi controller, tự trả lỗi 422 khi sai",
+        "Tự động lưu mọi request vào database để xem lại lịch sử thay đổi dữ liệu",
+        "Tăng tốc độ xử lý request",
+        "Thay thế middleware xác thực: đăng nhập được kiểm tra ngay trong `rules()`"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Mass assignment",
+      "question": "`$fillable` trên Model chống lại lỗi gì?",
+      "hint": "`User::create($request->all())`",
+      "answer": "Mass assignment: `User::create($request->all())` cho phép người dùng gửi thêm trường như `is_admin=1`. `$fillable` liệt kê các cột được gán hàng loạt; nên dùng cùng `$request->validated()`.",
+      "code_snippet": "",
+      "options": [
+        "SQL injection: giá trị trong `where()` chỉ được escape khi cột nằm trong `$fillable`",
+        "Lỗi N+1 query",
+        "CSRF: chỉ các trường trong `$fillable` mới được nhận từ form có token hợp lệ",
+        "Mass assignment: người dùng gửi thêm trường không được phép như `is_admin`"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Migration",
+      "question": "Vì sao không nên sửa file migration đã chạy trên production?",
+      "hint": "Bảng `migrations` ghi lại gì?",
+      "answer": "Migration đã chạy được ghi vào bảng `migrations` và sẽ không chạy lại. Sửa file cũ thì production và máy đồng đội không nhận thay đổi, schema giữa các nơi lệch nhau. Muốn đổi schema thì tạo migration mới.",
+      "code_snippet": "",
+      "options": [
+        "Laravel phát hiện file đã sửa và tự rollback toàn bộ migration, làm mất dữ liệu",
+        "Migration đã chạy sẽ không chạy lại, sửa file cũ làm schema các môi trường lệch nhau",
+        "File migration là chỉ đọc",
+        "File migration được khoá bằng checksum, sửa xong lệnh `migrate` sẽ báo lỗi và dừng"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Eloquent Scope",
+      "question": "Local scope trong Eloquent (`scopeActive`) dùng để làm gì?",
+      "hint": "Tái dùng điều kiện truy vấn.",
+      "answer": "Đóng gói một điều kiện truy vấn hay dùng thành phương thức trên Model, gọi như `User::active()->latest()->get()`. Tránh lặp `where('active', true)` khắp nơi.",
+      "code_snippet": "public function scopeActive(Builder $query): void\n{\n    $query->where('active', true);\n}\n\n// User::active()->latest()->get();",
+      "options": [
+        "Giới hạn quyền truy cập Model theo user đang đăng nhập, thay cho Policy",
+        "Tạo biến cục bộ chỉ sống trong một truy vấn, tự xoá sau khi query chạy xong",
+        "Đóng gói điều kiện truy vấn hay dùng để gọi lại như `User::active()`",
+        "Đổi tên bảng của Model"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Events",
+      "question": "Khi nào nên dùng Event/Listener trong Laravel?",
+      "hint": "Nghĩ tới lúc người dùng vừa đăng ký: có bao nhiêu việc cần làm theo, và chúng có phụ thuộc nhau không?",
+      "answer": "Khi một hành động kéo theo nhiều việc phụ độc lập: đăng ký xong thì gửi mail chào, tạo ví, ghi log. Code gốc chỉ gọi `event(new UserRegistered($user))`; mỗi listener làm một việc và có thể `ShouldQueue` để chạy nền.",
+      "code_snippet": "",
+      "options": [
+        "Khi một hành động kéo theo nhiều việc phụ độc lập cần tách khỏi code gốc",
+        "Khi cần truy vấn database nhanh hơn nhờ listener chạy song song trong cùng request",
+        "Thay cho mọi lời gọi hàm thông thường để code dễ đọc và chạy nhanh hơn",
+        "Chỉ khi dùng WebSocket"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Config cache",
+      "question": "Sau khi chạy `php artisan config:cache`, vì sao `env('APP_KEY')` gọi trong controller lại trả `null`?",
+      "hint": "Lúc đó Laravel còn đọc `.env` không?",
+      "answer": "Khi config đã được cache, Laravel không nạp file `.env` nữa nên `env()` ngoài thư mục `config/` trả null. Chỉ gọi `env()` trong `config/*.php`; trong code dùng `config('app.key')`.",
+      "code_snippet": "",
+      "options": [
+        "Lệnh cache mã hoá `APP_KEY`, nên `env()` không còn đọc được giá trị gốc",
+        "`env()` chỉ chạy trong Blade và file route, controller phải đọc bằng `getenv()`",
+        "Cần khởi động lại database",
+        "Config đã cache thì `.env` không được nạp nữa; trong code phải dùng `config()`"
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Transaction",
+      "question": "`DB::transaction(function () { ... })` đảm bảo điều gì?",
+      "hint": "Tất cả hoặc không gì cả.",
+      "answer": "Các câu lệnh trong closure cùng thành công, hoặc cùng bị rollback nếu có exception (vd. trừ kho và tạo đơn hàng). Tham số thứ hai là số lần thử lại khi deadlock.",
+      "code_snippet": "DB::transaction(function () use ($order) {\n    $order->product->decrement('stock', $order->qty);\n    $order->save();\n}, attempts: 3);",
+      "options": [
+        "Các câu lệnh được gửi song song trên nhiều kết nối để chạy nhanh hơn",
+        "Các câu lệnh cùng thành công hoặc cùng rollback khi có exception",
+        "Dữ liệu được cache tự động",
+        "Các câu lệnh luôn chạy hết dù có exception, lỗi chỉ được ghi vào log"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    }
+  ]
+}

@@ -18,7 +18,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from . import config
 from .database import db_session, init_db
 from .rate_limit import InMemoryRateLimiter
-from .routers import analyze, auth, stats, study, vault
+from .routers import analyze, auth, packs, stats, study, vault
 from .seed import seed_demo_data
 from .validation_messages import localize
 
@@ -64,6 +64,7 @@ def create_app() -> FastAPI:
     app.include_router(analyze.router)
     app.include_router(study.router)
     app.include_router(stats.router)
+    app.include_router(packs.router)
 
     @app.get("/api/health")
     def health() -> dict[str, str]:

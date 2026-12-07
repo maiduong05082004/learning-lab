@@ -18,6 +18,8 @@ FIELD_LABELS = {
     "reminder_time": "Giờ nhắc",
     "reminder_enabled": "Bật nhắc",
     "preferred_topics": "Chủ đề yêu thích",
+    "pack_id": "Mã gói",
+    "onboarded": "Hoàn tất hướng dẫn",
     "ai_provider": "Bộ phân tích AI",
     "category": "Danh mục",
     "topic_tag": "Thẻ chủ đề",

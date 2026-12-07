@@ -2,12 +2,19 @@
 
 from __future__ import annotations
 
+import json
 import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Iterator
+from typing import Any, Iterator
 
 from . import config
+from .packs import PACKS, starter_questions
+
+# The 15 starter cards as the app seeded them before P11, when the answer was always option A.
+LEGACY_STARTERS_PATH = Path(__file__).with_name("legacy_starters.json")
+# Content columns of a card; a starter card the learner never edited still equals the old card in all of them.
+_CARD_COLUMNS = ("category", "topic_tag", "hint", "answer", "code_snippet", "correct_index", "difficulty")
 
 
 SCHEMA_SQL = """
@@ -29,7 +36,8 @@ CREATE TABLE IF NOT EXISTS users (
     reminder_enabled INTEGER NOT NULL DEFAULT 1,
     preferred_topics TEXT NOT NULL DEFAULT '["SOLID Principles","PHP Basics","Laravel Advanced"]',
     ai_provider TEXT NOT NULL DEFAULT 'builtin',
-    created_at TEXT NOT NULL
+    created_at TEXT NOT NULL,
+    onboarded_at TEXT
 );
 
 CREATE TABLE IF NOT EXISTS questions (
@@ -122,12 +130,83 @@ def get_connection(db_path: Path | None = None) -> sqlite3.Connection:
     return conn
 
 
+def _user_columns(conn: sqlite3.Connection) -> set[str]:
+    return {row["name"] for row in conn.execute("PRAGMA table_info(users)")}
+
+
+def _migrate(conn: sqlite3.Connection) -> None:
+    """Bring a database created by an older version up to date. Each step takes the write lock only when it has work."""
+    _add_onboarded_at(conn)
+    _refresh_legacy_starters(conn)
+
+
+def _add_onboarded_at(conn: sqlite3.Connection) -> None:
+    if "onboarded_at" in _user_columns(conn):
+        return  # already current: the usual restart takes no write lock
+    # Check again under the write lock, so two app processes starting at once cannot both add the column.
+    conn.execute("BEGIN IMMEDIATE")
+    if "onboarded_at" not in _user_columns(conn):
+        conn.execute("ALTER TABLE users ADD COLUMN onboarded_at TEXT")
+        # Accounts from before the first-run guide (P12) already know their way around: never show it to them.
+        conn.execute("UPDATE users SET onboarded_at = created_at")
+    conn.commit()
+
+
+def _options(options_json: str) -> Any:
+    try:
+        return json.loads(options_json)
+    except ValueError:
+        return None
+
+
+def _stale_starters(conn: sqlite3.Connection) -> list[tuple[int, dict[str, Any]]]:
+    """Seed cards still exactly as seeded before P11, with the current version of each: (row id, card)."""
+    legacy = {card["question"]: card for card in json.loads(LEGACY_STARTERS_PATH.read_text(encoding="utf-8"))["cards"]}
+    current = {card["question"]: card for card in starter_questions(PACKS)}
+    rows = conn.execute(
+        f"SELECT id, question, options_json, {', '.join(_CARD_COLUMNS)} FROM questions "
+        f"WHERE source_type = 'seed' AND question IN ({', '.join('?' for _ in legacy)})",
+        list(legacy),
+    ).fetchall()
+    stale = []
+    for row in rows:
+        old, new = legacy[row["question"]], current.get(row["question"])
+        untouched = all(row[c] == old[c] for c in _CARD_COLUMNS) and _options(row["options_json"]) == old["options"]
+        if new is not None and untouched:
+            stale.append((row["id"], new))
+    return stale
+
+
+def _refresh_legacy_starters(conn: sqlite3.Connection) -> None:
+    """
+    Give the starter cards of accounts from before P11 the current pack version (shuffled options, better hints),
+    but only cards the learner never edited. The learning schedule (SM-2 columns, counters) stays as it is.
+    """
+    if not _stale_starters(conn):
+        return  # nothing left to update: the usual restart takes no write lock
+    conn.execute("BEGIN IMMEDIATE")
+    try:
+        # Read again under the lock: a learner may have edited a card since, or another process updated them.
+        # Exactly the columns that were matched are written, so no edit of the learner can be overwritten.
+        assignments = ", ".join(f"{column} = ?" for column in (*_CARD_COLUMNS, "options_json"))
+        for row_id, card in _stale_starters(conn):
+            conn.execute(
+                f"UPDATE questions SET {assignments} WHERE id = ?",
+                (*(card[c] for c in _CARD_COLUMNS), json.dumps(card["options"], ensure_ascii=False), row_id),
+            )
+        conn.commit()
+    except BaseException:
+        conn.rollback()
+        raise
+
+
 def init_db(db_path: Path | None = None) -> None:
-    """Create tables and indexes if they do not exist."""
+    """Create tables and indexes if they do not exist, then migrate older databases."""
     conn = get_connection(db_path)
     try:
         conn.executescript(SCHEMA_SQL)
         conn.commit()
+        _migrate(conn)
     finally:
         conn.close()
 
