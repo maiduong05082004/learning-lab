@@ -1,0 +1,5 @@
+# Runtime dependencies on cPanel (Passenger + a2wsgi). Versions = the ones the test suite passes with locally.
+fastapi==0.165.2
+pydantic==2.14.4
+httpx==0.29.0
+a2wsgi==1.10.11
