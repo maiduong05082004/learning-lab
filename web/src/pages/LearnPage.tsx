@@ -21,6 +21,8 @@ const CATEGORIES = [
   "Laravel Advanced",
   "Database & SQL",
   "OOP & Design Patterns",
+  "Algorithms",
+  "Next.js & React",
   "Custom Notes",
 ];
 
