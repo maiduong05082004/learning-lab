@@ -128,7 +128,7 @@ if (command === 'send') {
 } else if (command === 'watch') {
   const me = readerName();
   const offset = rest[0] ? Number(rest[0]) : undefined;
-  const maxSec = Number(process.env.LL_WATCH_MAX_SEC ?? 1500);
+  const maxSec = Number(process.env.LL_WATCH_MAX_SEC ?? 3600);
   const started = Date.now();
   const queueLines = () => (fs.existsSync(QUEUE) ? fs.readFileSync(QUEUE, 'utf8').split('\n').filter(Boolean) : []);
   const cursor = fs.existsSync(cursorPath(me)) ? Number(fs.readFileSync(cursorPath(me), 'utf8')) || 0 : 0;
