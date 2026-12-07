@@ -14,7 +14,7 @@ Nền tảng học PHP / Laravel / SOLID / OOP / SQL theo kiểu gamification: f
 ## Lệnh kiểm tra (phải xanh trước khi báo xong một phase)
 ```bash
 cd backend && .venv/bin/python -m pytest -q
-cd web && npx tsc --noEmit -p . && npm run build
+cd web && npx tsc --noEmit -p . && npm test && npm run build
 cd mobile && npx tsc --noEmit && npm test && npx expo-doctor
 ```
 Dán output thật vào báo cáo phase. Không đánh ✅ tiêu chí nào chưa tự chạy/kiểm chứng.
