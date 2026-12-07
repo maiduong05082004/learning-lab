@@ -1,0 +1,24 @@
+[Unit]
+Description=Learning Lab API (FastAPI + uvicorn)
+After=network.target
+
+[Service]
+Type=simple
+User=learninglab
+Group=learninglab
+WorkingDirectory=/opt/learning-lab/backend
+EnvironmentFile=/etc/learning-lab/api.env
+# One worker: the rate limiter is in-memory and SQLite has a single writer.
+# --proxy-headers + 127.0.0.1: trust X-Forwarded-For only from the local Nginx, so rate limits see real client IPs.
+ExecStart=/opt/learning-lab/backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8710 --workers 1 --proxy-headers --forwarded-allow-ips=127.0.0.1
+Restart=on-failure
+RestartSec=3
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/learning-lab
+
+[Install]
+WantedBy=multi-user.target

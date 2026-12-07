@@ -1,0 +1,19 @@
+[Unit]
+Description=Delete abandoned Learning Lab guest accounts
+# Runs after the nightly backup, so a deleted guest is still in that day's backup.
+After=learning-lab-backup.service
+
+[Service]
+Type=oneshot
+User=learninglab
+Group=learninglab
+WorkingDirectory=/opt/learning-lab/backend
+EnvironmentFile=/etc/learning-lab/api.env
+# Defaults: never-used guests after 7 days, guests idle for 90 days. Change with --empty-days / --idle-days.
+ExecStart=/opt/learning-lab/backend/.venv/bin/python -m app.guests
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/learning-lab

@@ -1,0 +1,10 @@
+[Unit]
+Description=Learning Lab SQLite backup
+
+[Service]
+Type=oneshot
+User=learninglab
+Group=learninglab
+EnvironmentFile=/etc/learning-lab/api.env
+Environment=BACKUP_DIR=/var/backups/learning-lab
+ExecStart=/opt/learning-lab/deploy/backup-sqlite.sh

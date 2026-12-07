@@ -1,0 +1,9 @@
+[Unit]
+Description=Daily cleanup of abandoned Learning Lab guest accounts
+
+[Timer]
+OnCalendar=*-*-* 04:00:00 Asia/Ho_Chi_Minh
+Persistent=true
+
+[Install]
+WantedBy=timers.target
