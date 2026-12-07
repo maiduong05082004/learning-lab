@@ -10,6 +10,21 @@ import type {
 
 const TOKEN_STORAGE_KEY = "learning_lab_token";
 
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    readonly status: number
+  ) {
+    super(message);
+    this.name = "ApiError";
+  }
+}
+
+/** True when the server rejected the stored token, as opposed to a network or server failure. */
+export function isAuthError(err: unknown): boolean {
+  return err instanceof ApiError && err.status === 401;
+}
+
 export function getStoredToken(): string | null {
   return localStorage.getItem(TOKEN_STORAGE_KEY);
 }
@@ -37,11 +52,15 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     let detail = `HTTP ${res.status}`;
     try {
       const errBody = await res.json();
-      detail = errBody.detail || detail;
+      if (typeof errBody?.detail === "string" && errBody.detail) {
+        detail = errBody.detail;
+      } else if (Array.isArray(errBody?.detail) && typeof errBody.detail[0]?.msg === "string") {
+        detail = errBody.detail[0].msg;
+      }
     } catch {
       // ignore non-json error body
     }
-    throw new Error(detail);
+    throw new ApiError(detail, res.status);
   }
   return res.json() as Promise<T>;
 }
@@ -64,12 +83,24 @@ export const api = {
       body: JSON.stringify(payload),
     }),
 
+  upgradeGuest: (payload: { email: string; username: string; password: string; title?: string }) =>
+    request<{ access_token: string; user: UserProfile }>("/api/auth/upgrade", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+
   getMe: () => request<UserProfile>("/api/auth/me"),
 
   updateProfile: (payload: Partial<UserProfile>) =>
     request<UserProfile>("/api/auth/me", {
       method: "PATCH",
       body: JSON.stringify(payload),
+    }),
+
+  deleteAccount: (password?: string) =>
+    request<{ deleted: boolean }>("/api/auth/me", {
+      method: "DELETE",
+      body: JSON.stringify(password ? { password } : {}),
     }),
 
   listQuestions: (params?: { category?: string; search?: string; due_only?: boolean }) => {

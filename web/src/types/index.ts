@@ -13,6 +13,7 @@ export interface Badge {
 export interface UserProfile {
   id: number;
   email: string;
+  is_guest: boolean;
   username: string;
   title: string;
   avatar_url: string;

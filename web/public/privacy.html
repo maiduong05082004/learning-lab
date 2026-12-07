@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#bb0003" />
+    <title>Chính sách quyền riêng tư — Learning Lab</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --surface: #fff4f4;
+        --surface-low: #ffeced;
+        --surface-lowest: #ffffff;
+        --primary: #bb0003;
+        --primary-container: #ff7764;
+        --on-surface: #4d2126;
+        --on-surface-variant: #824c51;
+        --outline-variant: #de9ca1;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        background-color: var(--surface);
+        color: var(--on-surface);
+        line-height: 1.65;
+        padding: 24px 16px 56px;
+      }
+      .container {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      .hero {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%);
+        color: #fff;
+        border-radius: 28px;
+        padding: 28px 24px;
+        margin-bottom: 24px;
+        box-shadow: 0 20px 40px rgba(77, 33, 38, 0.12);
+      }
+      .hero h1 {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 800;
+        font-size: 1.75rem;
+        margin: 0 0 8px;
+      }
+      .hero p {
+        margin: 0;
+        font-size: 0.92rem;
+        opacity: 0.92;
+      }
+      .card {
+        background: var(--surface-lowest);
+        border-radius: 24px;
+        padding: 24px;
+        margin-bottom: 16px;
+        box-shadow: 0 20px 40px rgba(77, 33, 38, 0.06);
+      }
+      h2 {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 800;
+        font-size: 1.12rem;
+        color: var(--primary);
+        margin: 0 0 10px;
+      }
+      ul {
+        margin: 8px 0 0;
+        padding-left: 20px;
+      }
+      li {
+        margin-bottom: 8px;
+        color: var(--on-surface);
+        font-size: 0.95rem;
+      }
+      p {
+        margin: 0 0 10px;
+        font-size: 0.95rem;
+      }
+      .muted {
+        color: var(--on-surface-variant);
+        font-size: 0.85rem;
+      }
+      .back-link {
+        display: inline-block;
+        margin-top: 8px;
+        padding: 12px 22px;
+        border-radius: 9999px;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%);
+        color: #fff;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <h1>Chính sách quyền riêng tư</h1>
+        <p>Learning Lab — Nền tảng học PHP, Laravel, SOLID, OOP &amp; SQL</p>
+      </header>
+
+      <section class="card">
+        <h2>1. Dữ liệu chúng tôi thu thập</h2>
+        <p>Để cung cấp trải nghiệm học tập cá nhân hoá và đồng bộ tiến độ giữa các thiết bị, Learning Lab lưu trữ các dữ liệu sau:</p>
+        <ul>
+          <li>
+            <strong>Thông tin tài khoản:</strong> Email, tên hiển thị, danh hiệu và mật khẩu (được băm an toàn bằng PBKDF2-HMAC-SHA256). Nếu bạn chọn chế độ Khách, hệ thống tạo một tài khoản khách ẩn danh (<code>guest-*</code>) tách biệt. Tài khoản khách và toàn bộ dữ liệu của nó được <strong>tự động xoá</strong> sau 7 ngày nếu chưa học lần nào, hoặc sau 90 ngày không hoạt động. Tạo tài khoản (giữ nguyên tiến độ) để không bị xoá.
+          </li>
+          <li>
+            <strong>Tiến độ học tập SM-2:</strong> Kho câu hỏi cá nhân, lịch sử phiên học, kết quả trả lời, điểm kinh nghiệm (XP), cấp độ, chuỗi ngày học (streak), huy chương, mục tiêu hằng ngày và cấu hình giờ nhắc ôn tập.
+          </li>
+          <li>
+            <strong>Ghi chú và mã nguồn trong Analyzer:</strong> Nội dung văn bản hoặc đoạn mã bạn dán vào công cụ Analyzer để tạo câu hỏi ôn tập.
+          </li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>2. Xử lý dữ liệu với AI bên thứ ba (Analyzer)</h2>
+        <p>
+          Mặc định, bộ phân tích tích hợp (<code>builtin</code>) xử lý nội dung trực tiếp trên máy chủ của Learning Lab.
+        </p>
+        <p>
+          Khi quản trị viên máy chủ bật API key cho <strong>Google Gemini</strong> hoặc <strong>OpenAI</strong> và tính năng này được sử dụng, đoạn ghi chú hoặc mã nguồn bạn gửi vào Analyzer có thể được chuyển tới dịch vụ Gemini/OpenAI tương ứng chỉ để tạo câu hỏi học tập. Learning Lab không gửi email, mật khẩu hay thông tin định danh cá nhân của bạn tới các dịch vụ AI này.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>3. Lưu trữ &amp; Bảo mật phiên đăng nhập</h2>
+        <p>
+          Token xác thực được lưu cục bộ trên trình duyệt (<code>localStorage</code>) hoặc vùng lưu trữ bảo mật của thiết bị di động (<code>SecureStore</code> trên Android/iOS). Bạn có thể đăng xuất bất kỳ lúc nào.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>4. Quyền xoá tài khoản và dữ liệu</h2>
+        <p>
+          Bạn có toàn quyền xoá vĩnh viễn tài khoản và mọi dữ liệu liên quan ngay trong ứng dụng:
+        </p>
+        <ul>
+          <li>Mở mục <strong>Profile → Cài đặt → Xoá tài khoản</strong> trên Web hoặc ứng dụng Mobile.</li>
+          <li>Xác nhận 2 bước (nhập lại mật khẩu đối với tài khoản đã đăng ký; tài khoản khách không cần mật khẩu).</li>
+          <li>
+            Hệ thống sẽ xoá ngay lập tức tài khoản cùng toàn bộ câu hỏi, lịch sử học, tiến độ SM-2, huy chương và lịch sử Analyzer khỏi cơ sở dữ liệu. Bạn không thể khôi phục dữ liệu đã xoá. Bản sao lưu tự động hằng ngày (chỉ quản trị máy chủ truy cập được, dùng để khắc phục sự cố) còn giữ dữ liệu cũ tối đa 14 ngày rồi tự xoá; chúng tôi không dùng bản sao lưu để khôi phục tài khoản đã xoá.
+          </li>
+        </ul>
+      </section>
+
+      <p class="muted">Cập nhật lần cuối: 07/12/2026 · Learning Lab</p>
+      <a class="back-link" href="/">← Quay lại Learning Lab</a>
+    </main>
+  </body>
+</html>

@@ -266,13 +266,20 @@ export const SettingsView: React.FC<{
   user: UserProfile;
   onBack: () => void;
   onUpdated: (user: UserProfile) => void;
-}> = ({ user, onBack, onUpdated }) => {
+  onDeleted?: () => void;
+}> = ({ user, onBack, onUpdated, onDeleted }) => {
   const [username, setUsername] = useState(user.username);
   const [title, setTitle] = useState(user.title);
   const [dailyGoal, setDailyGoal] = useState(user.daily_goal);
   const [reminderTime, setReminderTime] = useState(user.reminder_time);
   const [reminderEnabled, setReminderEnabled] = useState(user.reminder_enabled);
   const [saved, setSaved] = useState(false);
+
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deletePassword, setDeletePassword] = useState("");
+  const [deleteError, setDeleteError] = useState("");
+  const [deleting, setDeleting] = useState(false);
+  const isGuest = user.is_guest;
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -285,6 +292,24 @@ export const SettingsView: React.FC<{
     });
     onUpdated(updated);
     setSaved(true);
+  };
+
+  const handleDeleteAccount = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setDeleteError("");
+    if (!isGuest && !deletePassword) {
+      setDeleteError("Vui lòng nhập mật khẩu để xác nhận xoá tài khoản");
+      return;
+    }
+    setDeleting(true);
+    try {
+      await api.deleteAccount(isGuest ? undefined : deletePassword);
+      onDeleted?.();
+    } catch (err) {
+      setDeleteError(err instanceof Error ? err.message : "Không thể xoá tài khoản");
+    } finally {
+      setDeleting(false);
+    }
   };
 
   return (
@@ -367,6 +392,95 @@ export const SettingsView: React.FC<{
           Lưu thay đổi
         </button>
       </form>
+
+      <div className="bg-surface-lowest dark:bg-slate-800 rounded-[2rem] p-6 craft-shadow space-y-4">
+        <div className="flex items-center justify-between">
+          <div>
+            <h3 className="font-headline font-bold text-base">Quyền riêng tư &amp; Dữ liệu</h3>
+            <p className="text-xs text-on-surface-variant dark:text-slate-400">
+              Xem cách Learning Lab lưu trữ và xử lý dữ liệu học tập
+            </p>
+          </div>
+          <a
+            href="/privacy.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm font-bold text-primary hover:underline shrink-0"
+          >
+            Chính sách quyền riêng tư ↗
+          </a>
+        </div>
+
+        <hr className="border-surface-container dark:border-slate-700" />
+
+        {!confirmDelete ? (
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <h3 className="font-headline font-bold text-base text-primary">Xoá tài khoản</h3>
+              <p className="text-xs text-on-surface-variant dark:text-slate-400">
+                Xoá vĩnh viễn tài khoản và toàn bộ câu hỏi, tiến độ SM-2, lịch sử học.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setConfirmDelete(true);
+                setDeleteError("");
+                setDeletePassword("");
+              }}
+              className="px-4 py-2 rounded-full border border-primary text-primary font-bold text-xs hover:bg-primary/10 shrink-0"
+            >
+              Xoá tài khoản
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={(e) => void handleDeleteAccount(e)} className="space-y-3 bg-surface-low dark:bg-slate-900 rounded-2xl p-4">
+            <p className="text-sm font-bold text-primary">
+              Xác nhận xoá vĩnh viễn tài khoản
+            </p>
+            <p className="text-xs text-on-surface-variant dark:text-slate-300">
+              Hành động này không thể hoàn tác. Toàn bộ dữ liệu học tập của bạn sẽ bị xoá khỏi hệ thống.
+            </p>
+            {!isGuest ? (
+              <input
+                type="password"
+                value={deletePassword}
+                onChange={(e) => setDeletePassword(e.target.value)}
+                placeholder="Nhập lại mật khẩu để xác nhận"
+                className="w-full bg-surface-lowest dark:bg-slate-800 rounded-xl px-4 py-2.5 text-sm"
+              />
+            ) : (
+              <p className="text-xs italic text-on-surface-variant dark:text-slate-400">
+                Tài khoản khách không cần nhập mật khẩu.
+              </p>
+            )}
+            {deleteError && (
+              <p className="text-xs font-bold text-primary">{deleteError}</p>
+            )}
+            <div className="flex gap-3">
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={() => {
+                  setConfirmDelete(false);
+                  setDeleteError("");
+                  setDeletePassword("");
+                }}
+                className="flex-1 py-2.5 rounded-full bg-surface-lowest dark:bg-slate-800 font-bold text-xs"
+              >
+                Huỷ
+              </button>
+              <button
+                type="submit"
+                disabled={deleting}
+                className="flex-1 py-2.5 rounded-full bg-primary text-white font-bold text-xs disabled:opacity-60"
+              >
+                {deleting ? "Đang xoá..." : "Xác nhận xoá vĩnh viễn"}
+              </button>
+            </div>
+          </form>
+        )}
+      </div>
     </div>
   );
 };
@@ -374,7 +488,9 @@ export const SettingsView: React.FC<{
 export const AuthView: React.FC<{
   onAuthenticated: (token: string, user: UserProfile) => void;
   onCancel?: () => void;
-}> = ({ onAuthenticated, onCancel }) => {
+  /** Signed in as a guest: "register" upgrades that guest in place so its progress is kept. */
+  upgradeGuest?: boolean;
+}> = ({ onAuthenticated, onCancel, upgradeGuest = false }) => {
   const [isRegister, setIsRegister] = useState(false);
   const [email, setEmail] = useState("");
   const [username, setUsername] = useState("");
@@ -386,9 +502,11 @@ export const AuthView: React.FC<{
     e.preventDefault();
     setError("");
     try {
-      const res = isRegister
-        ? await api.register({ email, username, password, title })
-        : await api.login(email, password);
+      const res = !isRegister
+        ? await api.login(email, password)
+        : upgradeGuest
+          ? await api.upgradeGuest({ email, username, password, title: title.trim().length >= 2 ? title : undefined })
+          : await api.register({ email, username, password, title });
       onAuthenticated(res.access_token, res.user);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Đăng nhập thất bại");
@@ -396,8 +514,13 @@ export const AuthView: React.FC<{
   };
 
   const handleDemo = async () => {
-    const res = await api.guestLogin();
-    onAuthenticated(res.access_token, res.user);
+    setError("");
+    try {
+      const res = await api.guestLogin();
+      onAuthenticated(res.access_token, res.user);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Không thể tạo tài khoản khách");
+    }
   };
 
   return (
@@ -407,7 +530,11 @@ export const AuthView: React.FC<{
           {isRegister ? "Tạo tài khoản Learning Lab" : "Đăng nhập Learning Lab"}
         </h2>
         <p className="text-xs text-on-surface-variant dark:text-slate-400">
-          Đồng bộ tiến độ học tập trên Web, Android và iOS
+          {!upgradeGuest
+            ? "Đồng bộ tiến độ học tập trên Web, Android và iOS"
+            : isRegister
+              ? "Tiến độ của tài khoản khách hiện tại sẽ được giữ lại."
+              : "Đăng nhập tài khoản khác sẽ rời tài khoản khách hiện tại."}
         </p>
       </div>
 
@@ -462,7 +589,7 @@ export const AuthView: React.FC<{
           onClick={() => void handleDemo()}
           className="w-full py-3 rounded-full bg-secondary-container text-on-secondary-container font-bold text-sm"
         >
-          Dùng tài khoản Demo (Laravel Architect)
+          Dùng thử không cần đăng ký
         </button>
         <button
           type="button"

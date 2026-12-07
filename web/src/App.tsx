@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { api, getStoredToken, setStoredToken } from "./api/client";
+import { api, getStoredToken, isAuthError, setStoredToken } from "./api/client";
 import { BottomNavBar, TopAppBar } from "./components/LayoutChrome";
 import { AnalyzePage } from "./pages/AnalyzePage";
 import { LearnPage } from "./pages/LearnPage";
@@ -21,6 +21,7 @@ export function App() {
   const [darkMode, setDarkMode] = useState<boolean>(false);
   const [booting, setBooting] = useState<boolean>(true);
   const [bootError, setBootError] = useState<string>("");
+  const [accountDeleted, setAccountDeleted] = useState<boolean>(false);
 
   const refreshProfileAndDue = useCallback(async () => {
     const [me, stats] = await Promise.all([api.getMe(), api.getStatsOverview()]);
@@ -37,7 +38,19 @@ export function App() {
       try {
         const token = getStoredToken();
         if (token) {
-          await refreshProfileAndDue();
+          try {
+            await refreshProfileAndDue();
+          } catch (err) {
+            if (!isAuthError(err)) {
+              throw err;
+            }
+            setStoredToken(null);
+            const guest = await api.guestLogin();
+            setStoredToken(guest.access_token);
+            setUser(guest.user);
+            const stats = await api.getStatsOverview();
+            setDueCount(stats.due_now_count);
+          }
         } else {
           const guest = await api.guestLogin();
           setStoredToken(guest.access_token);
@@ -46,16 +59,7 @@ export function App() {
           setDueCount(stats.due_now_count);
         }
       } catch (err) {
-        setStoredToken(null);
-        try {
-          const guest = await api.guestLogin();
-          setStoredToken(guest.access_token);
-          setUser(guest.user);
-          const stats = await api.getStatsOverview();
-          setDueCount(stats.due_now_count);
-        } catch (inner) {
-          setBootError(inner instanceof Error ? inner.message : "Không thể kết nối máy chủ API");
-        }
+        setBootError(err instanceof Error ? err.message : "Không thể kết nối máy chủ API");
       } finally {
         setBooting(false);
       }
@@ -101,6 +105,25 @@ export function App() {
     );
   }
 
+  if (accountDeleted) {
+    return (
+      <div className="min-h-screen flex items-center justify-center p-6 bg-surface dark:bg-slate-900 text-on-surface dark:text-slate-100">
+        <div className="w-full max-w-md">
+          <AuthView
+            onAuthenticated={(token, nextUser) => {
+              setStoredToken(token);
+              setAccountDeleted(false);
+              setUser(nextUser);
+              setActiveTab("learn");
+              setProfileSubView("main");
+              void refreshProfileAndDue();
+            }}
+          />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen pb-28 pt-24 px-4 sm:px-6 bg-surface dark:bg-slate-900 text-on-surface dark:text-slate-100 transition-colors">
       <TopAppBar
@@ -140,6 +163,10 @@ export function App() {
                 onOpenSubView={setProfileSubView}
                 onGoAnalyze={() => setActiveTab("analyze")}
                 onLogout={() => setProfileSubView("auth")}
+                onUpgraded={(token, nextUser) => {
+                  setStoredToken(token);
+                  setUser(nextUser);
+                }}
               />
             )}
             {profileSubView === "vault" && (
@@ -156,13 +183,20 @@ export function App() {
                 user={user}
                 onBack={() => setProfileSubView("main")}
                 onUpdated={(updated) => setUser(updated)}
+                onDeleted={() => {
+                  setStoredToken(null);
+                  setAccountDeleted(true);
+                  setProfileSubView("auth");
+                }}
               />
             )}
             {profileSubView === "auth" && (
               <AuthView
-                onCancel={() => setProfileSubView("main")}
+                upgradeGuest={!accountDeleted && user.is_guest}
+                onCancel={accountDeleted ? undefined : () => setProfileSubView("main")}
                 onAuthenticated={(token, nextUser) => {
                   setStoredToken(token);
+                  setAccountDeleted(false);
                   setUser(nextUser);
                   setProfileSubView("main");
                   void refreshProfileAndDue();

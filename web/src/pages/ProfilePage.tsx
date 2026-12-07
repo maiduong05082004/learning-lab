@@ -1,11 +1,13 @@
 import React from "react";
 import type { ProfileSubView, UserProfile } from "../types";
+import { UpgradeGuestCard } from "../components/UpgradeGuestCard";
 
 interface ProfilePageProps {
   user: UserProfile;
   onOpenSubView: (view: ProfileSubView) => void;
   onGoAnalyze: () => void;
   onLogout: () => void;
+  onUpgraded: (token: string, user: UserProfile) => void;
 }
 
 export const ProfilePage: React.FC<ProfilePageProps> = ({
@@ -13,6 +15,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
   onOpenSubView,
   onGoAnalyze,
   onLogout,
+  onUpgraded,
 }) => {
   const initials =
     user.username
@@ -37,7 +40,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
             {user.title}
           </h2>
           <p className="text-xs text-white/85 font-medium mb-3">
-            {user.username} · {user.email}
+            {user.username} · {user.is_guest ? "Tài khoản khách" : user.email}
           </p>
           <div className="bg-white/20 backdrop-blur-md px-4 py-1.5 rounded-full flex items-center gap-2">
             <span className="material-symbols-outlined text-sm material-symbols-filled">
@@ -67,6 +70,8 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({
           </div>
         </div>
       </section>
+
+      {user.is_guest && <UpgradeGuestCard onUpgraded={onUpgraded} />}
 
       {/* Stats Bento Grid */}
       <section className="grid grid-cols-3 gap-4 pt-2">
