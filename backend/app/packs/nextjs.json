@@ -1,0 +1,429 @@
+{
+  "id": "nextjs",
+  "title": "Next.js & React thực chiến",
+  "description": "Theo kế hoạch tự học Next.js của chủ dự án: App Router, routing và layout, CSS Modules, lấy dữ liệu bằng useEffect và SWR (mutate), Client/Server Component, dynamic route, metadata, localStorage/sessionStorage.",
+  "category": "Next.js & React",
+  "order": 10,
+  "questions": [
+    {
+      "topic_tag": "SSG & SSR",
+      "question": "Trang \"Giới thiệu công ty\" gần như không đổi, còn trang \"Giỏ hàng\" khác nhau theo từng người dùng. Theo SSG/SSR của Next.js, nên render hai trang này thế nào?",
+      "hint": "Nội dung nào biết trước lúc build, nội dung nào chỉ biết khi có request của từng người?",
+      "answer": "SSG (trong App Router gọi là prerender) tạo HTML một lần lúc `next build` (hoặc khi revalidate) rồi dùng lại cho mọi request, hợp với nội dung ít đổi như trang giới thiệu. Giỏ hàng phụ thuộc cookie/phiên đăng nhập của từng người, chỉ biết khi có request, nên cần render động (SSR). Dùng SSG cho giỏ hàng nghĩa là mọi người nhận cùng một HTML tạo sẵn, sai dữ liệu. Render toàn bộ ở trình duyệt bằng `useEffect` thì mất lợi ích HTML có sẵn cho SEO và tốc độ hiển thị lần đầu.",
+      "code_snippet": "",
+      "options": [
+        "Giới thiệu render SSR theo mỗi request; Giỏ hàng dùng SSG để có HTML sẵn từ lúc build",
+        "Giới thiệu dùng SSG (HTML tạo lúc build); Giỏ hàng render động (SSR) theo request",
+        "Cả hai dùng SSG, vì HTML tạo sẵn lúc build luôn nhanh hơn và đúng cho mọi người dùng",
+        "Cả hai chỉ render ở trình duyệt bằng useEffect để server không phải làm gì thêm"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Cài đặt dự án",
+      "question": "Lệnh nào khởi tạo một dự án Next.js mới và hỏi các lựa chọn cấu hình (TypeScript, ESLint, Tailwind, thư mục `src/`...)?",
+      "hint": "Công cụ khởi tạo chính thức có tên dạng `create-...`.",
+      "answer": "`create-next-app` là CLI khởi tạo chính thức: hỏi tên dự án và các lựa chọn (TypeScript, linter, Tailwind, thư mục `src/`, alias `@/*`...), rồi tạo thư mục `app/`, `package.json` và cài sẵn dependency; thêm `--yes` để bỏ qua các câu hỏi, dùng lựa chọn lần trước hoặc mặc định. `npm install next react react-dom` chỉ cài gói vào một dự án có sẵn, bạn vẫn phải tự tạo `app/layout.tsx`, `app/page.tsx` và các script `dev`/`build`/`start`. `next init` không phải lệnh của Next.js, còn Vite là công cụ build khác.",
+      "code_snippet": "",
+      "options": [
+        "npm install next react react-dom",
+        "npx next init my-app",
+        "npm create vite@latest my-app",
+        "npx create-next-app@latest"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Cấu trúc dự án",
+      "question": "Bạn đặt file `app/blogs/BlogTable.tsx` (một component thường) ngay cạnh `app/blogs/page.tsx`. Điều gì xảy ra?",
+      "hint": "Trong `app/`, file nào mới làm một thư mục trở thành route công khai?",
+      "answer": "Next.js gọi đây là colocation: thư mục tạo ra đoạn URL, nhưng route chỉ công khai khi có `page.tsx` hoặc `route.ts`, và chỉ nội dung chúng trả về mới được gửi cho client. Vì vậy `BlogTable.tsx` đặt cạnh `page.tsx` không truy cập được qua URL. Tự sinh route cho mọi file là cách của Pages Router cũ (`pages/`), không phải App Router. Thư mục riêng tư `_folder` (như `_components`) chỉ là tuỳ chọn để tách code; đổi `blogs` thành `_blogs` thì chính trang `/blogs` biến mất.",
+      "code_snippet": "",
+      "options": [
+        "Không sao: chỉ `page.tsx`/`route.ts` tạo route, file đặt cạnh vẫn an toàn",
+        "BlogTable.tsx tự thành route `/blogs/BlogTable`, nên phải dời nó ra khỏi `app/`",
+        "Lỗi build, vì mọi file trong `app/` phải là file đặc biệt như page hay layout",
+        "Chỉ dùng được khi đổi tên thư mục thành `_blogs` để routing bỏ qua cả thư mục"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Client & Server Component",
+      "question": "Trang dưới đây báo lỗi vì dùng `useState` và `onClick`. Cách sửa đúng là gì?",
+      "hint": "Trong `app/`, component mặc định chạy ở đâu? State và sự kiện click cần môi trường nào?",
+      "answer": "Trong App Router, page và layout mặc định là Server Component: chạy trên server, không có state, không gắn được sự kiện. `useState`, `useEffect`, `onClick` cần Client Component, tạo bằng cách đặt `'use client'` ở đầu file, trước các import. Tốt hơn nữa là giữ page là Server Component và chỉ tách nút bấm thành một file `'use client'` nhỏ để giảm JavaScript gửi xuống trình duyệt. `'use server'` không cho phép dùng hook: nó đánh dấu Server Function. Lỗi cũng không liên quan tới kiểu dữ liệu hay `async`.",
+      "code_snippet": "// app/counter/page.tsx\nimport { useState } from 'react'\n\nexport default function CounterPage() {\n  const [count, setCount] = useState(0)\n  return <button onClick={() => setCount(count + 1)}>Đã bấm {count} lần</button>\n}",
+      "options": [
+        "Thêm `'use server'` ở đầu file để hook như useState được phép chạy trên server",
+        "Ghi rõ kiểu `useState<number>(0)` để TypeScript thôi báo lỗi ở dòng này",
+        "Thêm `'use client'` ở dòng đầu, hoặc tách nút ra Client Component riêng",
+        "Khai báo `export default async function` để hook chờ dữ liệu xong mới chạy"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Routing",
+      "question": "Trong App Router, cần tạo file nào để có một trang truy cập được tại URL `/about`?",
+      "hint": "Mỗi thư mục là một đoạn URL; cần thêm một file có tên theo quy ước để đoạn đó thành trang.",
+      "answer": "Trong `app/`, thư mục `about` tạo đoạn URL `/about`, và file `page.tsx` export default một component để biến đoạn đó thành trang. `index.tsx` là quy ước của Pages Router (`pages/about/index.tsx`); trong `app/` nó chỉ là file thường. `layout.tsx` chỉ bọc UI dùng chung quanh các trang con, tự nó không tạo ra trang.",
+      "code_snippet": "",
+      "options": [
+        "app/about/index.tsx",
+        "app/about/layout.tsx",
+        "app/about/about.tsx",
+        "app/about/page.tsx"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Link điều hướng",
+      "question": "Hai liên kết trong `Nav` dưới đây khác nhau thế nào khi người dùng bấm vào?",
+      "hint": "Liên kết nào khiến trình duyệt tải lại cả trang và mất state?",
+      "answer": "`<Link>` của `next/link` chuyển trang phía client (client-side transition): giữ nguyên layout và UI dùng chung, chỉ thay phần trang, không tải lại trang; nó còn prefetch route khi liên kết lọt vào màn hình (ở bản production). Thẻ `<a>` thường gây full page load: mất state, cuộn về đầu, tải lại mọi thứ và không được prefetch. `<Link>` dùng được ngay trong Server Component như `Nav` ở trên, không cần `'use client'`.",
+      "code_snippet": "import Link from 'next/link'\n\nexport default function Nav() {\n  return (\n    <nav>\n      <Link href=\"/blogs\">Blogs</Link>\n      <a href=\"/about\">About</a>\n    </nav>\n  )\n}",
+      "options": [
+        "Không khác: Next.js tự đổi mọi thẻ `<a>` nội bộ thành `<Link>` lúc build",
+        "`<Link>` chuyển trang phía client, giữ layout chung; `<a>` tải lại cả trang",
+        "`<a>` nhanh hơn vì trình duyệt cache sẵn, còn `<Link>` luôn tải lại từ server",
+        "`<Link>` chỉ dùng được trong Client Component nên `Nav` này sẽ lỗi khi build"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Layout",
+      "question": "Với root layout dưới đây, khi người dùng đi từ `/` sang `/blogs` bằng `<Link>`, điều gì xảy ra?",
+      "hint": "Phần nào của cây giao diện thật sự khác nhau giữa hai trang?",
+      "answer": "Layout bọc các trang con qua prop `children` và được giữ lại khi điều hướng: docs ghi rõ layout không render lại, nên state của các Client Component trong `Header`/`Footer` (ví dụ ô tìm kiếm đang gõ) vẫn còn; chỉ `{children}` đổi sang page mới. Root layout bắt buộc có `<html>` và `<body>` nhưng điều đó không gây tải lại trang; chỉ khi chuyển giữa hai root layout khác nhau mới có full page load. Muốn một phần được tạo lại mỗi lần chuyển trang thì dùng `template.tsx`.",
+      "code_snippet": "// app/layout.tsx\nimport Header from '@/components/Header'\nimport Footer from '@/components/Footer'\n\nexport default function RootLayout({ children }: { children: React.ReactNode }) {\n  return (\n    <html lang=\"vi\">\n      <body>\n        <Header />\n        {children}\n        <Footer />\n      </body>\n    </html>\n  )\n}",
+      "options": [
+        "Layout giữ nguyên, không render lại; chỉ phần `{children}` đổi sang trang mới",
+        "Layout bị huỷ và tạo lại, nên state bên trong `Header` quay về giá trị ban đầu",
+        "Trình duyệt tải lại toàn trang vì layout có chứa thẻ `<html>` và `<body>`",
+        "Header và Footer render hai lần: một lần cho trang cũ, một lần cho trang mới"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "CSS Modules",
+      "question": "Cần gán cùng lúc class `.card` (trong blog.module.css) và `.text-red` (trong common.module.css) cho thẻ `<div>`. Cách viết nào đúng?",
+      "hint": "`className` cần kiểu gì? Tên class có dấu gạch ngang thì truy cập thuộc tính thế nào trong JavaScript?",
+      "answer": "CSS Module đổi mỗi class thành một tên duy nhất (ví dụ `blog_card__x1y2`), nên chuỗi thuần `\"card text-red\"` không khớp class nào. `className` nhận một chuỗi, nhiều class cách nhau bằng dấu cách: ghép bằng template string (hoặc `[a, b].join(' ')`). Tên có dấu `-` phải dùng ngoặc vuông `common['text-red']`, vì `common.text-red` bị hiểu là phép trừ `common.text - red`. Truyền thẳng một mảng thì React đổi nó thành chuỗi `\"a,b\"` có dấu phẩy, và TypeScript báo `string[]` không gán được cho `string`.",
+      "code_snippet": "import styles from './blog.module.css' // có class .card\nimport common from './common.module.css' // có class .text-red\n\nexport default function BlogCard({ title }: { title: string }) {\n  return <div className={/* điền vào đây */}>{title}</div>\n}",
+      "options": [
+        "className={`${styles.card} ${common.text-red}`}",
+        "className={`${styles.card}, ${common['text-red']}`}",
+        "className={`${styles.card} ${common['text-red']}`}",
+        "className={[styles.card, common['text-red']]}"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "React Bootstrap",
+      "question": "Đã chạy `npm install bootstrap react-bootstrap`, `<Button variant=\"primary\">` hiện ra nhưng không có style của Bootstrap. Còn thiếu bước nào?",
+      "hint": "react-bootstrap chỉ cung cấp component React; file CSS thì nằm trong gói nào?",
+      "answer": "react-bootstrap viết lại các component Bootstrap bằng React nhưng không kèm CSS; style nằm trong gói `bootstrap` và phải được import một lần, thường ở root layout (docs Next.js minh hoạ đúng `import 'bootstrap/dist/css/bootstrap.css'` trong `app/layout.tsx`). Global CSS import được trong Server Component, không cần `'use client'`. `react-dom` đã có sẵn trong mọi dự án Next.js và không chứa CSS. `ThemeProvider` của react-bootstrap chỉ đổi prefix class, breakpoint, không tải CSS.",
+      "code_snippet": "",
+      "options": [
+        "Import `bootstrap/dist/css/bootstrap.min.css` một lần, ví dụ trong `app/layout.tsx`",
+        "Thêm `'use client'` vào `app/layout.tsx`, vì CSS chỉ được nạp trong Client Component",
+        "Cài thêm gói `react-dom`, vì phần style của react-bootstrap được đóng gói trong đó",
+        "Bọc toàn bộ ứng dụng bằng `<ThemeProvider>` của react-bootstrap để nó tự tải CSS"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Fetch với useEffect",
+      "question": "Vì sao không nên truyền thẳng một hàm `async` vào `useEffect` như dưới đây?",
+      "hint": "Hàm `async` luôn trả về gì? React coi giá trị trả về của effect là gì?",
+      "answer": "Giá trị trả về của effect được React coi là hàm cleanup. Hàm `async` luôn trả về Promise, nên React cảnh báo và TypeScript báo lỗi `Type 'Promise<void>' is not assignable to type 'void | Destructor'`. Cách đúng: khai báo `async function load() {...}` bên trong effect rồi gọi `load()`; có thể thêm cờ `ignore` trong cleanup để bỏ qua response về muộn. `useEffect` chỉ chạy ở trình duyệt (vì thế file cần `'use client'`), không chạy trên server. Thêm `blogs` vào mảng phụ thuộc còn gây vòng lặp vô hạn, vì mỗi lần `setBlogs` tạo một mảng mới.",
+      "code_snippet": "'use client'\nimport { useEffect, useState } from 'react'\n\ntype Blog = { id: number; title: string }\n\nexport default function BlogList() {\n  const [blogs, setBlogs] = useState<Blog[]>([])\n\n  useEffect(async () => {\n    const res = await fetch('http://localhost:8000/blogs')\n    setBlogs(await res.json())\n  }, [])\n\n  return <p>{blogs.length} bài viết</p>\n}",
+      "options": [
+        "Vì `fetch` không dùng được với `await` trong React, phải viết bằng `.then()`",
+        "Vì `useEffect` chạy trên server, nơi không được phép chờ một Promise",
+        "Vì thiếu `blogs` trong mảng phụ thuộc nên effect không bao giờ chạy",
+        "Vì hàm async trả về Promise, còn effect chỉ được trả về hàm cleanup"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "SWR",
+      "question": "Trong `useSWR(key, fetcher)` dưới đây, hàm `fetcher` nhận gì làm tham số?",
+      "hint": "Tham số đầu tiên của `useSWR` được chuyển tiếp đi đâu?",
+      "answer": "SWR gọi `fetcher(key)`: key (thường là URL) vừa là tham số của fetcher vừa là khoá cache. SWR không tự gọi `fetch`; fetcher có thể dùng `fetch`, axios... miễn trả về Promise chứa dữ liệu. Nhờ key làm khoá cache, nhiều component dùng cùng một key chỉ tạo một request và chia sẻ dữ liệu. Hook của SWR chỉ dùng trong Client Component (`'use client'`), không dùng trong Server Component.",
+      "code_snippet": "'use client'\nimport useSWR from 'swr'\n\nconst fetcher = (url: string) => fetch(url).then((res) => res.json())\n\nexport default function BlogList() {\n  const { data, error, isLoading } = useSWR('http://localhost:8000/blogs', fetcher)\n\n  if (isLoading) return <p>Đang tải...</p>\n  if (error) return <p>Không tải được dữ liệu</p>\n  return <p>{data.length} bài viết</p>\n}",
+      "options": [
+        "Object `Response` mà SWR đã tự gọi `fetch` trước đó",
+        "Chính `key`, ở đây là chuỗi URL của danh sách blog",
+        "Dữ liệu cũ trong cache để fetcher so với dữ liệu mới",
+        "Không nhận gì, fetcher tự đọc URL hiện tại của trang"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Render danh sách",
+      "question": "Khi chạy `npm run dev`, danh sách dưới đây không hiện gì dù `blogs` có dữ liệu. Nguyên nhân là gì?",
+      "hint": "Thử `console.log` giá trị của cả biểu thức trong `{}`.",
+      "answer": "`forEach` chỉ chạy callback cho từng phần tử rồi trả về `undefined` (thử `[1, 2].forEach((x) => x)` sẽ thấy `undefined`), nên JSX không nhận được gì để vẽ; TypeScript cũng báo `Type 'void' is not assignable to type 'ReactNode'`. Thêm `return` trong callback cũng vô ích vì `forEach` bỏ qua giá trị trả về. `.map()` trả về một mảng mới gồm các `<li>`, React render được mảng đó. Mỗi phần tử cần `key` ổn định và duy nhất (như `id` từ dữ liệu) để React biết phần tử nào được thêm, xoá hay đổi chỗ; `key` kiểu number vẫn hợp lệ.",
+      "code_snippet": "function BlogTitles({ blogs }: { blogs: { id: number; title: string }[] }) {\n  return (\n    <ul>\n      {blogs.forEach((b) => (\n        <li key={b.id}>{b.title}</li>\n      ))}\n    </ul>\n  )\n}",
+      "options": [
+        "Thiếu `'use client'`, vì vòng lặp trong JSX chỉ chạy được ở trình duyệt",
+        "`key` phải là chuỗi, nên `b.id` kiểu number khiến React bỏ qua các `<li>`",
+        "`forEach` luôn trả về `undefined`; cần `.map()` để có mảng các `<li>`",
+        "Arrow function cần viết `return` tường minh thì `forEach` mới trả về `<li>`"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Modal & useState",
+      "question": "Modal \"Sửa blog\" cần state `blog` giữ blog đang chọn; lúc đầu chưa chọn blog nào nên giá trị là `null`. Với TypeScript `strict`, khai báo `const [blog, setBlog] = ...` nào đúng?",
+      "hint": "Kiểu của state phải chứa được cả giá trị ban đầu lẫn một `Blog` thật về sau.",
+      "answer": "`useState<Blog | null>(null)` cho kiểu `Blog | null`: khởi tạo `null` hợp lệ, `setBlog(blogDuocChon)` sau đó cũng hợp lệ, và TypeScript buộc bạn kiểm tra `blog` trước khi đọc `blog.title`. `useState<Blog>(null)` lỗi vì `null` không thuộc kiểu `Blog`; `Blog | undefined` cũng không nhận `null`. `useState(null)` không lỗi ngay nhưng TypeScript suy ra kiểu `null`, nên `setBlog({ ... })` về sau bị báo lỗi.",
+      "code_snippet": "interface Blog {\n  id: number\n  title: string\n  author: string\n  content: string\n}",
+      "options": [
+        "useState<Blog | null>(null)",
+        "useState<Blog>(null)",
+        "useState<Blog | undefined>(null)",
+        "useState(null)"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "react-toastify",
+      "question": "Bấm nút Lưu dưới đây nhưng không thấy thông báo nào hiện ra, console không có lỗi. Còn thiếu gì?",
+      "hint": "Thông báo cần một chỗ trong cây giao diện để được vẽ ra.",
+      "answer": "`toast.success(...)` chỉ phát ra thông báo; `<ToastContainer />` mới là nơi các toast được vẽ, nên phải render nó một lần (thường trong root layout hoặc một component bao ngoài). Các hàm có sẵn: `toast.success`, `toast.error`, `toast.warn` (hoặc `toast.warning`), `toast.info`. Từ react-toastify v11, CSS được tự chèn nên không bắt buộc import file CSS như các bản cũ. `toast.init()` không tồn tại, và thông báo là việc của trình duyệt, không cần `'use server'`.",
+      "code_snippet": "'use client'\nimport { toast } from 'react-toastify'\n\nexport default function SaveButton() {\n  return <button onClick={() => toast.success('Đã lưu blog!')}>Lưu</button>\n}",
+      "options": [
+        "Đổi thành `toast('success', 'Đã lưu blog!')` vì `toast.success` đã bị bỏ",
+        "Gọi `toast.init()` trong `useEffect` trước khi hiện thông báo đầu tiên",
+        "Thêm `'use server'` vì thông báo phải do server đẩy xuống phía trình duyệt",
+        "Render `<ToastContainer />` một lần trong cây giao diện, ví dụ ở layout"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "SWR mutate",
+      "question": "Sau khi thêm blog thành công, lời gọi `mutate(BLOGS_URL)` dưới đây làm gì?",
+      "hint": "Ở đây `mutate` chỉ nhận key, không kèm dữ liệu mới.",
+      "answer": "Gọi `mutate(key)` không kèm dữ liệu sẽ revalidate: SWR đánh dấu dữ liệu của key đó là cũ và gọi lại fetcher, mọi `useSWR` đang mount với cùng key nhận danh sách mới mà không tải lại trang. Key phải trùng đúng chuỗi đã dùng trong `useSWR`. Muốn sửa cache mà không gọi lại API thì truyền dữ liệu mới kèm `{ revalidate: false }`.",
+      "code_snippet": "import { mutate } from 'swr'\nimport { toast } from 'react-toastify'\n\nconst BLOGS_URL = 'http://localhost:8000/blogs'\n\nasync function handleCreate(blog: { title: string; author: string; content: string }) {\n  const res = await fetch(BLOGS_URL, {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify(blog),\n  })\n  if (res.ok) {\n    toast.success('Thêm blog thành công!')\n    mutate(BLOGS_URL)\n  }\n}",
+      "options": [
+        "Tải lại toàn bộ trang như `window.location.reload()` để lấy danh sách mới",
+        "Đánh dấu cache của key là cũ rồi gọi lại fetcher, danh sách tự cập nhật",
+        "Xoá cache của key và để bảng trống cho tới khi người dùng tự tải lại trang",
+        "Gửi lại chính request POST vừa rồi để chắc chắn server đã lưu dữ liệu"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "SWR mutate",
+      "question": "Response của request PUT đã trả về blog sau khi sửa. Muốn cập nhật ngay danh sách trong cache SWR mà KHÔNG gọi lại API, dùng lời gọi nào?",
+      "hint": "Tham số thứ hai của `mutate` là gì, và tham số thứ ba điều khiển việc gì?",
+      "answer": "Chữ ký là `mutate(key, data, options)`: `data` được ghi vào cache, `revalidate` mặc định là `true`; đặt `false` thì SWR không refetch. `mutate(BLOGS_URL, false)` là bẫy: `false` nằm ở vị trí `data`, nên SWR ghi `false` vào cache (component gọi `data.map` sẽ lỗi) rồi vẫn gọi lại API. `mutate(BLOGS_URL)` thì refetch. Truyền `updated` sẽ thay cả mảng bằng một object.",
+      "code_snippet": "// blogs đang hiển thị từ useSWR(BLOGS_URL, fetcher)\nconst res = await fetch(`${BLOGS_URL}/${id}`, {\n  method: 'PUT',\n  headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify(form),\n})\nconst updated: Blog = await res.json()\nconst next = blogs.map((b) => (b.id === updated.id ? updated : b))",
+      "options": [
+        "mutate(BLOGS_URL, false)",
+        "mutate(BLOGS_URL)",
+        "mutate(BLOGS_URL, next, { revalidate: false })",
+        "mutate(BLOGS_URL, updated, { revalidate: true })"
+      ],
+      "correct_index": 2,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Dynamic Routes",
+      "question": "Muốn các URL `/blogs/1`, `/blogs/2`, `/blogs/99` dùng chung một trang chi tiết, bạn tạo file nào?",
+      "hint": "Tên thư mục được đặt trong một loại ngoặc đặc biệt.",
+      "answer": "Bọc tên thư mục trong ngoặc vuông tạo Dynamic Segment: `app/blogs/[id]/page.tsx` khớp `/blogs/1`, `/blogs/abc`... và giá trị đó được truyền vào page qua prop `params` (`{ id: '1' }`, luôn là chuỗi). `:id` là cú pháp của Express/React Router, `{id}` không phải quy ước của Next.js, còn thư mục `id` (không ngoặc) chỉ khớp đúng URL `/blogs/id`.",
+      "code_snippet": "",
+      "options": [
+        "app/blogs/:id/page.tsx",
+        "app/blogs/{id}/page.tsx",
+        "app/blogs/id/page.tsx",
+        "app/blogs/[id]/page.tsx"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Dynamic Routes",
+      "question": "Vì sao trang chi tiết dưới đây khai báo `params` là `Promise` và phải `await params`?",
+      "hint": "Xem kiểu của `params` trong chữ ký hàm; cách viết này thay đổi từ Next.js 15.",
+      "answer": "Từ Next.js 15, `params` (của page, layout, route handler, `generateMetadata`) là Promise; Next.js 15 còn tạm cho đọc đồng bộ, đến Next.js 16 thì bỏ hẳn. Server Component dùng `const { id } = await params`; Client Component (không thể async) dùng `use(params)` của React hoặc hook `useParams()`. Kiểu `{ params: { id: string } }` trong nhiều bài hướng dẫn cũ là của Next.js 14. Giá trị param luôn là chuỗi, `await` không ép kiểu gì cả.",
+      "code_snippet": "// app/blogs/[id]/page.tsx\nexport default async function BlogDetailPage({\n  params,\n}: {\n  params: Promise<{ id: string }>\n}) {\n  const { id } = await params\n  const res = await fetch(`http://localhost:8000/blogs/${id}`)\n  const blog = await res.json()\n  return <h1>{blog.title}</h1>\n}",
+      "options": [
+        "`params` giờ là Promise: phải `await` (Client Component thì dùng `use(params)`)",
+        "Không bắt buộc: `params.id` vẫn đọc trực tiếp được, `await` chỉ giúp code gọn hơn",
+        "Vì `fetch` ở dòng dưới cần `params` dạng Promise để chạy song song với việc render",
+        "Vì `id` lấy từ URL là number, `await` giúp Next.js ép nó sang string trước khi dùng"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Metadata",
+      "question": "File `app/blogs/page.tsx` dưới đây vừa có `'use client'` vừa export `metadata`. Cách sửa đúng là gì?",
+      "hint": "Docs Next.js chỉ cho export `metadata` ở loại component nào? Dòng nào trong file này đổi loại component?",
+      "answer": "`metadata` và `generateMetadata` chỉ được hỗ trợ trong Server Component, vì Next.js phải resolve metadata trên server trước khi render để đưa `<title>`, `<meta>` vào HTML ban đầu (tốt cho SEO). Cách sửa theo docs: giữ `page.tsx` là Server Component export `metadata`, chuyển phần dùng `useState` sang một Client Component riêng rồi render nó trong page. `document.title` trong `useEffect` chỉ đổi sau khi JavaScript chạy, không có trong HTML ban đầu. `'use server'` không biến page thành Server Component: nó đánh dấu Server Function.",
+      "code_snippet": "'use client'\nimport type { Metadata } from 'next'\nimport { useState } from 'react'\n\nexport const metadata: Metadata = { title: 'Danh sách blog' }\n\nexport default function BlogsPage() {\n  const [showModal, setShowModal] = useState(false)\n  // ...\n}",
+      "options": [
+        "Gán `document.title` trong `useEffect` thay cho `metadata`, SEO vẫn nhận như nhau",
+        "Bỏ `'use client'` khỏi page, chuyển phần dùng state sang Client Component riêng",
+        "Đổi `export const metadata` thành `export let metadata` để Next.js đọc lúc runtime",
+        "Thêm `'use server'` ngay dưới `'use client'` để file chạy được ở cả hai môi trường"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Components & Containers",
+      "question": "Theo cách chia thư mục `components/` (khối UI) và `containers/` (logic), component nào nên nằm trong `containers/`?",
+      "hint": "Nếu backend đổi API, component nào phải sửa?",
+      "answer": "Container là component cấp cao: gọi API, xử lý dữ liệu, quản lý state và side effect, rồi truyền dữ liệu xuống các component con. Component (presentational) chỉ nhận props và render UI, nên tái sử dụng được nhiều nơi như `BlogCard`, `AppButton`. Có state chưa đủ để thành container: `SearchBox` chỉ giữ chữ đang gõ (state giao diện) và báo lên qua `onSearch`, không biết gì về API. Next.js không gán ý nghĩa đặc biệt cho tên `components/` hay `containers/`: đây là quy ước tổ chức code của nhóm, đã chọn thì dùng nhất quán.",
+      "code_snippet": "",
+      "options": [
+        "`BlogCard`: nhận `title`, `author` qua props rồi hiển thị thành một thẻ",
+        "`AppButton`: bọc `<Button>` của react-bootstrap với màu và cỡ mặc định",
+        "`BlogManager`: gọi API bằng SWR, giữ state modal, truyền dữ liệu xuống",
+        "`SearchBox`: giữ chữ đang gõ bằng `useState`, gọi `onSearch` nhận qua props"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "use client & use server",
+      "question": "Trong Next.js App Router, chỉ thị `'use server'` dùng để làm gì?",
+      "hint": "Component trong `app/` vốn đã là Server Component khi không ghi gì ở đầu file.",
+      "answer": "`'use server'` đặt ở đầu file (mọi hàm export đều là Server Function, và file chỉ được export hàm async) hoặc ở đầu thân một hàm async. Client Component có thể import và gọi các hàm này, nhưng code chạy trên server: hợp cho ghi database, gửi email, xử lý form (Server Action). Component trong `app/` mặc định đã là Server Component, không cần directive nào; `'use client'` mới là thứ chuyển sang Client Component. Hook như `useState` chỉ dùng được trong Client Component; `'use server'` không đổi điều đó (Client Component vẫn được render trước trên server ở lần tải đầu, nhưng state và sự kiện chỉ hoạt động sau khi hydrate ở trình duyệt).",
+      "code_snippet": "",
+      "options": [
+        "Đánh dấu Server Function: hàm async chạy trên server mà client vẫn gọi được",
+        "Đánh dấu một Server Component; thiếu nó thì component sẽ chạy hoàn toàn ở trình duyệt",
+        "Bắt buộc đặt ở đầu mọi `page.tsx` để trang được render trên server mỗi request",
+        "Cho phép dùng `useState` và `useEffect` trong code chạy trên server như ở client"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "use client & use server",
+      "question": "Server Function `deleteBlog` dưới đây được nút Xoá trong một Client Component gọi tới. Nó đang thiếu điều quan trọng nào?",
+      "hint": "Ai có thể gửi request tới một Server Function: chỉ người nhìn thấy nút Xoá thôi sao?",
+      "answer": "Server Function được gọi bằng một request từ client, nên về bảo mật nó giống một API endpoint công khai: ẩn nút Xoá trên giao diện không ngăn được người khác tự gửi request. Docs Next.js yêu cầu luôn xác thực và phân quyền ngay trong hàm (đọc phiên từ cookie/header, không nhận token qua tham số), kiểm tra input và chỉ trả về dữ liệu cần thiết. File có `'use server'` ở đầu chỉ được export hàm async, nên phương án đổi sang hàm thường là ngược lại. `'use client'` không dùng cho hàm server.",
+      "code_snippet": "// app/actions.ts\n'use server'\nimport { db } from '@/lib/db'\n\nexport async function deleteBlog(id: number) {\n  await db.blog.delete({ where: { id } })\n}",
+      "options": [
+        "Thêm `'use client'` để hàm chạy được khi người dùng bấm nút trên trình duyệt",
+        "Đổi thành hàm thường (không async) vì file `'use server'` không export hàm async",
+        "Không thiếu gì: hàm chạy trên server nên người dùng không thể tự gọi tới nó",
+        "Kiểm tra đăng nhập và quyền ngay trong hàm, vì client có thể gọi nó như một endpoint"
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Route Groups",
+      "question": "Dự án có cấu trúc thư mục như dưới đây. Điều gì xảy ra?",
+      "hint": "Tên thư mục trong ngoặc tròn có xuất hiện trên URL không?",
+      "answer": "Route group `(tên)` chỉ dùng để tổ chức code và chia layout (ví dụ `(shop)/layout.tsx` chỉ áp cho các route trong `(shop)`); tên group không xuất hiện trên URL, nên `(auth)/login/page.tsx` là `/login`. Vì thế cả hai file đều resolve về `/about`, và docs ghi rõ trường hợp này gây lỗi. Muốn có hai URL khác nhau thì dùng thư mục thường (`marketing/about`) hoặc đổi tên một trang.",
+      "code_snippet": "app/\n├── (marketing)/\n│   └── about/\n│       └── page.tsx\n└── (shop)/\n    ├── layout.tsx\n    └── about/\n        └── page.tsx",
+      "options": [
+        "Next.js tạo hai URL riêng là `/marketing/about` và `/shop/about`",
+        "Báo lỗi: hai trang ở hai group khác nhau cùng trỏ tới URL `/about`",
+        "Group đứng trước theo bảng chữ cái (`marketing`) được dùng cho `/about`",
+        "Hai trang được gộp lại, `/about` hiển thị nội dung cả hai nối tiếp nhau"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "localStorage",
+      "question": "Phương thức nào xoá TOÀN BỘ dữ liệu mà trang đã lưu trong `localStorage`?",
+      "hint": "`removeItem` chỉ xoá một key; phương thức cần tìm không nhận tham số nào.",
+      "answer": "Interface Storage có `setItem(key, value)`, `getItem(key)` (trả `null` nếu không có key), `removeItem(key)` xoá một key, `clear()` xoá mọi key của origin hiện tại, cùng `key(n)` và `length`. `clean()` và `reset()` không tồn tại: gọi sẽ ném `TypeError: localStorage.clean is not a function`. `removeItem` cần đúng một key và chỉ xoá key đó.",
+      "code_snippet": "",
+      "options": [
+        "localStorage.clean()",
+        "localStorage.removeItem()",
+        "localStorage.clear()",
+        "localStorage.reset()"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "localStorage",
+      "question": "Trang dưới đây gây lỗi khi Next.js render nó trên server. Cách sửa nào đúng?",
+      "hint": "Client Component có được render sẵn thành HTML trên server ở lần tải đầu không?",
+      "answer": "`localStorage` là API của trình duyệt; Server Component chạy trên server nên không đọc được nó. Chỉ thêm `'use client'` vẫn chưa đủ: ở lần tải đầu, Next.js vẫn prerender Client Component thành HTML trên server, nên đọc `localStorage` ngay trong thân component vẫn lỗi. Cách an toàn: trong Client Component, đọc ở `useEffect` (chỉ chạy ở trình duyệt sau khi mount) rồi `setName(...)`, hoặc đọc trong event handler. Gói `next/storage` không tồn tại, và lỗi không phải do key chưa có (`getItem` chỉ trả `null`).",
+      "code_snippet": "// app/profile/page.tsx (không có 'use client')\nexport default function ProfilePage() {\n  const name = localStorage.getItem('name')\n  return <h1>Xin chào {name}</h1>\n}",
+      "options": [
+        "Chuyển phần này vào Client Component và chỉ đọc `localStorage` trong `useEffect`",
+        "Chỉ cần thêm `'use client'`: khi đó cả component chỉ chạy ở trình duyệt",
+        "Import `localStorage` từ gói `next/storage` để dùng được ở cả server lẫn client",
+        "Gọi `localStorage.setItem('name', '')` trước cho key tồn tại thì sẽ hết lỗi"
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "sessionStorage",
+      "question": "Khác biệt chính giữa `sessionStorage` và `localStorage` là gì?",
+      "hint": "Thử lưu một giá trị, tải lại trang (F5), rồi đóng tab và mở lại trang.",
+      "answer": "Theo MDN, sessionStorage gắn với phiên của một tab: vẫn còn khi tải lại hoặc khôi phục trang, và bị xoá khi đóng tab/cửa sổ; mỗi tab có sessionStorage riêng. localStorage dùng chung giữa các tab cùng origin và không tự hết hạn. Cả hai đều nằm trong trình duyệt và chỉ lưu chuỗi, nên object phải `JSON.stringify` khi lưu và `JSON.parse` khi đọc (lưu thẳng object sẽ thành chuỗi `\"[object Object]\"`).",
+      "code_snippet": "",
+      "options": [
+        "sessionStorage lưu trên server theo phiên đăng nhập, localStorage lưu ở trình duyệt",
+        "sessionStorage chỉ lưu được số và boolean, localStorage lưu được mọi kiểu dữ liệu",
+        "sessionStorage bị xoá mỗi lần tải lại trang (F5), còn localStorage thì giữ nguyên",
+        "sessionStorage mất khi đóng tab; localStorage còn sau khi mở lại trình duyệt"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Custom hooks",
+      "question": "`AddModal` và `EditModal` cùng gọi `useToggle()` dưới đây. Phát biểu nào đúng?",
+      "hint": "Custom hook chia sẻ logic hay chia sẻ chính giá trị state?",
+      "answer": "Custom hook là hàm có tên bắt đầu bằng `use`, gom logic có state để dùng lại; mỗi component gọi nó nhận một bản state độc lập (docs React: custom hook chia sẻ logic có state, không chia sẻ chính state). Muốn hai component dùng chung một giá trị thì phải nâng state lên component cha hoặc dùng context/SWR. Thư mục `hooks/` chỉ là quy ước để gom code dùng lại cho gọn, React không bắt buộc. Hook dùng `useState` nên chỉ gọi được trong Client Component.",
+      "code_snippet": "// hooks/useToggle.ts\nimport { useState } from 'react'\n\nexport function useToggle(initial = false) {\n  const [on, setOn] = useState(initial)\n  const toggle = () => setOn((v) => !v)\n  return { on, toggle }\n}",
+      "options": [
+        "Hai modal dùng chung một state `on`: mở modal này thì modal kia cũng mở theo",
+        "Mỗi component gọi `useToggle()` có state riêng; chỉ logic được dùng lại",
+        "File phải nằm trong thư mục `hooks/` thì React mới cho gọi `useState` bên trong",
+        "Custom hook chạy một lần cho cả ứng dụng nên chỉ được gọi trong `app/layout.tsx`"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "State",
+      "question": "Bấm nút dưới đây nhiều lần nhưng số trên nút vẫn là 0. Vì sao, và cần sửa gì?",
+      "hint": "Điều gì khiến React vẽ lại component? Biến cục bộ có giữ được giá trị giữa các lần render không?",
+      "answer": "State là dữ liệu React ghi nhớ giữa các lần render; gọi hàm set state sẽ yêu cầu React render lại với giá trị mới. Biến thường như `likes` có tăng trong bộ nhớ nhưng không kích hoạt render, và mỗi lần component render lại nó bắt đầu lại từ 0. Sửa: `const [likes, setLikes] = useState(0)` và `onClick={() => setLikes(likes + 1)}`. `key` chỉ dùng cho phần tử trong danh sách; `const` hay `let` không làm React theo dõi biến.",
+      "code_snippet": "'use client'\n\nexport default function LikeButton() {\n  let likes = 0\n  return <button onClick={() => { likes++ }}>Thích ({likes})</button>\n}",
+      "options": [
+        "Thiếu `key` trên `<button>`, nên React không biết cần cập nhật phần tử nào",
+        "Phải khai báo `const likes` thay cho `let` thì React mới theo dõi được biến",
+        "Biến thường đổi không làm React render lại và bị reset mỗi lần; cần `useState`",
+        "Thêm `'use server'` để giá trị `likes` được lưu trên server giữa các lần bấm"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner"
+    }
+  ]
+}

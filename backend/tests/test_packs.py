@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 import threading
 import time
@@ -15,8 +16,16 @@ from fastapi.testclient import TestClient
 from app.packs import PACKS, load_packs
 from app.seed import STARTER_QUESTIONS
 
-# Categories the Learn screen can filter by (web/src/pages/LearnPage.tsx, mobile/src/screens/LearnScreen.tsx).
-LEARN_CATEGORIES = {"SOLID Principles", "PHP Basics", "Laravel Advanced", "Database & SQL", "OOP & Design Patterns"}
+REPO = Path(__file__).resolve().parents[2]
+LEARN_SCREENS = ("web/src/pages/LearnPage.tsx", "mobile/src/screens/LearnScreen.tsx")
+
+
+def learn_categories(relative_path: str) -> set[str]:
+    """The category chips a Learn screen offers, read from its `CATEGORIES` list so the two never drift apart."""
+    source = (REPO / relative_path).read_text(encoding="utf-8")
+    block = re.search(r"const CATEGORIES = \[(.*?)\];", source, re.S)
+    assert block, f"{relative_path}: không tìm thấy danh sách CATEGORIES"
+    return set(re.findall(r'"([^"]+)"', block.group(1)))
 
 
 @pytest.fixture()
@@ -56,11 +65,27 @@ def vault_questions(db_file: Path, token_user_id: int) -> list[str]:
 # ---- pack files -------------------------------------------------------------------------------
 
 
-def test_six_packs_load_in_learning_order_with_learn_categories():
-    assert list(PACKS) == ["php-basics", "oop", "solid", "laravel", "sql", "design-patterns"]
+def test_packs_load_in_learning_order_with_learn_categories():
+    assert list(PACKS) == [
+        "php-basics", "oop", "solid", "laravel", "sql", "design-patterns",
+        "algorithms-1", "algorithms-2", "algorithms-3", "nextjs",  # P15
+    ]
+    screens = {path: learn_categories(path) for path in LEARN_SCREENS}
+    assert screens[LEARN_SCREENS[0]] == screens[LEARN_SCREENS[1]]
     for pack in PACKS.values():
-        assert pack.category in LEARN_CATEGORIES, pack.id
-        assert 10 <= len(pack.questions) <= 15, pack.id
+        # A pack whose category has no chip could only be studied under "Tất cả chủ đề".
+        assert pack.category in screens[LEARN_SCREENS[0]], pack.id
+        assert 10 <= len(pack.questions) <= 30, pack.id
+
+
+def test_the_algorithms_path_goes_from_basic_to_advanced():
+    """P15: the three algorithm packs are parts 1-3 of one path, so each part is harder on average than the last."""
+    rank = {"beginner": 0, "intermediate": 1, "advanced": 2}
+    parts = [PACKS[f"algorithms-{n}"] for n in (1, 2, 3)]
+    assert [p.order for p in parts] == sorted(p.order for p in parts)
+    assert {p.category for p in parts} == {"Algorithms"}
+    averages = [sum(rank[q.difficulty] for q in p.questions) / len(p.questions) for p in parts]
+    assert averages == sorted(averages) and len(set(averages)) == 3, averages
 
 
 def test_correct_answers_are_not_always_the_first_option():

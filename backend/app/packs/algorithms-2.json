@@ -1,0 +1,429 @@
+{
+  "id": "algorithms-2",
+  "title": "Giải thuật 2 · Trung bình",
+  "description": "Phần 2/3 lộ trình giải thuật, cấp độ trung bình, viết bằng PHP: hash map, stack, queue, hai con trỏ, cửa sổ trượt, prefix sum, Kadane, biến thể tìm kiếm nhị phân, merge sort, quick sort, usort và danh sách liên kết.",
+  "category": "Algorithms",
+  "order": 8,
+  "questions": [
+    {
+      "topic_tag": "Hash map",
+      "question": "Khi kiểm tra một số đã gặp hay chưa trong vòng lặp, vì sao nên lưu số đó làm key rồi dùng `isset($seen[$x])` thay vì `in_array($x, $seen)`?",
+      "hint": "Một cách tra theo key, cách kia phải so sánh lần lượt với từng giá trị trong mảng.",
+      "answer": "Mảng kết hợp của PHP là bảng băm: `isset($seen[$x])` (hoặc `array_key_exists`) tra key trung bình O(1), nên cả hàm là O(n). `in_array` phải so sánh lần lượt từng giá trị, mỗi lần O(n), đặt trong vòng lặp thành O(n²). PHP không giữ key theo thứ tự sắp xếp nên không có chuyện tìm nhị phân O(log n), và truyền mảng vào hàm cũng không sao chép mảng (copy-on-write).",
+      "code_snippet": "class Solution {\n    function containsDuplicate($nums) {\n        $seen = [];\n        foreach ($nums as $x) {\n            if (isset($seen[$x])) {\n                return true;\n            }\n            $seen[$x] = true;\n        }\n        return false;\n    }\n}",
+      "options": [
+        "`isset` tra key trong bảng băm, O(1); `in_array` duyệt từng phần tử, O(n)",
+        "Cả hai đều O(1) vì mảng PHP luôn là bảng băm, chỉ khác nhau ở cách viết code",
+        "`isset` nhanh hơn vì PHP giữ key theo thứ tự và tìm nhị phân, O(log n)",
+        "`in_array` sao chép cả mảng mỗi lần gọi, còn `isset` thì đọc trực tiếp"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Hash map",
+      "question": "Đoạn code sau in ra gì khi key `'b'` có trong mảng nhưng mang giá trị `null`?",
+      "hint": "Một hàm hỏi \"key có tồn tại không\", hàm kia hỏi \"key có tồn tại và khác null không\".",
+      "answer": "`isset` trả về false khi giá trị là `null`, còn `array_key_exists` chỉ kiểm tra key có trong mảng hay không, nên in `không / có`. Cả hai đều tra key O(1). Vì vậy khi dùng mảng làm tập hợp `$seen`, hãy gán giá trị khác null (như `true` hoặc chỉ số) để `isset` cho kết quả đúng.",
+      "code_snippet": "$seen = ['a' => 1, 'b' => null];\n\necho isset($seen['b']) ? 'có' : 'không';\necho ' / ';\necho array_key_exists('b', $seen) ? 'có' : 'không';",
+      "options": [
+        "có / có",
+        "có / không",
+        "không / có",
+        "không / không"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Hash map",
+      "question": "Hàm `twoSum` sau in ra gì với `$nums = [3, 2, 4]` và `$target = 6`?",
+      "hint": "Hàm kiểm tra `$map[$need]` trước rồi mới ghi `$map[$num]`. Số 3 có ghép được với chính nó không?",
+      "answer": "i=0 (3) cần 3, map còn rỗng nên ghi `map[3] = 0`; i=1 (2) cần 4, chưa có, ghi `map[2] = 1`; i=2 (4) cần 2, có ở chỉ số 1 nên trả về `[1, 2]`. Vì kiểm tra trước khi ghi, số 3 không bị ghép với chính nó nên không ra `0,0`. Mỗi lần tra/ghi map O(1), cả hàm O(n) thay vì O(n²) của hai vòng lặp lồng nhau.",
+      "code_snippet": "class Solution {\n    function twoSum($nums, $target) {\n        $map = [];\n        foreach ($nums as $i => $num) {\n            $need = $target - $num;\n            if (isset($map[$need])) {\n                return [$map[$need], $i];\n            }\n            $map[$num] = $i;\n        }\n        return [];\n    }\n}\n\necho implode(',', (new Solution())->twoSum([3, 2, 4], 6));",
+      "options": [
+        "0,0",
+        "2,1",
+        "Không in gì",
+        "1,2"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Hash map",
+      "question": "Độ phức tạp của hàm `isAnagram` sau là gì, với n là độ dài chuỗi và chuỗi chỉ gồm chữ thường a–z?",
+      "hint": "Đếm số lần vòng lặp chạy, rồi xem `$count` có thể có nhiều nhất bao nhiêu key khác nhau.",
+      "answer": "Một vòng lặp n lần, mỗi lần đọc/ghi `$count` trung bình O(1), cộng vòng kiểm tra tối đa 26 key: thời gian O(n). `$count` chỉ có key là các chữ a–z nên tối đa 26 phần tử, bộ nhớ phụ O(1) (tổng quát là O(k), k là số ký tự của bảng chữ). Cách sắp xếp hai chuỗi rồi so sánh mới là O(n log n). `strlen` trong điều kiện lặp là O(1) vì PHP lưu sẵn độ dài chuỗi.",
+      "code_snippet": "class Solution {\n    function isAnagram($s, $t) {\n        if (strlen($s) !== strlen($t)) {\n            return false;\n        }\n        $count = [];\n        for ($i = 0; $i < strlen($s); $i++) {\n            $count[$s[$i]] = ($count[$s[$i]] ?? 0) + 1;\n            $count[$t[$i]] = ($count[$t[$i]] ?? 0) - 1;\n        }\n        foreach ($count as $c) {\n            if ($c !== 0) {\n                return false;\n            }\n        }\n        return true;\n    }\n}",
+      "options": [
+        "Thời gian O(n log n) vì phải sắp xếp ký tự của cả hai chuỗi",
+        "Thời gian O(n), bộ nhớ phụ O(1) vì `$count` có tối đa 26 key",
+        "Thời gian O(n²) vì mỗi lần ghi `$count` phải tìm lại key cũ trong mảng",
+        "Thời gian O(n), bộ nhớ phụ O(n) vì mỗi ký tự tạo thêm một key"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Stack",
+      "question": "Đẩy `'a'`, `'b'`, `'c'` vào `SplStack` rồi gọi `pop()`, `pop()`, `top()`: đoạn code sau in ra gì?",
+      "hint": "Stack hoạt động theo LIFO. `pop()` và `top()` khác nhau ở chỗ nào?",
+      "answer": "`SplStack` là ngăn xếp LIFO: `pop()` lấy ra và xóa phần tử trên cùng ('c', rồi 'b'), còn `top()` chỉ đọc phần tử trên cùng còn lại ('a') mà không xóa, nên in `cba`. `abc` là thứ tự của hàng đợi (FIFO); `ccc` là nhầm `pop()` chỉ đọc mà không xóa. Với mảng thường, `$stack[] = $x` (hoặc `array_push`) và `array_pop` cũng cho LIFO, mỗi thao tác O(1).",
+      "code_snippet": "$stack = new SplStack();\n$stack->push('a');\n$stack->push('b');\n$stack->push('c');\n\necho $stack->pop();\necho $stack->pop();\necho $stack->top();",
+      "options": [
+        "abc",
+        "ccc",
+        "cba",
+        "cbb"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Stack",
+      "question": "Hàm `isValid` kiểm tra dấu ngoặc sau trả về gì với chuỗi `'(('`, và cần sửa ở đâu?",
+      "hint": "Chuỗi `'(('` không có ngoặc đóng nào nên nhánh `elseif` không chạy lần nào. Sau vòng lặp, `$stack` còn gì?",
+      "answer": "Hai ký tự `(` đều được đẩy vào `$stack`, nhánh so khớp không chạy nên hàm trả về `true` dù còn 2 ngoặc mở chưa đóng. Phải kết thúc bằng `return empty($stack);` (hoặc `count($stack) === 0`). Stack đúng vì ngoặc mở sau cùng phải được đóng trước; đổi sang `array_shift` (FIFO) sẽ sai với `'([])'`. `array_pop` trên mảng rỗng chỉ trả về `null`, không ném exception, nên `')'` vẫn cho `false`.",
+      "code_snippet": "class Solution {\n    function isValid($s) {\n        $pairs = [')' => '(', ']' => '[', '}' => '{'];\n        $stack = [];\n        for ($i = 0; $i < strlen($s); $i++) {\n            $ch = $s[$i];\n            if (!isset($pairs[$ch])) {\n                $stack[] = $ch;\n            } elseif (array_pop($stack) !== $pairs[$ch]) {\n                return false;\n            }\n        }\n        return true;\n    }\n}\n\nvar_dump((new Solution())->isValid('(('));",
+      "options": [
+        "`bool(true)`: dòng cuối phải là `return empty($stack);`",
+        "`bool(false)`: ngoặc mở thừa đã bị `array_pop` phát hiện",
+        "`bool(true)`: phải dùng `array_shift` để lấy ngoặc mở đầu tiên",
+        "Lỗi: `array_pop` trên mảng rỗng ném ra exception"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Queue",
+      "question": "Đưa `'A'`, `'B'`, `'C'` vào `SplQueue` rồi gọi `dequeue()` hai lần và `count()`: đoạn code sau in ra gì?",
+      "hint": "Hàng đợi hoạt động theo FIFO. `dequeue()` có xóa phần tử khỏi hàng không?",
+      "answer": "`SplQueue` là hàng đợi FIFO: `dequeue()` lấy phần tử vào sớm nhất ('A', rồi 'B') và xóa nó khỏi hàng, nên chỉ còn 1 phần tử ('C'): in `AB1`. `CB...` là thứ tự của stack (LIFO); `...3` là nhầm `dequeue()` chỉ đọc mà không xóa. `SplQueue` là danh sách liên kết đôi nên `enqueue` và `dequeue` đều O(1).",
+      "code_snippet": "$queue = new SplQueue();\n$queue->enqueue('A');\n$queue->enqueue('B');\n$queue->enqueue('C');\n\necho $queue->dequeue();\necho $queue->dequeue();\necho count($queue);",
+      "options": [
+        "CB1",
+        "AB3",
+        "CB3",
+        "AB1"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Queue",
+      "question": "BFS sau dùng mảng và `array_shift` làm hàng đợi. Với đồ thị lớn nó chậm hơn mong đợi: vì sao, và nên sửa thế nào?",
+      "hint": "Sau khi bỏ phần tử đầu, các phần tử còn lại vẫn phải có chỉ số bắt đầu từ 0.",
+      "answer": "`array_shift` xóa phần tử đầu rồi dời và đánh lại chỉ số cho tất cả phần tử còn lại, nên mỗi lần gọi O(n) và cả BFS có thể thành O(n²) (đo thử: số phần tử tăng gấp đôi thì thời gian tăng khoảng 4 lần). `SplQueue::dequeue()` (hoặc giữ một biến `$head` tăng dần thay vì xóa) là O(1). `$queue[] = ...` là O(1) khấu hao, `isset` tra key O(1), còn `foreach` theo giá trị không sao chép mảng (copy-on-write).",
+      "code_snippet": "$queue = [$start];\n$visited = [$start => true];\nwhile ($queue) {\n    $node = array_shift($queue);\n    foreach ($graph[$node] as $next) {\n        if (!isset($visited[$next])) {\n            $visited[$next] = true;\n            $queue[] = $next;\n        }\n    }\n}",
+      "options": [
+        "`$queue[] = $next` cấp phát lại cả mảng mỗi lần thêm, O(n); nên dùng `array_push`",
+        "`array_shift` dời và đánh lại chỉ số mọi phần tử, O(n) mỗi lần; dùng `SplQueue`",
+        "`foreach` sao chép `$graph[$node]` mỗi lần lặp, O(n); nên duyệt bằng tham chiếu `&`",
+        "`isset($visited[$next])` quét toàn bộ `$visited`, O(n); dùng `array_key_exists`"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Hai con trỏ",
+      "question": "Hàm `pairSum` dùng hai con trỏ trên mảng đã sắp xếp sau in ra gì?",
+      "hint": "Tổng nhỏ hơn đích thì tăng `$left`, lớn hơn thì giảm `$right`. Hàm trả về chỉ số hay giá trị?",
+      "answer": "1+11=12 lớn → `$right--`; 1+8=9 nhỏ → `$left++`; 3+8=11 lớn → `$right--`; 3+6=9 nhỏ → `$left++`; 4+6=10 → trả về chỉ số `[2, 3]`. `4,6` là giá trị chứ không phải chỉ số. Mỗi bước loại được một phần tử nên chỉ O(n) thời gian, O(1) bộ nhớ, nhưng kỹ thuật này chỉ đúng khi mảng đã sắp xếp.",
+      "code_snippet": "class Solution {\n    function pairSum($nums, $target) {\n        $left = 0;\n        $right = count($nums) - 1;\n        while ($left < $right) {\n            $sum = $nums[$left] + $nums[$right];\n            if ($sum === $target) {\n                return [$left, $right];\n            }\n            if ($sum < $target) {\n                $left++;\n            } else {\n                $right--;\n            }\n        }\n        return [-1, -1];\n    }\n}\n\necho implode(',', (new Solution())->pairSum([1, 3, 4, 6, 8, 11], 10));",
+      "options": [
+        "2,3",
+        "4,6",
+        "-1,-1",
+        "1,4"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Hai con trỏ",
+      "question": "Hàm `removeDuplicates` (xóa phần tử trùng tại chỗ trên mảng đã sắp xếp) sau in ra gì?",
+      "hint": "Hàm chỉ ghi đè vài ô đầu và trả về `$k`; nó có xóa phần tử nào khỏi mảng không?",
+      "answer": "`$k` là vị trí ghi tiếp theo: gặp số khác `$nums[$k - 1]` thì ghi vào `$nums[$k]`. Kết thúc `$k = 3` và 3 ô đầu là `1,2,3`; các ô sau giữ giá trị cũ, mảng vẫn dài 6 nên in `1,2,3,2,2,3`. Người gọi chỉ đọc `$k` phần tử đầu. Đây là hai con trỏ cùng chiều: O(n) thời gian, O(1) bộ nhớ phụ. Muốn cắt hẳn phần thừa thì thêm `array_slice($nums, 0, $k)`.",
+      "code_snippet": "class Solution {\n    function removeDuplicates(&$nums) {\n        if (count($nums) === 0) {\n            return 0;\n        }\n        $k = 1;\n        for ($i = 1; $i < count($nums); $i++) {\n            if ($nums[$i] !== $nums[$k - 1]) {\n                $nums[$k] = $nums[$i];\n                $k++;\n            }\n        }\n        return $k;\n    }\n}\n\n$nums = [1, 1, 2, 2, 2, 3];\n$k = (new Solution())->removeDuplicates($nums);\necho $k . ': ' . implode(',', $nums);",
+      "options": [
+        "3: 1,2,3",
+        "6: 1,2,3,2,2,3",
+        "3: 1,2,3,2,2,3",
+        "3: 1,2,3,3,3,3"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Hai con trỏ",
+      "question": "Hàm tìm cặp có tổng bằng `$target` sau dùng điều kiện `while ($left <= $right)`. Với `[2, 5, 9]` và `$target = 10` nó in ra gì?",
+      "hint": "Điều gì xảy ra khi `$left` bằng `$right`: hai con trỏ đang chỉ vào mấy phần tử?",
+      "answer": "2+9=11 lớn → `$right` = 1; 2+5=7 nhỏ → `$left` = 1; lúc này `$left == $right` nhưng vòng lặp vẫn chạy và 5+5=10, trả về `[1, 1]`: một phần tử bị dùng hai lần. Cặp phải gồm hai phần tử khác nhau nên điều kiện đúng là `$left < $right`, khi đó hàm trả về `-1,-1`. Không lặp vô hạn vì mỗi vòng luôn dịch một con trỏ.",
+      "code_snippet": "class Solution {\n    function pairSum($nums, $target) {\n        $left = 0;\n        $right = count($nums) - 1;\n        while ($left <= $right) {\n            $sum = $nums[$left] + $nums[$right];\n            if ($sum === $target) {\n                return [$left, $right];\n            }\n            if ($sum < $target) {\n                $left++;\n            } else {\n                $right--;\n            }\n        }\n        return [-1, -1];\n    }\n}\n\necho implode(',', (new Solution())->pairSum([2, 5, 9], 10));",
+      "options": [
+        "-1,-1",
+        "0,2",
+        "Lặp vô hạn",
+        "1,1"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Cửa sổ trượt",
+      "question": "Hàm `maxSumK` (tổng lớn nhất của k phần tử liên tiếp) sau in ra gì với `k = 3`?",
+      "hint": "Mỗi bước cửa sổ thêm một phần tử mới bên phải và bỏ một phần tử cũ bên trái. Hãy liệt kê tổng của từng cửa sổ.",
+      "answer": "Các cửa sổ 3 phần tử: 2+1+5=8, 1+5+1=7, 5+1+3=9, 1+3+2=6, lớn nhất là 9. Thay vì cộng lại 3 phần tử ở mỗi vị trí, hàm cập nhật `$sum += $nums[$i] - $nums[$i - $k]`. 8 chỉ là cửa sổ đầu tiên, 6 là cửa sổ cuối, 14 là tổng cả mảng.",
+      "code_snippet": "class Solution {\n    function maxSumK($nums, $k) {\n        $sum = array_sum(array_slice($nums, 0, $k));\n        $best = $sum;\n        for ($i = $k; $i < count($nums); $i++) {\n            $sum += $nums[$i] - $nums[$i - $k];\n            $best = max($best, $sum);\n        }\n        return $best;\n    }\n}\n\necho (new Solution())->maxSumK([2, 1, 5, 1, 3, 2], 3);",
+      "options": [
+        "8",
+        "9",
+        "6",
+        "14"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Cửa sổ trượt",
+      "question": "So với đoạn code cộng lại từng cửa sổ sau, cửa sổ trượt (cộng phần tử mới, trừ phần tử cũ) đổi độ phức tạp thời gian (cận chặt) từ gì sang gì?",
+      "hint": "Có khoảng n − k + 1 cửa sổ. `array_slice` cộng `array_sum` tốn bao nhiêu cho mỗi cửa sổ?",
+      "answer": "Đoạn code trên có khoảng n − k + 1 cửa sổ, mỗi cửa sổ `array_slice` + `array_sum` tốn O(k), tổng O(n·k) (gần O(n²) khi k ≈ n/2). Cửa sổ trượt tính tổng cửa sổ đầu O(k), sau đó mỗi bước chỉ cộng một phần tử và trừ một phần tử, O(1), nên tổng O(n). Không thể xuống O(k) vì vẫn phải đọc hết n phần tử, và không có bước sắp xếp nào nên không có log n.",
+      "code_snippet": "$best = PHP_INT_MIN;\nfor ($i = 0; $i + $k <= count($nums); $i++) {\n    $best = max($best, array_sum(array_slice($nums, $i, $k)));\n}",
+      "options": [
+        "Từ O(n·k) xuống O(n)",
+        "Từ O(n²) xuống O(n log n)",
+        "Từ O(n·k) xuống O(k)",
+        "Từ O(n log n) xuống O(n)"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Cửa sổ trượt",
+      "question": "Hàm `lengthOfLongestSubstring` sau (tính độ dài chuỗi con dài nhất không có ký tự lặp, nhưng thiếu một điều kiện) trả về gì với chuỗi `'abba'`?",
+      "hint": "Theo dõi `$left` khi gặp chữ `a` thứ hai: lần trước `a` xuất hiện ở chỉ số 0, lúc đó `$left` đang là bao nhiêu?",
+      "answer": "Gặp `b` thứ hai (chỉ số 2), `$left` nhảy lên 2. Gặp `a` thứ hai (chỉ số 3), `$last['a'] = 0` đã nằm ngoài cửa sổ nhưng code vẫn gán `$left = 0 + 1 = 1`, kéo cửa sổ lùi lại thành `'bba'` có ký tự lặp, độ dài 3. Đáp án đúng là 2 (`'ab'` hoặc `'ba'`). Sửa: chỉ dịch khi `isset($last[$ch]) && $last[$ch] >= $left`, hoặc viết `$left = max($left, $last[$ch] + 1)`. Bản đúng chạy O(n).",
+      "code_snippet": "class Solution {\n    function lengthOfLongestSubstring($s) {\n        $last = [];\n        $left = 0;\n        $best = 0;\n        for ($right = 0; $right < strlen($s); $right++) {\n            $ch = $s[$right];\n            if (isset($last[$ch])) {\n                $left = $last[$ch] + 1;\n            }\n            $last[$ch] = $right;\n            $best = max($best, $right - $left + 1);\n        }\n        return $best;\n    }\n}\n\necho (new Solution())->lengthOfLongestSubstring('abba');",
+      "options": [
+        "2: kết quả vẫn đúng như mong đợi",
+        "4: vì mỗi ký tự chỉ lặp lại đúng 1 lần",
+        "1: vì `$left` nhảy qua ký tự cuối cùng",
+        "3: vì `$left` bị kéo lùi từ chỉ số 2 về 1"
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Prefix sum",
+      "question": "Với mảng prefix sum có `$prefix[0] = 0`, đoạn code sau in ra gì?",
+      "hint": "`$prefix[$k]` là tổng của k phần tử đầu tiên. Hiệu `$prefix[5] - $prefix[1]` gồm những chỉ số nào của `$nums`?",
+      "answer": "`$prefix` = `[0, 3, 4, 8, 9, 14, 23]`. `$prefix[5] - $prefix[1]` = 14 − 3 = 11 = `$nums[1] + ... + $nums[4]` (1+4+1+5). Công thức chung: tổng đoạn `$nums[$i..$j]` = `$prefix[$j + 1] - $prefix[$i]`. Lệch một chỉ số sẽ ra 6 (thiếu `$nums[4]`) hoặc 20 (thừa `$nums[5]`); 14 là quên trừ `$prefix[1]`.",
+      "code_snippet": "$nums = [3, 1, 4, 1, 5, 9];\n$prefix = [0];\nforeach ($nums as $i => $x) {\n    $prefix[$i + 1] = $prefix[$i] + $x;\n}\n\necho $prefix[5] - $prefix[1];",
+      "options": [
+        "14",
+        "6",
+        "11",
+        "20"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Prefix sum",
+      "question": "Mảng n phần tử, có q truy vấn \"tổng từ chỉ số i đến j\". Dựng prefix sum một lần như sau rồi trả lời từng truy vấn thì tổng độ phức tạp thời gian (cận chặt) là bao nhiêu?",
+      "hint": "Dựng mảng prefix tốn một lần duyệt. Sau đó mỗi truy vấn cần bao nhiêu phép tính?",
+      "answer": "Dựng `$prefix` O(n), mỗi truy vấn chỉ một phép trừ O(1), tổng O(n + q) thời gian và O(n) bộ nhớ phụ. Cộng trực tiếp từng đoạn mới là O(n·q). Không có bước sắp xếp hay tìm nhị phân nên không có log n. Prefix sum hợp với mảng không đổi; nếu mảng bị sửa liên tục thì phải dựng lại hoặc dùng cấu trúc khác (như Fenwick tree).",
+      "code_snippet": "$prefix = [0];\nforeach ($nums as $i => $x) {\n    $prefix[$i + 1] = $prefix[$i] + $x;\n}\n\nforeach ($queries as [$i, $j]) {\n    echo $prefix[$j + 1] - $prefix[$i], PHP_EOL;\n}",
+      "options": [
+        "O(n·q)",
+        "O(n + q)",
+        "O(q log n)",
+        "O(n log n + q)"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Kadane",
+      "question": "Hàm `maxSubArray` (thuật toán Kadane) sau in ra gì với `[-2, 1, -3, 4, -1, 2, 1, -5, 4]`?",
+      "hint": "Tại mỗi vị trí, chọn giữa bắt đầu đoạn mới từ phần tử này hoặc nối tiếp đoạn đang có. Đoạn con phải liên tiếp.",
+      "answer": "`$current` là tổng lớn nhất của đoạn kết thúc tại `$i`: hoặc bắt đầu lại từ `$nums[$i]`, hoặc nối vào đoạn trước. Đoạn tốt nhất là `[4, -1, 2, 1]` với tổng 6. 12 là tổng mọi số dương và 7 là 4+2+1, nhưng cả hai đều bỏ qua phần tử ở giữa nên không phải đoạn con liên tiếp; 4 chỉ là phần tử lớn nhất. Kadane chạy O(n) thời gian, O(1) bộ nhớ.",
+      "code_snippet": "class Solution {\n    function maxSubArray($nums) {\n        $current = $nums[0];\n        $best = $nums[0];\n        for ($i = 1; $i < count($nums); $i++) {\n            $current = max($nums[$i], $current + $nums[$i]);\n            $best = max($best, $current);\n        }\n        return $best;\n    }\n}\n\necho (new Solution())->maxSubArray([-2, 1, -3, 4, -1, 2, 1, -5, 4]);",
+      "options": [
+        "12",
+        "7",
+        "4",
+        "6"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Kadane",
+      "question": "Phiên bản Kadane sau khởi tạo bằng 0. Với `[-3, -1, -2]` (đoạn con phải có ít nhất một phần tử), nó in ra gì và đáp án đúng là bao nhiêu?",
+      "hint": "Khi mọi phần tử đều âm, `max(0, ...)` luôn chọn vế nào?",
+      "answer": "Mọi `$current + $x` đều âm nên `max(0, ...)` luôn trả về 0, `$best` giữ 0 suốt và hàm in 0, tức là tổng của một đoạn rỗng. Đoạn con phải có ít nhất một phần tử nên đáp án đúng là -1 (đoạn `[-1]`). Sửa: khởi tạo `$current = $best = $nums[0]`, rồi từ phần tử thứ hai dùng `$current = max($x, $current + $x)`.",
+      "code_snippet": "class Solution {\n    function maxSubArray($nums) {\n        $current = 0;\n        $best = 0;\n        foreach ($nums as $x) {\n            $current = max(0, $current + $x);\n            $best = max($best, $current);\n        }\n        return $best;\n    }\n}\n\necho (new Solution())->maxSubArray([-3, -1, -2]);",
+      "options": [
+        "In 0, đáp án đúng là -1",
+        "In -1, hàm đã đúng",
+        "In -6, đáp án đúng là -1",
+        "In -3, đáp án đúng là -1"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Tìm kiếm nhị phân",
+      "question": "Hàm `lowerBound` sau in ra gì với hai lần gọi trên mảng `[1, 2, 2, 2, 5, 7]`?",
+      "hint": "Khi `$nums[$mid] >= $target`, hàm không dừng lại mà vẫn thu hẹp sang trái (`$hi = $mid`).",
+      "answer": "`lowerBound` trả về chỉ số đầu tiên có `$nums[$i] >= $target` trên đoạn nửa mở `[lo, hi)`. Với 2 là chỉ số 1, lần xuất hiện đầu tiên (tìm nhị phân thường dừng ngay khi gặp nên hay trả về chỉ số 2). Với 4 là chỉ số 4: vị trí chèn 4 để mảng vẫn sắp xếp, không phải -1. Muốn biết x có trong mảng không: `$i = lowerBound(...)` rồi kiểm tra `$i < count($nums) && $nums[$i] === $x`. Độ phức tạp O(log n).",
+      "code_snippet": "class Solution {\n    function lowerBound($nums, $target) {\n        $lo = 0;\n        $hi = count($nums);\n        while ($lo < $hi) {\n            $mid = intdiv($lo + $hi, 2);\n            if ($nums[$mid] < $target) {\n                $lo = $mid + 1;\n            } else {\n                $hi = $mid;\n            }\n        }\n        return $lo;\n    }\n}\n\n$s = new Solution();\n$nums = [1, 2, 2, 2, 5, 7];\necho $s->lowerBound($nums, 2) . ' ' . $s->lowerBound($nums, 4);",
+      "options": [
+        "2 -1",
+        "1 -1",
+        "1 4",
+        "3 4"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Tìm kiếm nhị phân",
+      "question": "Hàm `lowerBound` sau khởi tạo `$hi = count($nums) - 1` thay vì `count($nums)`. Với `[10, 20, 30, 40]`, nó in ra gì cho `$target` = 40 và 50?",
+      "hint": "Vòng lặp chỉ thu hẹp trong `[$lo, $hi]`. Với cách khởi tạo này, hàm có thể trả về giá trị lớn nhất là bao nhiêu?",
+      "answer": "Mọi phần tử đều nhỏ hơn 50 nên `$lo` cứ tăng, nhưng nó không thể vượt `$hi` ban đầu là 3, nên in `3 3`. Đáp án đúng cho 50 là 4 (= `count($nums)`, chèn vào cuối mảng), nên đây là lỗi lệch một (off-by-one). Lower bound dùng đoạn nửa mở `[lo, hi)`: khởi tạo `$hi = count($nums)` để 'sau phần tử cuối' cũng là một kết quả hợp lệ. Code không bao giờ đọc `$nums[4]` vì `$mid` luôn nhỏ hơn `$hi`, nên không có Warning.",
+      "code_snippet": "class Solution {\n    function lowerBound($nums, $target) {\n        $lo = 0;\n        $hi = count($nums) - 1;\n        while ($lo < $hi) {\n            $mid = intdiv($lo + $hi, 2);\n            if ($nums[$mid] < $target) {\n                $lo = $mid + 1;\n            } else {\n                $hi = $mid;\n            }\n        }\n        return $lo;\n    }\n}\n\n$s = new Solution();\n$nums = [10, 20, 30, 40];\necho $s->lowerBound($nums, 40) . ' ' . $s->lowerBound($nums, 50);",
+      "options": [
+        "3 4",
+        "3 3",
+        "3 -1",
+        "Warning: Undefined array key 4"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Tìm kiếm nhị phân",
+      "question": "Hàm `lastAtMost` (chỉ số cuối cùng có giá trị ≤ `$target`) sau bị lặp vô hạn với `[1, 3]` và `$target = 3`. Sửa thế nào cho đúng?",
+      "hint": "Thử tay `[1, 3]`, `$target = 3`: ghi `$lo`, `$hi`, `$mid` qua từng vòng.",
+      "answer": "Khi còn 2 phần tử (`$hi = $lo + 1`), `$mid` làm tròn xuống bằng `$lo`; nếu `$nums[$mid] <= $target` thì `$lo = $mid` không đổi gì và vòng lặp chạy mãi. Quy tắc: nhánh nào gán `$lo = $mid` thì `$mid` phải làm tròn lên (`intdiv($lo + $hi + 1, 2)`) để khoảng `[lo, hi]` luôn nhỏ đi. Đổi thành `$lo = $mid + 1` thì hết lặp nhưng có thể bỏ qua chính đáp án (`[1, 3]`, `$target = 1` trả về 1 thay vì 0); đổi `$hi = $mid` hay dùng `<=` thì vẫn lặp vô hạn. Dù đã sửa, nếu mọi phần tử đều lớn hơn `$target` thì hàm vẫn trả `$lo = 0`, nên người gọi phải kiểm tra `$nums[$lo] <= $target`.",
+      "code_snippet": "class Solution {\n    function lastAtMost($nums, $target) {\n        $lo = 0;\n        $hi = count($nums) - 1;\n        while ($lo < $hi) {\n            $mid = intdiv($lo + $hi, 2);\n            if ($nums[$mid] <= $target) {\n                $lo = $mid;\n            } else {\n                $hi = $mid - 1;\n            }\n        }\n        return $lo;\n    }\n}",
+      "options": [
+        "Đổi `$lo = $mid;` thành `$lo = $mid + 1;`",
+        "Đổi `$hi = $mid - 1;` thành `$hi = $mid;`",
+        "Đổi điều kiện vòng lặp thành `while ($lo <= $hi)`",
+        "Đổi thành `$mid = intdiv($lo + $hi + 1, 2);`"
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Merge sort & Quick sort",
+      "question": "Nhận định nào đúng về độ phức tạp, tính ổn định và bộ nhớ phụ của `mergeSort` sau (hàm `merge` so sánh bằng `<=` và nối phần còn lại của hai nửa) trên mảng n phần tử?",
+      "hint": "Mảng luôn được chia đôi, bất kể dữ liệu ra sao. Bước trộn ghi kết quả vào đâu?",
+      "answer": "Merge sort luôn chia đôi nên có log n tầng, mỗi tầng trộn tổng cộng n phần tử: O(n log n) ở cả trường hợp tốt, trung bình và xấu nhất. Bước trộn cần mảng phụ O(n), và nếu khi bằng nhau lấy phần tử bên trái trước (`<=`) thì thuật toán ổn định (stable). O(n²) với mảng đã sắp xếp là trường hợp xấu của quick sort chọn pivot kém, không phải merge sort.",
+      "code_snippet": "class Solution {\n    function mergeSort($nums) {\n        if (count($nums) <= 1) {\n            return $nums;\n        }\n        $mid = intdiv(count($nums), 2);\n        $left = $this->mergeSort(array_slice($nums, 0, $mid));\n        $right = $this->mergeSort(array_slice($nums, $mid));\n        return $this->merge($left, $right);\n    }\n}",
+      "options": [
+        "Luôn O(n log n), ổn định, cần thêm O(n) bộ nhớ để trộn",
+        "Trung bình O(n log n) nhưng O(n²) khi mảng đã sắp xếp",
+        "Luôn O(n log n) và sắp tại chỗ, chỉ cần O(1) bộ nhớ phụ",
+        "Chỉ O(n) với mảng gần sắp xếp vì bỏ qua đoạn đúng thứ tự"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Merge sort & Quick sort",
+      "question": "Hàm `merge` (bước trộn của merge sort) sau in ra gì với `[1, 4, 9]` và `[2, 3]`?",
+      "hint": "Vòng `while` dừng ngay khi một trong hai mảng đã hết. Phần còn lại của mảng kia đi đâu?",
+      "answer": "Vòng lặp lấy 1, 2, 3 rồi dừng vì `$b` đã hết (`$j = 2`), còn `4, 9` của `$a` bị bỏ quên, nên in `1,2,3`. Cần nối phần còn lại sau vòng lặp, ví dụ `array_merge($result, array_slice($a, $i), array_slice($b, $j))`. Dùng `<=` khi so sánh giúp phần tử bằng nhau của mảng trái đứng trước, giữ merge sort ổn định.",
+      "code_snippet": "class Solution {\n    function merge($a, $b) {\n        $result = [];\n        $i = 0;\n        $j = 0;\n        while ($i < count($a) && $j < count($b)) {\n            if ($a[$i] <= $b[$j]) {\n                $result[] = $a[$i++];\n            } else {\n                $result[] = $b[$j++];\n            }\n        }\n        return $result;\n    }\n}\n\necho implode(',', (new Solution())->merge([1, 4, 9], [2, 3]));",
+      "options": [
+        "1,2,3,4,9",
+        "1,2,3",
+        "1,2,3,4",
+        "1,4,9,2,3"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Merge sort & Quick sort",
+      "question": "`quickSort` sau luôn chọn phần tử đầu làm pivot. Với mảng n phần tử đã sắp xếp tăng dần, độ phức tạp thời gian là bao nhiêu?",
+      "hint": "Với mảng tăng dần, pivot là phần tử nhỏ nhất. `$left` và `$right` có bao nhiêu phần tử?",
+      "answer": "Pivot là phần tử nhỏ nhất nên `$left` rỗng, `$right` có n − 1 phần tử: mỗi tầng chỉ bớt 1 phần tử, có n tầng và tổng (n−1) + (n−2) + ... ≈ n²/2 phép so sánh, tức O(n²) (đo thử n = 1000: 499.500 phép so sánh, mảng ngẫu nhiên chỉ khoảng 11.000). Khi pivot chia khá đều, quick sort trung bình O(n log n). Khắc phục: chọn pivot ngẫu nhiên hoặc trung vị của ba (đầu, giữa, cuối). Merge sort mới là thuật toán luôn chia đôi.",
+      "code_snippet": "class Solution {\n    function quickSort($nums) {\n        if (count($nums) <= 1) {\n            return $nums;\n        }\n        $pivot = $nums[0];\n        $left = [];\n        $right = [];\n        for ($i = 1; $i < count($nums); $i++) {\n            if ($nums[$i] < $pivot) {\n                $left[] = $nums[$i];\n            } else {\n                $right[] = $nums[$i];\n            }\n        }\n        return array_merge($this->quickSort($left), [$pivot], $this->quickSort($right));\n    }\n}",
+      "options": [
+        "O(n log n), vì quick sort luôn chia mảng làm đôi",
+        "O(n), vì mảng đã sắp xếp nên không phải đổi chỗ",
+        "O(n²), vì mỗi lần chia chỉ bớt đi đúng một phần tử",
+        "O(log n), vì mỗi tầng đệ quy giảm nửa kích thước"
+      ],
+      "correct_index": 2,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Sắp xếp trong PHP",
+      "question": "Đoạn code sắp xếp `$users` bằng `usort` với `$b['age'] <=> $a['age']` sau in ra gì?",
+      "hint": "Callback trả về số âm thì `$a` đứng trước. Với An (30) và Bình (25), `$b['age'] <=> $a['age']` trả về bao nhiêu?",
+      "answer": "`<=>` trả về -1, 0 hoặc 1; callback trả về số âm thì `$a` đứng trước `$b`. `$a['age'] <=> $b['age']` sắp tăng dần; đổi thành `$b['age'] <=> $a['age']` thì giảm dần: Chi (35), An (30), Bình (25). `usort` sắp xếp ngay trên mảng truyền vào, đánh lại chỉ số từ 0 và trả về `true`, nên đừng viết `$users = usort(...)`.",
+      "code_snippet": "$users = [\n    ['name' => 'An', 'age' => 30],\n    ['name' => 'Bình', 'age' => 25],\n    ['name' => 'Chi', 'age' => 35],\n];\n\nusort($users, fn($a, $b) => $b['age'] <=> $a['age']);\necho implode(',', array_column($users, 'name'));",
+      "options": [
+        "Bình,An,Chi",
+        "An,Bình,Chi",
+        "Chi,Bình,An",
+        "Chi,An,Bình"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Sắp xếp trong PHP",
+      "question": "Trên PHP 8, `usort` sau chỉ so sánh theo `team`. Kết quả in ra là gì?",
+      "hint": "Hai người cùng team thì callback trả 0. Khi đó thứ tự giữa họ phụ thuộc vào điều gì?",
+      "answer": "Từ PHP 8.0, mọi hàm sắp xếp (`sort`, `usort`, `uasort`, `ksort`...) đều ổn định (stable): phần tử so sánh bằng nhau giữ nguyên thứ tự ban đầu. Team A có Bình rồi Dung, team B có An rồi Chi, nên in `Bình,Dung,An,Chi`, và lần chạy nào cũng vậy. Trước PHP 8.0 thứ tự các phần tử bằng nhau không được đảm bảo. Nhờ tính ổn định, có thể sắp theo tiêu chí phụ trước rồi theo tiêu chí chính sau.",
+      "code_snippet": "$people = [\n    ['name' => 'An', 'team' => 'B'],\n    ['name' => 'Bình', 'team' => 'A'],\n    ['name' => 'Chi', 'team' => 'B'],\n    ['name' => 'Dung', 'team' => 'A'],\n];\n\nusort($people, fn($x, $y) => $x['team'] <=> $y['team']);\necho implode(',', array_column($people, 'name'));",
+      "options": [
+        "Bình,Dung,An,Chi",
+        "Dung,Bình,Chi,An",
+        "Bình,Dung,Chi,An",
+        "Không cố định, mỗi lần chạy một khác"
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Linked list",
+      "question": "Đoạn code đảo ngược danh sách liên kết đơn 1 → 2 → 3 sau in ra gì, và dùng bao nhiêu bộ nhớ phụ (cận chặt)?",
+      "hint": "Mỗi vòng lặp chỉ đổi chiều một con trỏ `next`. Hàm có tạo nút mới nào không?",
+      "answer": "Mỗi vòng: lưu `$next`, quay `$curr->next` về `$prev`, rồi dịch `$prev` và `$curr` lên một nút. Hết vòng, `$prev` là nút 3 với chiều 3 → 2 → 1, nên in `321`. Hàm chỉ dùng vài biến con trỏ và không tạo nút mới: thời gian O(n), bộ nhớ phụ O(1). Cách viết đệ quy cũng O(n) thời gian nhưng tốn O(n) bộ nhớ cho ngăn xếp lời gọi.",
+      "code_snippet": "class ListNode {\n    public function __construct(public $val = 0, public $next = null) {}\n}\n\nclass Solution {\n    function reverseList($head) {\n        $prev = null;\n        $curr = $head;\n        while ($curr !== null) {\n            $next = $curr->next;\n            $curr->next = $prev;\n            $prev = $curr;\n            $curr = $next;\n        }\n        return $prev;\n    }\n}\n\n$node = (new Solution())->reverseList(new ListNode(1, new ListNode(2, new ListNode(3))));\nfor (; $node !== null; $node = $node->next) {\n    echo $node->val;\n}",
+      "options": [
+        "321, bộ nhớ phụ O(n)",
+        "123, bộ nhớ phụ O(1)",
+        "321, bộ nhớ phụ O(1)",
+        "3, bộ nhớ phụ O(1)"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Linked list",
+      "question": "Hàm `reverseList` sau không lưu `$curr->next` trước khi đổi chiều. Với danh sách 1 → 2 → 3, đoạn code in ra gì?",
+      "hint": "Ngay sau dòng `$curr->next = $prev;`, `$curr->next` còn trỏ tới nút 2 không?",
+      "answer": "Vòng đầu: `$curr->next = $prev` biến `next` của nút 1 thành `null`, nên `$curr = $curr->next` cũng là `null` và vòng lặp dừng ngay. Hàm trả về nút 1 với `next = null`, in `1`; nút 2 và 3 bị mất liên kết. Không lặp vô hạn vì không tạo ra chu trình nào. Phải lưu `$next = $curr->next;` trước khi đổi chiều, rồi `$curr = $next;` ở cuối vòng.",
+      "code_snippet": "class ListNode {\n    public function __construct(public $val = 0, public $next = null) {}\n}\n\nclass Solution {\n    function reverseList($head) {\n        $prev = null;\n        $curr = $head;\n        while ($curr !== null) {\n            $curr->next = $prev;\n            $prev = $curr;\n            $curr = $curr->next;\n        }\n        return $prev;\n    }\n}\n\n$node = (new Solution())->reverseList(new ListNode(1, new ListNode(2, new ListNode(3))));\nfor (; $node !== null; $node = $node->next) {\n    echo $node->val;\n}",
+      "options": [
+        "321",
+        "1",
+        "123",
+        "Lặp vô hạn"
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced"
+    }
+  ]
+}

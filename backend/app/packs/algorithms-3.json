@@ -1,0 +1,429 @@
+{
+  "id": "algorithms-3",
+  "title": "Giải thuật 3 · Nâng cao",
+  "description": "Phần 3/3 của lộ trình giải thuật bằng PHP, mức nâng cao: đệ quy có nhớ, quy hoạch động, tham lam, quay lui, cây, đồ thị, heap và Union-Find.",
+  "category": "Algorithms",
+  "order": 9,
+  "questions": [
+    {
+      "topic_tag": "Đệ quy có nhớ",
+      "question": "Hàm `fib` đệ quy không ghi nhớ sau có độ phức tạp thời gian cỡ nào?",
+      "hint": "Mỗi lời gọi sinh ra hai lời gọi con, và cùng một `fib(k)` bị tính lại ở nhiều nhánh.",
+      "answer": "Cây đệ quy phân nhánh đôi và tính lại cùng một `fib(k)` rất nhiều lần, nên số lời gọi tăng theo hàm mũ (chặt là khoảng 1,618^n, thường ghi O(2^n)). Ví dụ `fib(30)` gọi hàm 2.692.537 lần. O(n) chỉ đạt được khi có ghi nhớ hoặc lập bảng từ dưới lên.",
+      "code_snippet": "class Solution {\n    function fib($n) {\n        if ($n < 2) {\n            return $n;\n        }\n        return $this->fib($n - 1) + $this->fib($n - 2);\n    }\n}",
+      "options": [
+        "O(n)",
+        "O(n log n)",
+        "O(2^n)",
+        "O(n²)"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Đệ quy có nhớ",
+      "question": "Thêm ghi nhớ vào `fib` và đếm số lần gọi hàm. Đoạn code sau in ra gì?",
+      "hint": "Mỗi `fib(k)` chỉ thực sự tính một lần; lần gọi sau với cùng k trả về ngay. Nhớ đếm cả những lời gọi trả về sớm.",
+      "answer": "`fib(10)` = 55. Chuỗi gọi bên trái `fib(10) → fib(9) → … → fib(1)` là 10 lời gọi, thêm `fib(0)` từ `fib(2)` là 11; mỗi `fib(k)` với k = 3..10 còn gọi `fib(k - 2)` thêm một lần (trả ngay từ `$memo` hoặc điều kiện dừng): 8 lời gọi. Tổng 19, tức O(n). Bản không ghi nhớ gọi tới 177 lần.",
+      "code_snippet": "class Solution {\n    public int $calls = 0;\n    private array $memo = [];\n\n    function fib($n) {\n        $this->calls++;\n        if ($n < 2) {\n            return $n;\n        }\n        if (isset($this->memo[$n])) {\n            return $this->memo[$n];\n        }\n        return $this->memo[$n] = $this->fib($n - 1) + $this->fib($n - 2);\n    }\n}\n\n$s = new Solution();\necho $s->fib(10) . ' ' . $s->calls;",
+      "options": [
+        "55 19",
+        "55 177",
+        "55 11",
+        "89 19"
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Đệ quy có nhớ",
+      "question": "Hàm `fib` sau có mảng `$memo` nhưng `fib(35)` vẫn chạy chậm y như bản không ghi nhớ. Nguyên nhân là gì?",
+      "hint": "Thử nghĩ xem sau khi `$this->fib($n - 1, $memo)` trả về, mảng `$memo` của lời gọi hiện tại có thêm phần tử nào không.",
+      "answer": "Mảng trong PHP được truyền theo giá trị (copy-on-write). `fib($n - 1, $memo)` ghi kết quả vào bản sao của riêng nó; khi trả về, `$memo` của lời gọi cha vẫn như cũ, nên `fib($n - 2, $memo)` tính lại từ đầu và số lời gọi bằng đúng bản không nhớ. Sửa: `function fib($n, &$memo = [])` (với n = 35 chỉ còn 69 lời gọi) hoặc lưu vào thuộc tính `$this->memo`. `isset()` trả false khi khóa chưa có hoặc giá trị là `null`; giá trị 0 vẫn được tính là đã có.",
+      "code_snippet": "class Solution {\n    function fib($n, $memo = []) {\n        if ($n < 2) {\n            return $n;\n        }\n        if (isset($memo[$n])) {\n            return $memo[$n];\n        }\n        $memo[$n] = $this->fib($n - 1, $memo) + $this->fib($n - 2, $memo);\n        return $memo[$n];\n    }\n}",
+      "options": [
+        "`isset()` trả về false khi giá trị đã lưu bằng 0, nên `$memo` không bao giờ được dùng",
+        "Phải kiểm tra `$memo` trước điều kiện dừng `$n < 2`, nếu không mảng nhớ bị bỏ qua",
+        "PHP không tối ưu đệ quy đuôi (tail call), nên ghi nhớ không giảm được số lời gọi",
+        "`$memo` truyền theo giá trị: nhánh con chỉ ghi vào bản sao, phải khai báo `&$memo`"
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Quy hoạch động",
+      "question": "Leo cầu thang n bậc, mỗi lần bước 1 hoặc 2 bậc. Đoạn code đếm số cách leo sau in ra gì?",
+      "hint": "Bước cuối cùng lên bậc i xuất phát từ bậc i - 1 hoặc bậc i - 2. `$dp[0] = 1`: có đúng một cách đứng yên ở mặt đất.",
+      "answer": "`$dp[$i] = $dp[$i - 1] + $dp[$i - 2]` với `$dp[0] = $dp[1] = 1` cho dãy 1, 1, 2, 3, 5, 8, nên n = 5 có 8 cách. Ra 5 là do đặt sai `$dp[0] = 0`; 16 = 2^4 là số cách nếu mỗi bước được leo bao nhiêu bậc cũng được.",
+      "code_snippet": "class Solution {\n    function climbStairs($n) {\n        $dp = [1, 1];\n        for ($i = 2; $i <= $n; $i++) {\n            $dp[$i] = $dp[$i - 1] + $dp[$i - 2];\n        }\n        return $dp[$n];\n    }\n}\n\necho (new Solution())->climbStairs(5);",
+      "options": [
+        "5",
+        "8",
+        "13",
+        "16"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Quy hoạch động",
+      "question": "Bài đổi tiền: tìm số đồng xu ÍT NHẤT có tổng đúng bằng x, mỗi loại xu dùng không giới hạn. Công thức truy hồi nào đúng?",
+      "hint": "Đồng xu cuối cùng được dùng là một loại c nào đó; phần còn lại x - c cũng phải được đổi tối ưu.",
+      "answer": "Thử mọi loại xu c làm đồng cuối: cần 1 đồng cộng số đồng ít nhất để đổi x - c, rồi lấy min. `dp[0] = 0`, các ô khác khởi tạo vô cực (vẫn vô cực ở cuối thì trả -1). Bảng có amount + 1 ô, thời gian O(amount × số loại xu). Công thức cộng dồn với dp[0] = 1 là bài khác: đếm số cách đổi. Chỉ lấy xu lớn nhất là tham lam, có thể sai.",
+      "code_snippet": "",
+      "options": [
+        "dp[x] = tổng các dp[x - c] với mọi xu c ≤ x; dp[0] = 1",
+        "dp[x] = dp[x - cmax] + 1, cmax là xu lớn nhất ≤ x; dp[0] = 0",
+        "dp[x] = min(dp[x - c] + 1) với mọi xu c ≤ x; dp[0] = 0",
+        "dp[x] = max(dp[x - c] + 1) với mọi xu c ≤ x; dp[0] = 0"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Quy hoạch động",
+      "question": "Hàm LIS O(n²) sau định trả về độ dài dãy con tăng dài nhất. Đoạn code in ra gì?",
+      "hint": "`$dp[$i]` là độ dài dãy tăng dài nhất KẾT THÚC đúng tại vị trí i. Dãy dài nhất có nhất thiết kết thúc ở phần tử cuối không?",
+      "answer": "`$dp` = [1, 2, 3, 2]: dãy tăng kết thúc tại số 2 cuối cùng chỉ là [1, 2], nên hàm in 2. LIS thật là [1, 4, 5] dài 3, vì vậy phải `return max($dp);`. Hai vòng lặp lồng nhau cho O(n²) thời gian và O(n) bộ nhớ.",
+      "code_snippet": "class Solution {\n    function lengthOfLIS($nums) {\n        $n = count($nums);\n        $dp = array_fill(0, $n, 1);\n        for ($i = 1; $i < $n; $i++) {\n            for ($j = 0; $j < $i; $j++) {\n                if ($nums[$j] < $nums[$i]) {\n                    $dp[$i] = max($dp[$i], $dp[$j] + 1);\n                }\n            }\n        }\n        return $dp[$n - 1];\n    }\n}\n\necho (new Solution())->lengthOfLIS([1, 4, 5, 2]);",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "1"
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Quy hoạch động",
+      "question": "LCS: `$dp[$i][$j]` là độ dài dãy con chung dài nhất của i ký tự đầu của `$a` (dài m) và j ký tự đầu của `$b` (dài n), với i, j được phép bằng 0. Bảng cần kích thước nào, và khi `$a[$i - 1] !== $b[$j - 1]` thì tính thế nào?",
+      "hint": "Hàng 0 và cột 0 ứng với tiền tố rỗng. Khi hai ký tự cuối khác nhau, ít nhất một trong hai không thể nằm trong LCS.",
+      "answer": "i chạy 0..m và j chạy 0..n nên bảng (m + 1) × (n + 1); hàng 0 và cột 0 bằng 0 (tiền tố rỗng) là điều kiện dừng. Ký tự cuối khác nhau thì bỏ ký tự cuối của `$a` hoặc của `$b` và lấy max: `max(dp[i - 1][j], dp[i][j - 1])`. Chỉ khi hai ký tự bằng nhau mới lấy `dp[i - 1][j - 1] + 1`; cộng 1 cả khi khác nhau sẽ đếm cả ký tự không chung. Thời gian và bộ nhớ O(m × n).",
+      "code_snippet": "",
+      "options": [
+        "m × n; dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])",
+        "(m + 1) × (n + 1); dp[i][j] = dp[i - 1][j - 1]",
+        "(m + 1) × (n + 1); dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]) + 1",
+        "(m + 1) × (n + 1); dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])"
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Quy hoạch động",
+      "question": "Hàm knapsack 0/1 (mỗi món lấy tối đa một lần) dùng mảng một chiều sau in ra 6, trong khi đáp án đúng là 4. Lỗi nằm ở đâu?",
+      "hint": "Khi tính `$dp[$w]`, ô `$dp[$w - $wt]` đã được cập nhật bằng chính món đang xét hay chưa?",
+      "answer": "Duyệt `$w` tăng dần thì `$dp[$w - $wt]` có thể vừa được cập nhật bằng chính món đang xét, nên món đó bị lấy lại: với sức chứa 4, món nặng 2 giá 3 bị lấy hai lần thành 6. Chạy `for ($w = $cap; $w >= $wt; $w--)` thì `$dp[$w - $wt]` vẫn là giá trị khi chưa xét món này, kết quả 4. Vòng xuôi chính là lời giải knapsack không giới hạn số lượng. Bản bảng hai chiều có kích thước (n + 1) × (cap + 1), thời gian O(n × cap). Khởi tạo 0 là đúng cho bài 'tổng khối lượng không vượt quá cap'.",
+      "code_snippet": "class Solution {\n    function knapsack($weights, $values, $cap) {\n        $dp = array_fill(0, $cap + 1, 0);\n        foreach ($weights as $i => $wt) {\n            for ($w = $wt; $w <= $cap; $w++) {\n                $dp[$w] = max($dp[$w], $dp[$w - $wt] + $values[$i]);\n            }\n        }\n        return $dp[$cap];\n    }\n}\n\necho (new Solution())->knapsack([2, 3], [3, 4], 4);",
+      "options": [
+        "Phải khởi tạo `$dp` bằng `-INF` thay vì 0, vì 0 tính cả trạng thái túi chưa đầy",
+        "Vòng `$w` phải chạy ngược từ `$cap` về `$wt`; chạy xuôi cho phép lấy một món nhiều lần",
+        "Thiếu kiểm tra `$wt <= $cap`, nên món nặng hơn sức chứa của túi vẫn được cộng giá trị",
+        "Phải sắp các món theo tỉ lệ giá trị / khối lượng giảm dần trước khi bắt đầu lập bảng"
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Quy hoạch động",
+      "question": "Đoạn code sau là ý tưởng LIS O(n log n) với mảng `$tails` và tìm kiếm nhị phân. Nó in ra gì?",
+      "hint": "Mỗi số x thay thế phần tử đầu tiên của `$tails` lớn hơn hoặc bằng x, hoặc được nối vào cuối nếu không có. Lần lượt xét 3, 5, 6, 2, 4.",
+      "answer": "`$tails[$k]` giữ phần tử cuối NHỎ NHẤT của mọi dãy tăng dài k + 1 đã gặp: 3 → 3,5 → 3,5,6 → 2,5,6 → 2,4,6. Chỉ độ dài của `$tails` (3) là độ dài LIS; bản thân [2, 4, 6] không phải dãy con của đầu vào (6 đứng trước 2). Ai nghĩ `$tails` chính là một LIS sẽ chọn 3,5,6. Mỗi phần tử tốn một lần tìm nhị phân O(log n), tổng O(n log n).",
+      "code_snippet": "class Solution {\n    function lisTails($nums) {\n        $tails = [];\n        foreach ($nums as $x) {\n            $lo = 0;\n            $hi = count($tails);\n            while ($lo < $hi) {\n                $mid = intdiv($lo + $hi, 2);\n                if ($tails[$mid] < $x) {\n                    $lo = $mid + 1;\n                } else {\n                    $hi = $mid;\n                }\n            }\n            $tails[$lo] = $x;\n        }\n        return $tails;\n    }\n}\n\necho implode(',', (new Solution())->lisTails([3, 5, 6, 2, 4]));",
+      "options": [
+        "3,5,6",
+        "2,5,6",
+        "2,4,6",
+        "3,4,6"
+      ],
+      "correct_index": 2,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Tham lam",
+      "question": "Chọn được nhiều cuộc họp không chồng nhau nhất trong một phòng. Chiến lược tham lam nào luôn cho kết quả tối ưu?",
+      "hint": "Cuộc họp nào để lại nhiều thời gian trống nhất cho các cuộc họp còn lại?",
+      "answer": "Chọn cuộc kết thúc sớm nhất không bao giờ thiệt: lời giải tối ưu bất kỳ có thể đổi cuộc đầu tiên của nó sang cuộc này mà không gây chồng (lập luận trao đổi). Sắp theo giờ bắt đầu sai khi một cuộc rất dài bắt đầu sớm nhất và chắn hết các cuộc ngắn; chọn cuộc ngắn nhất sai khi nó chồng lên hai cuộc không chồng nhau. Độ phức tạp O(n log n) cho bước sắp xếp.",
+      "code_snippet": "",
+      "options": [
+        "Sắp theo giờ bắt đầu tăng dần, nhận cuộc nào bắt đầu không sớm hơn giờ kết thúc của cuộc vừa chọn",
+        "Sắp theo thời lượng tăng dần, nhận cuộc ngắn nhất chưa chồng lên các cuộc đã chọn trước đó",
+        "Sắp theo số cuộc bị chồng tăng dần, nhận cuộc ít xung đột nhất chưa chồng lên cuộc nào",
+        "Sắp theo giờ kết thúc tăng dần, nhận cuộc nào bắt đầu không sớm hơn giờ kết thúc của cuộc vừa chọn"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Tham lam",
+      "question": "Hàm chọn cuộc họp sau sắp xếp theo giờ BẮT ĐẦU. Đoạn code in ra gì?",
+      "hint": "Lần theo mảng sau khi `usort`: cuộc họp nào được chọn đầu tiên, và nó kết thúc lúc mấy giờ?",
+      "answer": "Sau `usort`, `[0, 10]` đứng đầu và được chọn; `$lastEnd = 10` nên ba cuộc còn lại đều bị bỏ, hàm in 1. Lời giải tối ưu là 3 (`[1, 2]`, `[3, 4]`, `[5, 6]`), chỉ đạt được khi sắp theo giờ kết thúc: `$a[1] <=> $b[1]`.",
+      "code_snippet": "class Solution {\n    function maxMeetings($intervals) {\n        usort($intervals, fn($a, $b) => $a[0] <=> $b[0]);\n        $count = 0;\n        $lastEnd = PHP_INT_MIN;\n        foreach ($intervals as [$start, $end]) {\n            if ($start >= $lastEnd) {\n                $count++;\n                $lastEnd = $end;\n            }\n        }\n        return $count;\n    }\n}\n\necho (new Solution())->maxMeetings([[1, 2], [0, 10], [3, 4], [5, 6]]);",
+      "options": [
+        "1",
+        "3",
+        "4",
+        "2"
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Tham lam",
+      "question": "Hệ xu [1, 3, 4], cần đổi 6. Đoạn code so sánh tham lam với quy hoạch động sau in ra gì?",
+      "hint": "`greedy` luôn lấy đồng lớn nhất còn lấy được; `optimal` thử mọi đồng làm đồng cuối. Lần theo từng hàm với 6.",
+      "answer": "Tham lam lấy 4 rồi 1 + 1: 3 đồng. Quy hoạch động thử mọi đồng cuối và tìm ra 3 + 3: 2 đồng. Tham lam chỉ đúng với hệ xu 'chuẩn' như [1, 2, 5, 10]; với hệ xu bất kỳ phải dùng quy hoạch động O(amount × số loại xu).",
+      "code_snippet": "class Solution {\n    function greedy($coins, $amount) {\n        rsort($coins);\n        $count = 0;\n        foreach ($coins as $c) {\n            $count += intdiv($amount, $c);\n            $amount %= $c;\n        }\n        return $count;\n    }\n\n    function optimal($coins, $amount) {\n        $dp = array_fill(0, $amount + 1, PHP_INT_MAX);\n        $dp[0] = 0;\n        for ($x = 1; $x <= $amount; $x++) {\n            foreach ($coins as $c) {\n                if ($c <= $x && $dp[$x - $c] < PHP_INT_MAX) {\n                    $dp[$x] = min($dp[$x], $dp[$x - $c] + 1);\n                }\n            }\n        }\n        return $dp[$amount];\n    }\n}\n\n$s = new Solution();\necho $s->greedy([1, 3, 4], 6) . ' ' . $s->optimal([1, 3, 4], 6);",
+      "options": [
+        "2 2",
+        "3 2",
+        "3 3",
+        "2 3"
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Quay lui",
+      "question": "Sinh mọi tập con bằng quay lui. Đoạn code sau in ra gì?",
+      "hint": "`$result[] = $path` chạy ở MỌI nút của cây đệ quy, kể cả nút gốc với `$path` rỗng. Thứ tự là duyệt theo chiều sâu.",
+      "answer": "n phần tử cho 2^n = 8 tập con, kể cả tập rỗng. Thứ tự theo chiều sâu: [], [1], [1,2], [1,2,3], [1,3], [2], [2,3], [3], nên `$all[3]` là [1,2,3]. Thứ tự theo kích thước ([], [1], [2], [3], …) chỉ có khi sinh theo từng tầng. Tổng thời gian O(n · 2^n) vì mỗi tập con được sao chép.",
+      "code_snippet": "class Solution {\n    function subsets($nums) {\n        $result = [];\n        $this->backtrack($nums, 0, [], $result);\n        return $result;\n    }\n\n    private function backtrack($nums, $start, $path, &$result) {\n        $result[] = $path;\n        for ($i = $start; $i < count($nums); $i++) {\n            $path[] = $nums[$i];\n            $this->backtrack($nums, $i + 1, $path, $result);\n            array_pop($path);\n        }\n    }\n}\n\n$all = (new Solution())->subsets([1, 2, 3]);\necho count($all) . ' ' . json_encode($all[3]);",
+      "options": [
+        "8 [3]",
+        "7 [1,2,3]",
+        "8 [1,3]",
+        "8 [1,2,3]"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Quay lui",
+      "question": "Sinh mọi hoán vị của n phần tử khác nhau bằng quay lui như sau. Có bao nhiêu kết quả và tổng thời gian cỡ nào?",
+      "hint": "Vị trí đầu có n lựa chọn, vị trí thứ hai còn n - 1, …",
+      "answer": "Có n · (n - 1) · … · 1 = n! hoán vị; dựng và sao chép mỗi hoán vị tốn O(n) nên tổng cỡ O(n · n!). Với n = 10 đã là 3.628.800 kết quả, nên sinh hoán vị chỉ dùng cho n nhỏ. 2^n là số tập con, không phải số hoán vị; mảng `$used` chỉ giúp kiểm tra 'đã dùng chưa' trong O(1), không giảm số kết quả.",
+      "code_snippet": "class Solution {\n    function permute($nums) {\n        $result = [];\n        $this->backtrack($nums, [], [], $result);\n        return $result;\n    }\n\n    private function backtrack($nums, $path, $used, &$result) {\n        if (count($path) === count($nums)) {\n            $result[] = $path;\n            return;\n        }\n        foreach ($nums as $i => $x) {\n            if (isset($used[$i])) {\n                continue;\n            }\n            $this->backtrack($nums, [...$path, $x], $used + [$i => true], $result);\n        }\n    }\n}",
+      "options": [
+        "2^n kết quả, tổng khoảng O(n · 2^n)",
+        "n² kết quả, tổng khoảng O(n³)",
+        "n! kết quả, tổng khoảng O(n · n!)",
+        "n! kết quả, nhờ `$used` chỉ còn O(n²)"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Quay lui",
+      "question": "Giải N-Queens bằng cách đặt mỗi hàng một quân hậu. Câu lệnh `if (...) continue;` trong `place` làm gì?",
+      "hint": "Hai ô cùng đường chéo ↘ có cùng hiệu r - c; hai ô cùng đường chéo ↙ có cùng tổng r + c.",
+      "answer": "Đây là cắt tỉa: ô bị cột `c` hoặc một đường chéo (`r - c` không đổi theo ↘, `r + c` không đổi theo ↙) khống chế thì không đệ quy xuống, cả cây con bị bỏ. Không cần kiểm tra hàng vì mỗi hàng chỉ đặt một quân. `continue` chỉ bỏ ô này và thử cột tiếp theo, không thoát vòng như `break`. Nhờ cắt tỉa, N = 8 chỉ thăm 2.057 nút thay vì thử 8^8 ≈ 16,7 triệu cách đặt, và đếm được 92 lời giải.",
+      "code_snippet": "class Solution {\n    private int $count = 0;\n\n    function totalNQueens($n) {\n        $this->place(0, $n, [], [], []);\n        return $this->count;\n    }\n\n    private function place($r, $n, $cols, $diag, $anti) {\n        if ($r === $n) {\n            $this->count++;\n            return;\n        }\n        for ($c = 0; $c < $n; $c++) {\n            if (isset($cols[$c]) || isset($diag[$r - $c]) || isset($anti[$r + $c])) {\n                continue;\n            }\n            $this->place($r + 1, $n, $cols + [$c => true], $diag + [$r - $c => true], $anti + [$r + $c => true]);\n        }\n    }\n}",
+      "options": [
+        "Bỏ ô (r, c) cùng cả nhánh bên dưới nếu cột c hoặc một trong hai đường chéo đã có hậu",
+        "Bỏ ô (r, c) nếu hàng r hoặc cột c đã có hậu; `$diag` và `$anti` lưu các hàng đã dùng",
+        "Thoát hẳn vòng `for`, quay lui về hàng r - 1 ngay khi gặp ô đầu tiên bị khống chế",
+        "Bỏ ô (r, c) nếu kết quả từ hàng r trở xuống đã được lưu sẵn trong mảng ghi nhớ"
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Cây",
+      "question": "Chèn lần lượt 5, 3, 8, 1, 4, 9 vào cây nhị phân tìm kiếm (BST) rồi duyệt trung thứ tự (in-order). Đoạn code sau in ra gì?",
+      "hint": "In-order: trái → gốc → phải. Trong BST, mọi khóa bên trái nhỏ hơn gốc, bên phải lớn hơn hoặc bằng gốc.",
+      "answer": "Duyệt trái → gốc → phải trên BST luôn cho dãy tăng dần: 1 3 4 5 8 9. `5 3 1 4 8 9` là tiền thứ tự (gốc → trái → phải), `1 4 3 9 8 5` là hậu thứ tự, còn `5 3 8 1 4 9` là thứ tự theo tầng (tình cờ trùng thứ tự chèn ở ví dụ này).",
+      "code_snippet": "class TreeNode {\n    public function __construct(public int $val, public ?TreeNode $left = null, public ?TreeNode $right = null) {}\n}\n\nclass Solution {\n    function insert(?TreeNode $root, int $val): TreeNode {\n        if ($root === null) {\n            return new TreeNode($val);\n        }\n        if ($val < $root->val) {\n            $root->left = $this->insert($root->left, $val);\n        } else {\n            $root->right = $this->insert($root->right, $val);\n        }\n        return $root;\n    }\n\n    function inorder(?TreeNode $node): array {\n        if ($node === null) {\n            return [];\n        }\n        return [...$this->inorder($node->left), $node->val, ...$this->inorder($node->right)];\n    }\n}\n\n$s = new Solution();\n$root = null;\nforeach ([5, 3, 8, 1, 4, 9] as $v) {\n    $root = $s->insert($root, $v);\n}\necho implode(' ', $s->inorder($root));",
+      "options": [
+        "5 3 1 4 8 9",
+        "1 3 4 5 8 9",
+        "1 4 3 9 8 5",
+        "5 3 8 1 4 9"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Cây",
+      "question": "Cần tính dung lượng của mọi thư mục trong cây thư mục, với dung lượng thư mục = các file của nó + dung lượng các thư mục con. Thứ tự duyệt nào phù hợp?",
+      "hint": "Muốn biết dung lượng thư mục cha, phải có kết quả của những nút nào trước?",
+      "answer": "Kết quả của cha phụ thuộc vào kết quả của mọi con, nên phải xử lý con trước: hậu thứ tự (giống khi xóa cây, phải xóa con trước cha). Tiền thứ tự hợp khi cha truyền thông tin xuống con, như in đường dẫn hay sao chép cây. Trung thứ tự chỉ có nghĩa rõ với cây nhị phân, ví dụ BST cho dãy tăng dần.",
+      "code_snippet": "",
+      "options": [
+        "Tiền thứ tự (pre-order): xử lý nút cha trước rồi mới tới các con",
+        "Theo tầng (level-order): đi từ gốc xuống, hết tầng này sang tầng sau",
+        "Trung thứ tự (in-order): con trái, rồi tới nút cha, rồi con phải",
+        "Hậu thứ tự (post-order): xử lý xong mọi con rồi mới tới nút cha"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Cây",
+      "question": "Chèn cùng 5 khóa vào BST (không tự cân bằng) theo hai thứ tự khác nhau rồi tính độ sâu lớn nhất. Đoạn code sau in ra gì?",
+      "hint": "Chèn khóa tăng dần thì khóa mới luôn đi về nhánh nào? `maxDepth` đếm số nút (không phải số cạnh) trên đường dài nhất.",
+      "answer": "Chèn 1..5 tăng dần thì khóa nào cũng rẽ phải: cây suy biến thành danh sách, độ sâu 5. Thứ tự 3, 1, 4, 2, 5 cho cây cao 3. Tìm kiếm và chèn trên BST tốn O(h): O(log n) khi cây cân bằng nhưng O(n) khi suy biến, vì BST thường không tự cân bằng (cần AVL hoặc Red-Black). `4 2` là đếm theo số cạnh.",
+      "code_snippet": "class TreeNode {\n    public function __construct(public int $val, public ?TreeNode $left = null, public ?TreeNode $right = null) {}\n}\n\nclass Solution {\n    function insert(?TreeNode $root, int $val): TreeNode {\n        if ($root === null) {\n            return new TreeNode($val);\n        }\n        if ($val < $root->val) {\n            $root->left = $this->insert($root->left, $val);\n        } else {\n            $root->right = $this->insert($root->right, $val);\n        }\n        return $root;\n    }\n\n    function maxDepth(?TreeNode $root): int {\n        return $root === null ? 0 : 1 + max($this->maxDepth($root->left), $this->maxDepth($root->right));\n    }\n}\n\n$s = new Solution();\n$a = $b = null;\nforeach ([1, 2, 3, 4, 5] as $v) {\n    $a = $s->insert($a, $v);\n}\nforeach ([3, 1, 4, 2, 5] as $v) {\n    $b = $s->insert($b, $v);\n}\necho $s->maxDepth($a) . ' ' . $s->maxDepth($b);",
+      "options": [
+        "3 3",
+        "4 2",
+        "5 3",
+        "5 5"
+      ],
+      "correct_index": 2,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Cây",
+      "question": "Code duyệt cây theo tầng sau dùng nhầm `SplStack` thay cho `SplQueue`. Nó in ra gì?",
+      "hint": "Ngăn xếp lấy ra phần tử được đưa vào SAU cùng. Sau khi lấy 8 và đẩy hai con của nó, nút nào nằm trên đỉnh?",
+      "answer": "`SplStack` là LIFO: lấy 8, đẩy 3 rồi 10, nên 10 ra trước; kết quả là duyệt theo chiều sâu theo thứ tự gốc → phải → trái: 8 10 14 3 6 7 4 1. Duyệt theo tầng cần hàng đợi FIFO (`SplQueue` với `enqueue`/`dequeue`) để nút gần gốc luôn ra trước, khi đó mới in 8 3 10 1 6 14 4 7. Chỉ đổi tên lớp mà vẫn gọi `pop()` thì kết quả không đổi, vì `SplQueue::pop()` cũng lấy từ cuối; phải dùng `dequeue()` (hoặc `shift()`).",
+      "code_snippet": "class TreeNode {\n    public function __construct(public int $val, public ?TreeNode $left = null, public ?TreeNode $right = null) {}\n}\n\n$root = new TreeNode(8,\n    new TreeNode(3, new TreeNode(1), new TreeNode(6, new TreeNode(4), new TreeNode(7))),\n    new TreeNode(10, null, new TreeNode(14)),\n);\n\n$todo = new SplStack();\n$todo->push($root);\n$out = [];\nwhile (!$todo->isEmpty()) {\n    $node = $todo->pop();\n    $out[] = $node->val;\n    foreach ([$node->left, $node->right] as $child) {\n        if ($child !== null) {\n            $todo->push($child);\n        }\n    }\n}\necho implode(' ', $out);",
+      "options": [
+        "8 10 14 3 6 7 4 1",
+        "8 3 10 1 6 14 4 7",
+        "8 3 1 6 4 7 10 14",
+        "1 3 4 6 7 8 10 14"
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Đồ thị",
+      "question": "Đồ thị thưa có V = 100.000 đỉnh và E = 300.000 cạnh. Vì sao nên lưu bằng danh sách kề thay vì ma trận kề?",
+      "hint": "Ước lượng bộ nhớ của mỗi cách khi số cạnh rất nhỏ so với V².",
+      "answer": "Danh sách kề chỉ lưu cạnh thật: O(V + E) bộ nhớ, và BFS/DFS trên nó chạy O(V + E). Ma trận cần V² ô (10^10 ở đây) và duyệt hàng xóm của một đỉnh mất O(V). Ma trận chỉ có lợi khi đồ thị dày hoặc cần kiểm tra cạnh (u, v) trong O(1); chính ma trận mới làm việc đó nhanh, không phải danh sách kề.",
+      "code_snippet": "",
+      "options": [
+        "Danh sách kề kiểm tra cạnh (u, v) trong O(1), còn ma trận phải duyệt cả hàng",
+        "Danh sách kề tốn O(V + E) bộ nhớ, ma trận cần V² = 10^10 ô",
+        "Ma trận kề không biểu diễn được đồ thị có hướng hoặc đồ thị có trọng số",
+        "BFS và DFS chỉ chạy được trên danh sách kề, ma trận phải đổi sang trước"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Đồ thị",
+      "question": "BFS trên đồ thị vô hướng không trọng số, lưu bằng danh sách kề. Đoạn code sau in ra gì?",
+      "hint": "Hàng đợi FIFO lấy đỉnh theo thứ tự khoảng cách tăng dần; mỗi đỉnh chỉ được gán `$dist` ở lần đầu gặp.",
+      "answer": "BFS lan theo từng lớp: 1 và 2 cách 0 một cạnh; 3 (qua 1) và 4 (qua 2) cách hai cạnh, nên in `0 1 1 2 2`. Đó đúng là độ dài đường đi ngắn nhất trên đồ thị không trọng số, O(V + E). `0 1 4 2 3` là độ sâu khi DFS đi 0 → 1 → 3 → 4 → 2: DFS không đảm bảo đường ngắn nhất.",
+      "code_snippet": "class Solution {\n    function bfs($adj, $src) {\n        $dist = array_fill(0, count($adj), -1);\n        $dist[$src] = 0;\n        $queue = new SplQueue();\n        $queue->enqueue($src);\n        while (!$queue->isEmpty()) {\n            $u = $queue->dequeue();\n            foreach ($adj[$u] as $v) {\n                if ($dist[$v] === -1) {\n                    $dist[$v] = $dist[$u] + 1;\n                    $queue->enqueue($v);\n                }\n            }\n        }\n        return $dist;\n    }\n}\n\n$adj = [[1, 2], [0, 3], [0, 4], [1, 4], [2, 3]];\necho implode(' ', (new Solution())->bfs($adj, 0));",
+      "options": [
+        "0 1 4 2 3",
+        "0 1 2 3 4",
+        "0 1 1 2 3",
+        "0 1 1 2 2"
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Đồ thị",
+      "question": "Sắp xếp tô-pô bằng thuật toán Kahn (đếm bậc vào + hàng đợi). Đoạn code sau in ra gì?",
+      "hint": "Chỉ đỉnh có bậc vào 0 mới được đưa vào hàng đợi. Trong một chu trình, có đỉnh nào bậc vào 0 không?",
+      "answer": "Đồ thị đầu: chỉ đỉnh 2 có bậc vào 0; lấy 2 ra làm 0 và 1 về bậc 0 (vào hàng đợi theo thứ tự 0, 1), cuối cùng là 3: `[2,0,1,3]`. Đồ thị thứ hai là chu trình 0 → 1 → 2 → 0: không đỉnh nào có bậc vào 0, `$order` rỗng, ít hơn n đỉnh nên hàm trả `[]`. Đó cũng là cách phát hiện chu trình trong đồ thị có hướng. Độ phức tạp O(V + E).",
+      "code_snippet": "class Solution {\n    function topoSort($n, $edges) {\n        $adj = array_fill(0, $n, []);\n        $indegree = array_fill(0, $n, 0);\n        foreach ($edges as [$u, $v]) {\n            $adj[$u][] = $v;\n            $indegree[$v]++;\n        }\n        $queue = new SplQueue();\n        foreach ($indegree as $v => $d) {\n            if ($d === 0) {\n                $queue->enqueue($v);\n            }\n        }\n        $order = [];\n        while (!$queue->isEmpty()) {\n            $u = $queue->dequeue();\n            $order[] = $u;\n            foreach ($adj[$u] as $v) {\n                if (--$indegree[$v] === 0) {\n                    $queue->enqueue($v);\n                }\n            }\n        }\n        return count($order) === $n ? $order : [];\n    }\n}\n\n$s = new Solution();\necho json_encode($s->topoSort(4, [[2, 0], [2, 1], [0, 3], [1, 3]]));\necho ' ' . json_encode($s->topoSort(3, [[0, 1], [1, 2], [2, 0]]));",
+      "options": [
+        "[2,0,1,3] [0,1,2]",
+        "[0,1,2,3] []",
+        "[2,0,1,3] []",
+        "[2,1,0,3] []"
+      ],
+      "correct_index": 2,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Đồ thị",
+      "question": "Vì sao Dijkstra (lấy đỉnh gần nhất từ hàng đợi ưu tiên rồi chốt luôn) có thể cho kết quả sai trên đồ thị dưới đây?",
+      "hint": "Dijkstra lấy B (khoảng cách 2) ra trước C (khoảng cách 5) và coi B đã xong. Đi qua C thì tới B mất bao nhiêu?",
+      "answer": "Dijkstra giả định đỉnh có khoảng cách nhỏ nhất trong hàng đợi đã tối ưu, vì mọi đường khác chỉ có thể dài thêm. Cạnh âm phá giả định đó: B bị chốt bằng 2, nhưng A → C → B = 5 - 4 = 1. Đồ thị này không có chu trình nên đường ngắn nhất vẫn tồn tại; Bellman-Ford (O(V · E)) xử lý được cạnh âm. `SplPriorityQueue` nhận độ ưu tiên âm bình thường. Bản không có tập \"đã chốt\", cho cập nhật và đưa lại đỉnh vào hàng đợi, sẽ ra 1 ở đây nhưng không còn là Dijkstra và có thể chạy rất lâu.",
+      "code_snippet": "// Cạnh có hướng [từ, đến, trọng số], xuất phát từ A\n$edges = [\n    ['A', 'B', 2],\n    ['A', 'C', 5],\n    ['C', 'B', -4],\n];",
+      "options": [
+        "Đỉnh lấy ra khỏi hàng đợi bị chốt khoảng cách, nhưng cạnh âm đi sau vẫn rút ngắn nó",
+        "Có cạnh âm thì chắc chắn có chu trình âm, nên không tồn tại đường đi ngắn nhất từ A",
+        "`SplPriorityQueue` báo lỗi khi độ ưu tiên là số âm, nên phải bỏ hết cạnh âm trước",
+        "Dijkstra chỉ chạy đúng trên đồ thị vô hướng, còn đồ thị này lại có hướng"
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Heap",
+      "question": "Đoạn code dùng `SplMinHeap` sau in ra gì?",
+      "hint": "`extract()` lấy ra và xóa phần tử ở đỉnh; `top()` chỉ xem, không xóa.",
+      "answer": "Min-heap luôn đưa phần tử nhỏ nhất lên đỉnh: hai lần `extract()` lấy 1 rồi 3, `top()` xem 5 mà không xóa, heap còn 3 phần tử (5, 8, 9). `insert`/`extract` tốn O(log n), `top` O(1). `1 3 5 2` là nhầm rằng `top()` cũng xóa; `9 8 5 3` là hành vi của `SplMaxHeap`.",
+      "code_snippet": "$heap = new SplMinHeap();\nforeach ([5, 1, 8, 3, 9] as $x) {\n    $heap->insert($x);\n}\necho $heap->extract() . ' ' . $heap->extract() . ' ' . $heap->top() . ' ' . count($heap);",
+      "options": [
+        "1 3 5 2",
+        "9 8 5 3",
+        "5 1 8 3",
+        "1 3 5 3"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Heap",
+      "question": "Dijkstra cần lấy đỉnh có khoảng cách NHỎ nhất trước. Đoạn code dùng `SplPriorityQueue` sau in ra gì?",
+      "hint": "Kiểm tra `SplPriorityQueue` lấy ra độ ưu tiên lớn nhất hay nhỏ nhất, rồi để ý dấu trừ khi `insert`.",
+      "answer": "`SplPriorityQueue` lấy ra phần tử có độ ưu tiên LỚN nhất trước. Đổi dấu khoảng cách biến nó thành min-heap theo khoảng cách: -2 > -5 > -7 nên B (khoảng cách 2) ra đầu, kèm priority -2 nhờ `EXTR_BOTH`. Ai nghĩ hàng đợi lấy priority nhỏ nhất trước sẽ chọn `A -7`. Lưu ý: thứ tự giữa các phần tử cùng priority không được đảm bảo.",
+      "code_snippet": "$pq = new SplPriorityQueue();\n$pq->setExtractFlags(SplPriorityQueue::EXTR_BOTH);\nforeach (['A' => 7, 'B' => 2, 'C' => 5] as $node => $dist) {\n    $pq->insert($node, -$dist);\n}\n$top = $pq->extract();\necho $top['data'] . ' ' . $top['priority'];",
+      "options": [
+        "A -7",
+        "B -2",
+        "B 2",
+        "A 7"
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Heap",
+      "question": "Hàm sau tìm phần tử lớn thứ k bằng một min-heap giữ tối đa k phần tử. Nó in ra gì, và độ phức tạp là bao nhiêu?",
+      "hint": "Sau mỗi `extract()`, heap đang giữ những số nào?",
+      "answer": "Mỗi khi heap vượt k phần tử, `extract()` bỏ số nhỏ nhất, nên heap luôn giữ k số lớn nhất đã gặp và đỉnh là số lớn thứ k: với [3, 2, 1, 5, 6, 4] và k = 2, heap còn {5, 6}, `top()` = 5. Mỗi thao tác trên heap kích thước ≤ k + 1 tốn O(log k), tổng O(n log k), bộ nhớ O(k), tốt hơn sắp xếp O(n log n) khi k nhỏ; O(k log n) là sai vì phải đọc đủ n phần tử. Dùng min-heap chứ không phải max-heap là để loại nhanh số nhỏ nhất trong nhóm.",
+      "code_snippet": "class Solution {\n    function findKthLargest($nums, $k) {\n        $heap = new SplMinHeap();\n        foreach ($nums as $x) {\n            $heap->insert($x);\n            if (count($heap) > $k) {\n                $heap->extract();\n            }\n        }\n        return $heap->top();\n    }\n}\n\necho (new Solution())->findKthLargest([3, 2, 1, 5, 6, 4], 2);",
+      "options": [
+        "2, O(n log k)",
+        "5, O(k log n)",
+        "5, O(n log k)",
+        "6, O(n + k)"
+      ],
+      "correct_index": 2,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Union-Find",
+      "question": "Hàm `find` sau có nén đường (path compression). Sau khi gọi `find(4)` trên chuỗi 4 → 3 → 2 → 1 → 0, mảng `$parent` là gì?",
+      "hint": "`find(4)` gọi `find(3)`, …, tới `find(0)`. Mỗi tầng nhận giá trị trả về là gì và gán nó vào đâu?",
+      "answer": "`find(4)` đệ quy xuống tới gốc 0, rồi trên đường quay về gán `parent` của 1, 2, 3, 4 trực tiếp bằng 0: `0 0 0 0 0`. Lần `find` sau của bất kỳ nút nào trong chuỗi chỉ mất một bước. `0 0 1 2 0` là chỉ nén nút được hỏi; `0 0 0 2 2` là kết quả của biến thể path halving, không phải code này.",
+      "code_snippet": "class UnionFind {\n    public function __construct(public array $parent) {}\n\n    public function find(int $x): int {\n        if ($this->parent[$x] !== $x) {\n            $this->parent[$x] = $this->find($this->parent[$x]);\n        }\n        return $this->parent[$x];\n    }\n}\n\n$uf = new UnionFind([0, 0, 1, 2, 3]);\n$uf->find(4);\necho implode(' ', $uf->parent);",
+      "options": [
+        "0 0 0 0 0",
+        "0 0 1 2 3",
+        "0 0 1 2 0",
+        "0 0 0 2 2"
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Union-Find",
+      "question": "Union-Find sau gắn gốc cây nhỏ vào gốc cây lớn (union by size) và nén đường trong `find`. Chi phí khấu hao mỗi thao tác (cận chặt) là bao nhiêu?",
+      "hint": "Gắn cây nhỏ vào cây lớn đã giữ chiều cao O(log n); nén đường còn làm cây phẳng dần sau mỗi lần `find`.",
+      "answer": "Chỉ riêng union by size đã giữ chiều cao ≤ log2 n: một nút chỉ sâu thêm khi cây của nó bị gộp vào cây lớn hơn hoặc bằng, tức kích thước cây chứa nó ít nhất gấp đôi. Thêm nén đường, chi phí khấu hao là O(α(n)), với α là hàm Ackermann ngược, không quá 4 với mọi n thực tế: gần như hằng số nhưng không phải O(1) tuyệt đối, vì một lần `find` riêng lẻ vẫn có thể đi qua nhiều nút. O(log n) chỉ là cận khi dùng riêng union by size; O(n) là trường hợp xấu nhất khi không dùng kỹ thuật nào.",
+      "code_snippet": "class UnionFind {\n    private array $parent;\n    private array $size;\n\n    public function __construct(int $n) {\n        $this->parent = range(0, $n - 1);\n        $this->size = array_fill(0, $n, 1);\n    }\n\n    public function find(int $x): int {\n        if ($this->parent[$x] !== $x) {\n            $this->parent[$x] = $this->find($this->parent[$x]);\n        }\n        return $this->parent[$x];\n    }\n\n    public function union(int $a, int $b): bool {\n        [$ra, $rb] = [$this->find($a), $this->find($b)];\n        if ($ra === $rb) {\n            return false;\n        }\n        if ($this->size[$ra] < $this->size[$rb]) {\n            [$ra, $rb] = [$rb, $ra];\n        }\n        $this->parent[$rb] = $ra;\n        $this->size[$ra] += $this->size[$rb];\n        return true;\n    }\n}",
+      "options": [
+        "O(log n), vì union by size giữ cây cân bằng như AVL",
+        "O(α(n)), α là hàm Ackermann ngược, thực tế ≤ 4",
+        "O(1) tuyệt đối cho mọi lần gọi, kể cả lần đầu",
+        "O(n), vì `find` vẫn có thể phải đi hết cả chuỗi cha"
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced"
+    }
+  ]
+}

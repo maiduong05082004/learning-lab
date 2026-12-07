@@ -1,0 +1,399 @@
+{
+  "id": "algorithms-1",
+  "title": "Giải thuật 1 · Cơ bản",
+  "description": "Phần 1/3 lộ trình giải thuật, mức cơ bản, code PHP: Big-O, XOR tìm phần tử duy nhất, duyệt mảng, chuỗi và palindrome, tìm kiếm nhị phân, sắp xếp cơ bản, đệ quy, số nguyên tố và GCD.",
+  "category": "Algorithms",
+  "order": 7,
+  "questions": [
+    {
+      "topic_tag": "Big-O",
+      "question": "Ký hiệu Big-O (như O(n), O(n²)) mô tả điều gì của một thuật toán?",
+      "hint": "Nghĩ về cách thời gian chạy thay đổi khi input lớn dần, không phải một con số cố định.",
+      "answer": "Big-O mô tả tốc độ tăng của thời gian chạy (hoặc bộ nhớ) theo kích thước input `n`, bỏ qua hằng số và các phần nhỏ. O(n) nghĩa là input gấp đôi thì thời gian xấp xỉ gấp đôi. Big-O không đo số giây: cùng một code chạy trên máy nhanh hay chậm vẫn là O(n), và code ngắn chưa chắc đã chạy nhanh. Khi hỏi độ phức tạp của một hàm, ta nói cận chặt nhất: hàm O(n) về định nghĩa cũng là O(n²), nhưng câu trả lời mong đợi là O(n).",
+      "code_snippet": "",
+      "options": [
+        "Mức tăng thời gian chạy khi kích thước input n tăng",
+        "Số giây chính xác mà thuật toán chạy trên một máy cụ thể",
+        "Số dòng code của thuật toán, càng ít dòng thì chạy càng nhanh",
+        "Thời gian chạy khi input nhỏ nhất, tức là khi n bằng 1"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Big-O",
+      "question": "Độ phức tạp thời gian của hàm `countPairs` dưới đây là gì?",
+      "hint": "Với mỗi giá trị của `$i`, vòng lặp bên trong chạy bao nhiêu lần?",
+      "answer": "Vòng ngoài chạy `n` lần, mỗi lần vòng trong lại chạy đủ `n` lần, tổng cộng `n × n` lần kiểm tra nên là O(n²). `O(2n)` là nhầm giữa hai vòng **lồng nhau** (số bước nhân lên) và hai vòng **nối tiếp** (số bước cộng lại).",
+      "code_snippet": "class Solution {\n    function countPairs($nums) {\n        $n = count($nums);\n        $count = 0;\n        for ($i = 0; $i < $n; $i++) {\n            for ($j = 0; $j < $n; $j++) {\n                if ($nums[$i] + $nums[$j] === 0) {\n                    $count++;\n                }\n            }\n        }\n        return $count;\n    }\n}",
+      "options": [
+        "O(n)",
+        "O(n²)",
+        "O(2n)",
+        "O(log n)"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Big-O",
+      "question": "Hàm `minAndMax` có hai vòng `foreach` đặt nối tiếp nhau. Độ phức tạp thời gian (cận chặt) của nó là gì?",
+      "hint": "Hai vòng chạy lần lượt thì số bước được cộng lại hay nhân lên?",
+      "answer": "Hai vòng chạy lần lượt, mỗi vòng `n` bước, tổng `2n` bước. Big-O bỏ hằng số nên `2n` vẫn là O(n). O(n²) chỉ xảy ra khi một vòng nằm **bên trong** vòng kia.",
+      "code_snippet": "class Solution {\n    function minAndMax($nums) {\n        $min = $nums[0];\n        foreach ($nums as $num) {\n            $min = min($min, $num);\n        }\n        $max = $nums[0];\n        foreach ($nums as $num) {\n            $max = max($max, $num);\n        }\n        return [$min, $max];\n    }\n}",
+      "options": [
+        "O(n²)",
+        "O(1)",
+        "O(n log n)",
+        "O(n)"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Big-O",
+      "question": "Độ phức tạp thời gian (cận chặt) của hàm `countSteps($n)` dưới đây là gì?",
+      "hint": "Liệt kê giá trị của `$i` qua từng vòng: 1, 2, 4, ...",
+      "answer": "`$i` nhân đôi sau mỗi vòng (1, 2, 4, 8...) nên chỉ cần khoảng log₂(n) bước để vượt `n`: với `n = 1024` vòng lặp chạy đúng 10 lần, `n = 1.000.000` chỉ khoảng 20 lần. Đó là O(log n). `O(n/2)` là nhầm với vòng `$i += 2`: bước nhảy cố định vẫn cho O(n).",
+      "code_snippet": "class Solution {\n    function countSteps($n) {\n        $steps = 0;\n        for ($i = 1; $i < $n; $i *= 2) {\n            $steps++;\n        }\n        return $steps;\n    }\n}",
+      "options": [
+        "O(n)",
+        "O(n/2)",
+        "O(log n)",
+        "O(n log n)"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "XOR",
+      "question": "Đoạn code tìm phần tử chỉ xuất hiện một lần trong `[4, 1, 2, 1, 2]` bằng XOR in ra gì?",
+      "hint": "Gom các số giống nhau lại với nhau: `a ^ a` bằng bao nhiêu?",
+      "answer": "`^` là phép XOR theo bit. XOR giao hoán và kết hợp nên gom được các số giống nhau: `4 ^ 1 ^ 2 ^ 1 ^ 2 = 4 ^ (1 ^ 1) ^ (2 ^ 2) = 4 ^ 0 ^ 0 = 4`. `10` là tổng các phần tử (nhầm `^` với `+`); `0` là nghĩ mọi số đều triệt tiêu, nhưng 4 không có cặp; `7` là XOR mỗi giá trị 4, 1, 2 một lần, tức coi mảng như tập hợp không trùng.",
+      "code_snippet": "class Solution {\n    function singleNumber($nums) {\n        $result = 0;\n        foreach ($nums as $num) {\n            $result ^= $num;\n        }\n        return $result;\n    }\n}\n\n$nums = [4, 1, 2, 1, 2];\n$solution = new Solution();\necho $solution->singleNumber($nums);",
+      "options": [
+        "10",
+        "4",
+        "0",
+        "7"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "XOR",
+      "question": "Vì sao XOR toàn bộ mảng trong `singleNumber` tìm được phần tử xuất hiện đúng một lần, dù các cặp số giống nhau không đứng cạnh nhau?",
+      "hint": "Thử tính `7 ^ 7` và `7 ^ 0`, rồi xem đổi thứ tự các phép XOR có làm đổi kết quả không.",
+      "answer": "Hai tính chất: `a ^ a = 0` (hai số giống nhau triệt tiêu) và `a ^ 0 = a` (XOR với 0 giữ nguyên). XOR còn giao hoán và kết hợp, nên thứ tự trong mảng không quan trọng: gom được mọi cặp thành 0, chỉ còn lại phần tử lẻ loi. XOR không sắp xếp hay đếm gì cả, nó chỉ là phép toán trên từng bit.",
+      "code_snippet": "",
+      "options": [
+        "Vì `a ^ a = 0`, `a ^ 0 = a`, và XOR giao hoán, kết hợp nên các cặp tự triệt tiêu",
+        "Vì `a ^ a = a` nên số lặp lại giữ nguyên, còn số xuất hiện một lần bị đổi dấu",
+        "Vì `^=` trên mảng khiến PHP tự đếm số lần xuất hiện của từng phần tử",
+        "Vì XOR giữ lại số lớn hơn trong hai số, nên các cặp nhỏ dần bị loại khỏi kết quả"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "XOR",
+      "question": "So với cách đếm bằng mảng kết hợp (`$count[$num]++` rồi tìm số có đếm bằng 1), cách XOR trong `singleNumber` hơn ở điểm nào?",
+      "hint": "Mảng dài gấp đôi thì mỗi cách cần thêm bao nhiêu bộ nhớ?",
+      "answer": "Cả hai cách đều duyệt mảng một lần nên thời gian là O(n) (đọc/ghi một khoá của mảng PHP trung bình O(1)). Khác biệt ở bộ nhớ phụ: mảng đếm có thể giữ tới khoảng n/2 khoá, tức O(n); XOR chỉ giữ một biến `$result`, tức O(1). Đổi lại, cách đếm tổng quát hơn: dùng được khi các phần tử lặp lại số lần bất kỳ.",
+      "code_snippet": "",
+      "options": [
+        "XOR chạy O(log n) vì làm việc trên bit, còn cách đếm chạy O(n)",
+        "XOR chạy O(n), còn cách đếm là O(n²) vì phải tìm lại từng khoá",
+        "Cùng O(n) thời gian, nhưng XOR chỉ cần O(1) bộ nhớ phụ thay vì O(n)",
+        "Không hơn gì về độ phức tạp, cả hai đều tốn O(n) thời gian lẫn bộ nhớ"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "XOR",
+      "question": "Gọi `singleNumber` (XOR toàn bộ mảng) với mảng có một số xuất hiện 3 lần thì đoạn code sau in ra gì?",
+      "hint": "Gom một cặp `5 ^ 5` trước, phần còn lại là gì? Tính tiếp ở dạng nhị phân.",
+      "answer": "`5 ^ 5` triệt tiêu một cặp, nhưng 5 xuất hiện 3 lần (số lẻ lần) nên còn sót một số 5 và kết quả là `3 ^ 5`. Nhị phân: `011 ^ 101 = 110`, tức 6. XOR chỉ đúng khi mọi phần tử khác xuất hiện số **chẵn** lần; gặp trường hợp này nên dùng cách đếm.",
+      "code_snippet": "class Solution {\n    function singleNumber($nums) {\n        $result = 0;\n        foreach ($nums as $num) {\n            $result ^= $num;\n        }\n        return $result;\n    }\n}\n\n$solution = new Solution();\necho $solution->singleNumber([5, 3, 5, 5]);",
+      "options": [
+        "3",
+        "5",
+        "0",
+        "6"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Duyệt mảng",
+      "question": "Hàm `findMax` trả về 0 với mảng `[-3, -7, -1, -9]` thay vì -1. Cần sửa thế nào?",
+      "hint": "Với mảng toàn số âm, điều kiện `$num > $max` có lần nào đúng không?",
+      "answer": "Khởi tạo `$max = 0` ngầm giả định mảng có số không âm. Với mảng toàn số âm, không phần tử nào lớn hơn 0 nên hàm trả 0, một giá trị không hề có trong mảng. Lấy `$nums[0]` làm giá trị ban đầu luôn đúng với mảng không rỗng. `PHP_INT_MAX` sai theo chiều ngược lại: không số nào lớn hơn nó nên hàm luôn trả `PHP_INT_MAX`.",
+      "code_snippet": "class Solution {\n    function findMax($nums) {\n        $max = 0;\n        foreach ($nums as $num) {\n            if ($num > $max) {\n                $max = $num;\n            }\n        }\n        return $max;\n    }\n}",
+      "options": [
+        "Đổi `$max = 0;` thành `$max = PHP_INT_MAX;`",
+        "Đổi `$max = 0;` thành `$max = $nums[0];`",
+        "Đổi `$num > $max` thành `$num >= $max`",
+        "Đổi `$num > $max` thành `$num < $max`"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Duyệt mảng",
+      "question": "Hàm `sum` dùng `$i <= count($nums)` làm điều kiện lặp. Chạy đoạn code sau trên PHP 8 thì điều gì xảy ra?",
+      "hint": "Mảng 3 phần tử có chỉ số từ 0 đến mấy? `$i` lớn nhất bằng bao nhiêu?",
+      "answer": "Chỉ số hợp lệ là 0..2 nhưng `$i <= count($nums)` cho `$i` chạy tới 3. PHP 8 không dừng khi đọc khoá không tồn tại: nó báo Warning `Undefined array key 3`, trả `null`, và `null` được cộng như 0, nên vẫn in 60. Lỗi off-by-one kiểu này dễ lọt vì kết quả trông đúng. Sửa thành `$i < count($nums)`.",
+      "code_snippet": "class Solution {\n    function sum($nums) {\n        $total = 0;\n        for ($i = 0; $i <= count($nums); $i++) {\n            $total += $nums[$i];\n        }\n        return $total;\n    }\n}\n\n$solution = new Solution();\necho $solution->sum([10, 20, 30]);",
+      "options": [
+        "Báo Warning `Undefined array key 3`, rồi vẫn in 60",
+        "In 30, vì điều kiện `<=` làm vòng lặp bỏ sót phần tử cuối",
+        "Báo Fatal error `Undefined array key 3` và dừng, không in gì",
+        "In 60 bình thường, PHP 8 không đưa ra cảnh báo nào"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Duyệt mảng",
+      "question": "Hàm `countOdd` dưới đây in ra gì với mảng `[3, -5, 8, -1, 7]`?",
+      "hint": "Trong PHP, `-5 % 2` bằng 1 hay -1?",
+      "answer": "Trong PHP, kết quả của `%` mang dấu của số bị chia: `-5 % 2` là `-1`, không phải `1`. Vì vậy chỉ 3 và 7 được đếm, kết quả là 2 dù mảng có 4 số lẻ. Cách kiểm tra số lẻ an toàn với số âm: `$num % 2 !== 0`.",
+      "code_snippet": "class Solution {\n    function countOdd($nums) {\n        $count = 0;\n        foreach ($nums as $num) {\n            if ($num % 2 === 1) {\n                $count++;\n            }\n        }\n        return $count;\n    }\n}\n\n$solution = new Solution();\necho $solution->countOdd([3, -5, 8, -1, 7]);",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "5"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Chuỗi & Palindrome",
+      "question": "Hàm `reverse` dưới đây in ra gì với chuỗi `'hello'`?",
+      "hint": "Liệt kê các giá trị của `$i` mà vòng lặp thực sự chạy.",
+      "answer": "`strlen('hello')` là 5 nên `$i` chạy 4, 3, 2, 1 rồi dừng, vì `$i > 0` sai khi `$i = 0`. Ký tự `h` ở chỉ số 0 bị bỏ sót, kết quả là `olle`. Sửa điều kiện thành `$i >= 0` để in `olleh` (hoặc dùng `strrev($s)`).",
+      "code_snippet": "class Solution {\n    function reverse($s) {\n        $result = '';\n        for ($i = strlen($s) - 1; $i > 0; $i--) {\n            $result .= $s[$i];\n        }\n        return $result;\n    }\n}\n\n$solution = new Solution();\necho $solution->reverse('hello');",
+      "options": [
+        "olleh",
+        "lleh",
+        "hello",
+        "olle"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Chuỗi & Palindrome",
+      "question": "Hàm `isPalindrome` dùng hai con trỏ từ hai đầu chuỗi. Với chuỗi dài n ký tự, vòng `while` chạy tối đa bao nhiêu lần?",
+      "hint": "Sau mỗi vòng, khoảng cách giữa `$left` và `$right` giảm bao nhiêu?",
+      "answer": "Mỗi vòng `$left` tăng 1 và `$right` giảm 1, khoảng cách giảm 2; vòng lặp dừng khi hai con trỏ gặp nhau, tức tối đa ⌊n/2⌋ lần. n/2 vẫn tỉ lệ với n nên độ phức tạp là O(n). Hai con trỏ cùng di chuyển trong **một** vòng lặp, không lồng nhau, nên không phải O(n²).",
+      "code_snippet": "class Solution {\n    function isPalindrome($s) {\n        $left = 0;\n        $right = strlen($s) - 1;\n        while ($left < $right) {\n            if ($s[$left] !== $s[$right]) {\n                return false;\n            }\n            $left++;\n            $right--;\n        }\n        return true;\n    }\n}",
+      "options": [
+        "n lần, vì mỗi ký tự phải được so một lần",
+        "Khoảng n/2 lần, nên vẫn là O(n)",
+        "n² lần, vì có hai con trỏ cùng di chuyển",
+        "Khoảng log n lần, vì chuỗi bị thu hẹp hai đầu"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Chuỗi & Palindrome",
+      "question": "File PHP lưu dạng UTF-8. Đoạn code đếm độ dài chữ `'Việt'` sau in ra gì?",
+      "hint": "Hàm nào đếm byte, hàm nào đếm ký tự? Chữ có dấu trong UTF-8 có thể chiếm nhiều byte.",
+      "answer": "`strlen` đếm **byte**, không đếm ký tự. Trong UTF-8, `V`, `i`, `t` mỗi chữ 1 byte, còn `ệ` chiếm 3 byte, nên `strlen` trả 6. `mb_strlen` đếm ký tự theo encoding (mặc định UTF-8) nên trả 4. Cùng lý do, `strrev('Việt')` đảo từng byte và làm hỏng chữ có dấu; với tiếng Việt hãy tách ký tự bằng `mb_str_split()` rồi đảo mảng.",
+      "code_snippet": "$word = 'Việt';\necho strlen($word) . ' ' . mb_strlen($word);",
+      "options": [
+        "6 4",
+        "4 4",
+        "4 6",
+        "5 4"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Tìm kiếm nhị phân",
+      "question": "Muốn dùng tìm kiếm nhị phân (binary search) trên một mảng, mảng đó bắt buộc phải thoả điều kiện gì?",
+      "hint": "Dựa vào đâu mà thuật toán dám bỏ hẳn một nửa mảng sau mỗi lần so sánh?",
+      "answer": "Binary search so phần tử giữa với giá trị cần tìm rồi bỏ hẳn một nửa. Bỏ nửa chỉ đúng khi mảng đã sắp xếp: nếu `$nums[$mid] < $target` thì mọi phần tử bên trái `$mid` cũng nhỏ hơn. Mảng có phần tử trùng hay độ dài bất kỳ vẫn tìm được; mảng chưa sắp xếp thì phải sắp xếp trước, hoặc dùng tìm kiếm tuyến tính O(n).",
+      "code_snippet": "",
+      "options": [
+        "Các phần tử phải khác nhau, không có giá trị trùng",
+        "Số phần tử phải là lũy thừa của 2 để chia đôi đều",
+        "Chỉ được chứa số nguyên, không chứa chuỗi",
+        "Phải được sắp xếp theo thứ tự tăng (hoặc giảm)"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Tìm kiếm nhị phân",
+      "question": "Mảng đã sắp xếp có 1.000.000 phần tử. Trường hợp xấu nhất, tìm kiếm tuyến tính và tìm kiếm nhị phân lần lượt cần khoảng bao nhiêu lần so sánh?",
+      "hint": "Chia đôi 1.000.000 bao nhiêu lần thì còn 1 phần tử? Biết 2^10 ≈ 1.000.",
+      "answer": "Tìm kiếm tuyến tính có thể phải xem hết 1.000.000 phần tử (O(n)). Tìm kiếm nhị phân chia đôi phạm vi sau mỗi lần so: 2^20 = 1.048.576 > 1.000.000 nên chỉ cần khoảng 20 lần (O(log n)). `500.000` là số lần trung bình của tìm kiếm tuyến tính, không phải trường hợp xấu nhất; `1.000` là √n, không phải log n.",
+      "code_snippet": "",
+      "options": [
+        "500.000 và khoảng 20",
+        "1.000.000 và khoảng 1.000",
+        "1.000.000 và khoảng 20",
+        "1.000.000 và khoảng 500.000"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Tìm kiếm nhị phân",
+      "question": "Hàm tìm kiếm nhị phân sau trả về -1 khi gọi `search([1, 3, 5, 7], 7)`, dù 7 có trong mảng. Lỗi nằm ở đâu?",
+      "hint": "Khi `$lo` và `$hi` bằng nhau, phạm vi tìm kiếm còn bao nhiêu phần tử?",
+      "answer": "`[$lo, $hi]` là khoảng đóng: khi `$lo === $hi` vẫn còn đúng một phần tử chưa kiểm tra. Với `[1, 3, 5, 7]`, `$lo` tăng lên 3 rồi vòng lặp dừng vì `3 < 3` sai, bỏ qua `$nums[3] = 7`. Phải dùng `$lo <= $hi`. Đổi `$lo = $mid + 1` thành `$lo = $mid` thì còn tệ hơn: `$lo` có thể đứng yên và vòng lặp chạy mãi. Còn `($lo + $hi) / 2` có thể cho số thực khi tổng lẻ (dùng làm chỉ số mảng thì PHP cắt phần lẻ, có thể kèm cảnh báo Deprecated) và không đụng tới điều kiện dừng, nên vẫn trả -1.",
+      "code_snippet": "class Solution {\n    function search($nums, $target) {\n        $lo = 0;\n        $hi = count($nums) - 1;\n        while ($lo < $hi) {\n            $mid = intdiv($lo + $hi, 2);\n            if ($nums[$mid] === $target) {\n                return $mid;\n            }\n            if ($nums[$mid] < $target) {\n                $lo = $mid + 1;\n            } else {\n                $hi = $mid - 1;\n            }\n        }\n        return -1;\n    }\n}",
+      "options": [
+        "`$lo < $hi` phải là `$lo <= $hi`",
+        "`$lo = $mid + 1` phải là `$lo = $mid`",
+        "`$hi = $mid - 1` phải là `$hi = $mid`",
+        "`intdiv($lo + $hi, 2)` phải là `($lo + $hi) / 2`"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Sắp xếp cơ bản",
+      "question": "Ý tưởng chính của Bubble Sort là gì?",
+      "hint": "Tên \"bubble\" (bong bóng): phần tử lớn nổi dần về cuối mảng nhờ những lần đổi chỗ nào?",
+      "answer": "Bubble Sort duyệt mảng nhiều lượt, so từng cặp kề nhau và đổi chỗ nếu sai thứ tự; sau mỗi lượt phần tử lớn nhất còn lại \"nổi\" về cuối, nên cần tối đa n - 1 lượt, O(n²). Các phương án khác mô tả Selection Sort (tìm số nhỏ nhất), Insertion Sort (chèn vào phần đã sắp xếp) và Merge Sort (chia đôi rồi trộn).",
+      "code_snippet": "",
+      "options": [
+        "Mỗi lượt tìm số nhỏ nhất ở phần chưa sắp xếp rồi đổi nó lên đầu phần đó",
+        "Lấy lần lượt từng phần tử, chèn vào đúng chỗ trong phần đầu đã sắp xếp",
+        "Đổi chỗ từng cặp kề nhau sai thứ tự, mỗi lượt đẩy số lớn nhất về cuối",
+        "Chia mảng làm đôi, sắp xếp từng nửa rồi trộn hai nửa đã sắp xếp lại với nhau"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Sắp xếp cơ bản",
+      "question": "Đoạn code sau chạy đúng một lượt duyệt của Bubble Sort trên `[5, 1, 4, 2, 8]`. Nó in ra gì?",
+      "hint": "Theo dõi số 5: nó bị đổi chỗ với những số nào khi đi sang phải?",
+      "answer": "Lượt duyệt mang số 5 dần sang phải: đổi (5, 1) → `[1, 5, 4, 2, 8]`, đổi (5, 4) → `[1, 4, 5, 2, 8]`, đổi (5, 2) → `[1, 4, 2, 5, 8]`, rồi 5 < 8 nên giữ nguyên. Một lượt chỉ đảm bảo số lớn nhất nằm ở cuối, chưa sắp xếp xong cả mảng: cặp `4, 2` vẫn ngược thứ tự và cần lượt tiếp theo.",
+      "code_snippet": "$nums = [5, 1, 4, 2, 8];\n$n = count($nums);\nfor ($j = 0; $j < $n - 1; $j++) {\n    if ($nums[$j] > $nums[$j + 1]) {\n        [$nums[$j], $nums[$j + 1]] = [$nums[$j + 1], $nums[$j]];\n    }\n}\necho implode(', ', $nums);",
+      "options": [
+        "1, 2, 4, 5, 8",
+        "1, 4, 2, 5, 8",
+        "1, 5, 4, 2, 8",
+        "1, 4, 5, 2, 8"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Sắp xếp cơ bản",
+      "question": "Với mảng đã gần như sắp xếp xong, vì sao Insertion Sort thường nhanh hơn hẳn Selection Sort?",
+      "hint": "Trên mảng đã sắp xếp, mỗi thuật toán phải so sánh bao nhiêu lần trước khi biết một phần tử đã đúng chỗ?",
+      "answer": "Insertion Sort chèn từng phần tử vào phần đã sắp xếp, dịch sang trái cho đến khi gặp số không lớn hơn nó. Mảng đã sắp xếp thì mỗi phần tử chỉ so một lần rồi dừng: tổng O(n). Selection Sort luôn quét hết phần chưa sắp xếp để tìm số nhỏ nhất, dù mảng đã có thứ tự, nên luôn O(n²) phép so sánh. Cả hai đều sắp xếp tại chỗ, bộ nhớ phụ O(1).",
+      "code_snippet": "",
+      "options": [
+        "Insertion Sort chia đôi mảng sau mỗi lượt nên luôn chạy O(n log n)",
+        "Selection Sort phải dùng thêm một mảng phụ O(n) nên chậm hơn nhiều",
+        "Hai thuật toán đều tự nhận ra mảng đã sắp xếp và dừng sau O(n)",
+        "Insertion Sort dừng sớm khi gặp số không lớn hơn, tốt nhất chỉ O(n)"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Đệ quy",
+      "question": "Hàm đệ quy `factorial` dưới đây in ra gì khi gọi `factorial(5)`?",
+      "hint": "Viết ra chuỗi lời gọi: `factorial(5)` gọi `factorial(4)`, ... đến khi gặp `$n <= 1`.",
+      "answer": "`factorial(5) = 5 * factorial(4) = 5 * 4 * 3 * 2 * factorial(1)`, và `factorial(1)` trả 1 (base case), nên kết quả là `5 * 4 * 3 * 2 * 1 = 120`. `15` là tổng 1 + 2 + ... + 5, `24` là 4!, `720` là 6!.",
+      "code_snippet": "class Solution {\n    function factorial($n) {\n        if ($n <= 1) {\n            return 1;\n        }\n        return $n * $this->factorial($n - 1);\n    }\n}\n\n$solution = new Solution();\necho $solution->factorial(5);",
+      "options": [
+        "15",
+        "24",
+        "120",
+        "720"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Đệ quy",
+      "question": "Hàm `factorial` dưới đây đã bị bỏ mất base case `if ($n <= 1) return 1;`. Gọi `factorial(5)` thì điều gì xảy ra?",
+      "hint": "Lời gọi nào là lời gọi đầu tiên trả về giá trị?",
+      "answer": "Base case là điều kiện dừng. Không có nó, `factorial(5)` gọi `factorial(4)`, rồi 3, 2, 1, 0, -1, ... mãi mãi; chưa lời gọi nào trả về nên phép nhân chưa bao giờ được tính, vì vậy không có chuyện in 0. Mỗi lời gọi chiếm thêm bộ nhớ trên call stack, cuối cùng PHP dừng với Fatal error (thường là `Allowed memory size ... exhausted`).",
+      "code_snippet": "function factorial($n) {\n    return $n * factorial($n - 1);\n}\n\necho factorial(5);",
+      "options": [
+        "Gọi chính nó mãi, đến khi PHP báo lỗi hết bộ nhớ (tràn stack)",
+        "In 0, vì `$n` giảm dần về 0 và mọi thứ nhân với 0 đều ra 0",
+        "In 120, vì PHP tự dừng đệ quy khi `$n` giảm xuống bằng 1",
+        "Lỗi cú pháp ngay khi nạp file, vì hàm đệ quy bắt buộc phải có `if`"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Đệ quy",
+      "question": "Hàm đệ quy `countDown` in ra gì khi gọi `countDown(3)`?",
+      "hint": "Lệnh `echo` thứ hai chỉ chạy sau khi lời gọi đệ quy bên trong đã trả về.",
+      "answer": "`echo $n` thứ nhất chạy **trước** lời gọi đệ quy nên in 3, 2, 1 trên đường đi xuống. Khi `countDown(0)` trả về (không in gì), các lời gọi kết thúc theo thứ tự ngược lại (1, 2, 3) và chạy `echo $n` thứ hai. Kết quả `321123`. Số 0 không được in vì base case `return` trước khi `echo`.",
+      "code_snippet": "class Solution {\n    function countDown($n) {\n        if ($n === 0) {\n            return;\n        }\n        echo $n;\n        $this->countDown($n - 1);\n        echo $n;\n    }\n}\n\n$solution = new Solution();\n$solution->countDown(3);",
+      "options": [
+        "321",
+        "321123",
+        "123321",
+        "3210123"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Số nguyên tố & GCD",
+      "question": "Khi kiểm tra n có phải số nguyên tố, vì sao chỉ cần thử chia cho các số từ 2 đến √n?",
+      "hint": "Nếu n = a × b, hai thừa số a và b có thể cùng lớn hơn √n không?",
+      "answer": "Nếu n là hợp số thì n = a × b với 2 ≤ a ≤ b. Khi đó a × a ≤ a × b = n, nên a ≤ √n: mọi hợp số đều có một ước không vượt quá √n. Không tìm thấy ước nào trong khoảng [2, √n] thì n là số nguyên tố. Giới hạn √n là chính xác, không phải ước lượng, và nhỏ hơn n/2 rất nhiều (n = 10⁶: 1.000 so với 500.000), nên kiểm tra chỉ tốn O(√n).",
+      "code_snippet": "",
+      "options": [
+        "Vì mọi số nguyên tố đều nhỏ hơn √n nên không cần thử số lớn hơn",
+        "Vì giới hạn √n và n/2 thực chất cho cùng số lần chia như nhau",
+        "Thử đến √n cho nhanh, đổi lại đôi khi bỏ sót vài hợp số lớn",
+        "Nếu n = a × b với a ≤ b thì a ≤ √n, nên hợp số luôn có ước ≤ √n"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Số nguyên tố & GCD",
+      "question": "Hàm `isPrime` dưới đây kết luận nhầm một hợp số là số nguyên tố. Số nào trong các phương án bị kết luận nhầm?",
+      "hint": "Với từng phương án, liệt kê các giá trị `$i` mà vòng lặp thực sự thử.",
+      "answer": "Điều kiện `$i * $i < $n` dừng ngay trước khi thử `$i = √n`. Với 25, vòng lặp thử 2, 3, 4 rồi dừng vì `5 * 5 < 25` sai, không bao giờ thử 5 nên trả `true`. Lỗi xảy ra với bình phương của số nguyên tố (4, 9, 25, 49...). 15, 21, 27 đều chia hết cho 3, mà `3 * 3` nhỏ hơn chúng nên vẫn bị phát hiện. Sửa thành `$i * $i <= $n`.",
+      "code_snippet": "class Solution {\n    function isPrime($n) {\n        if ($n < 2) {\n            return false;\n        }\n        for ($i = 2; $i * $i < $n; $i++) {\n            if ($n % $i === 0) {\n                return false;\n            }\n        }\n        return true;\n    }\n}",
+      "options": [
+        "15",
+        "21",
+        "25",
+        "27"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Số nguyên tố & GCD",
+      "question": "Hàm `gcd` theo thuật toán Euclid dưới đây in ra gì khi gọi `gcd(48, 18)`?",
+      "hint": "Viết ra cặp `(a, b)` sau mỗi vòng lặp cho đến khi `b` bằng 0.",
+      "answer": "Euclid thay `(a, b)` bằng `(b, a % b)` cho đến khi `b = 0`: (48, 18) → (18, 12) → (12, 6) → (6, 0), trả 6, ước chung lớn nhất. 2 và 3 cũng là ước chung nhưng không lớn nhất. `144` là bội chung nhỏ nhất, tính được từ GCD: `48 * 18 / 6`. Số giảm rất nhanh sau mỗi bước nên Euclid chạy O(log(min(a, b))).",
+      "code_snippet": "class Solution {\n    function gcd($a, $b) {\n        while ($b !== 0) {\n            [$a, $b] = [$b, $a % $b];\n        }\n        return $a;\n    }\n}\n\n$solution = new Solution();\necho $solution->gcd(48, 18);",
+      "options": [
+        "2",
+        "6",
+        "3",
+        "144"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner"
+    }
+  ]
+}
