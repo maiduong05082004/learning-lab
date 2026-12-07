@@ -69,7 +69,11 @@ export const AnalyzeScreen: React.FC<AnalyzeScreenProps> = ({ palette, onVaultUp
   };
 
   return (
-    <ScrollView contentContainerStyle={styles.container} showsVerticalScrollIndicator={false}>
+    <ScrollView
+      contentContainerStyle={styles.container}
+      showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
+    >
       <Text style={[styles.heroTitle, { color: palette.onSurface }]}>
         Tạo câu hỏi từ <Text style={{ color: palette.primary }}>dữ liệu</Text> của bạn
       </Text>

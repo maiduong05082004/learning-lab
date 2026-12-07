@@ -10,13 +10,33 @@ import type {
   StudySessionRecord,
   UserProfile,
 } from "../types";
+import { readToken, writeToken } from "./tokenStorage";
 
-const TOKEN_KEY = "learning_lab_mobile_token";
 const API_URL_KEY = "learning_lab_api_url";
 
+/** Server URL baked in at build time (EAS profile env). Release builds use only this. */
+const BUILD_API_URL = (process.env.EXPO_PUBLIC_API_URL ?? "").replace(/\/+$/, "");
+
+/** Only development builds let the user point the app at another server (LAN IP, emulator). */
+export const canEditApiUrl = __DEV__;
+
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    readonly status: number
+  ) {
+    super(message);
+    this.name = "ApiError";
+  }
+}
+
+/** True when the server rejected the stored token, as opposed to a network or server failure. */
+export function isAuthError(err: unknown): boolean {
+  return err instanceof ApiError && err.status === 401;
+}
+
 export function inferDefaultApiUrl(): string {
-  const envUrl = process.env.EXPO_PUBLIC_API_URL;
-  if (envUrl) return envUrl.replace(/\/+$/, "");
+  if (BUILD_API_URL) return BUILD_API_URL;
 
   // When running inside Expo Go on a real Android/iOS device, derive the host IP from Metro
   const hostUri = Constants.expoConfig?.hostUri;
@@ -38,12 +58,19 @@ let cachedToken: string | null = null;
 
 export async function getApiBaseUrl(): Promise<string> {
   if (cachedBaseUrl) return cachedBaseUrl;
+  if (!canEditApiUrl) {
+    if (!BUILD_API_URL) {
+      throw new Error("Bản build thiếu EXPO_PUBLIC_API_URL: không biết địa chỉ server.");
+    }
+    return BUILD_API_URL;
+  }
   const saved = await AsyncStorage.getItem(API_URL_KEY);
   cachedBaseUrl = (saved || inferDefaultApiUrl()).replace(/\/+$/, "");
   return cachedBaseUrl;
 }
 
 export async function setApiBaseUrl(url: string): Promise<string> {
+  if (!canEditApiUrl) throw new Error("Bản phát hành không cho đổi server.");
   const cleaned = url.trim().replace(/\/+$/, "");
   cachedBaseUrl = cleaned;
   await AsyncStorage.setItem(API_URL_KEY, cleaned);
@@ -52,17 +79,13 @@ export async function setApiBaseUrl(url: string): Promise<string> {
 
 export async function getStoredToken(): Promise<string | null> {
   if (cachedToken !== null) return cachedToken;
-  cachedToken = await AsyncStorage.getItem(TOKEN_KEY);
+  cachedToken = await readToken();
   return cachedToken;
 }
 
 export async function setStoredToken(token: string | null): Promise<void> {
   cachedToken = token;
-  if (token) {
-    await AsyncStorage.setItem(TOKEN_KEY, token);
-  } else {
-    await AsyncStorage.removeItem(TOKEN_KEY);
-  }
+  await writeToken(token);
 }
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
@@ -82,11 +105,16 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     let detail = `HTTP ${res.status}`;
     try {
       const errBody = await res.json();
-      detail = errBody.detail || detail;
+      if (typeof errBody.detail === "string") {
+        detail = errBody.detail;
+      } else if (Array.isArray(errBody.detail) && typeof errBody.detail[0]?.msg === "string") {
+        // FastAPI 422: list of validation errors; show the first one
+        detail = errBody.detail[0].msg;
+      }
     } catch {
-      // ignore non-json error response
+      // non-JSON error body: keep the HTTP status as the message
     }
-    throw new Error(detail);
+    throw new ApiError(detail, res.status);
   }
   return res.json() as Promise<T>;
 }
@@ -109,12 +137,24 @@ export const mobileApi = {
       body: JSON.stringify(payload),
     }),
 
+  upgradeGuest: (payload: { email: string; username: string; password: string; title?: string }) =>
+    request<{ access_token: string; user: UserProfile }>("/api/auth/upgrade", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+
   getMe: () => request<UserProfile>("/api/auth/me"),
 
   updateProfile: (payload: Partial<UserProfile>) =>
     request<UserProfile>("/api/auth/me", {
       method: "PATCH",
       body: JSON.stringify(payload),
+    }),
+
+  deleteAccount: (password?: string) =>
+    request<{ deleted: boolean }>("/api/auth/me", {
+      method: "DELETE",
+      body: JSON.stringify(password ? { password } : {}),
     }),
 
   listQuestions: (params?: { category?: string; search?: string }) => {

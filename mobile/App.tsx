@@ -1,20 +1,26 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
+  BackHandler,
+  KeyboardAvoidingView,
   Platform,
-  SafeAreaView,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from "react-native";
+import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import { Ionicons } from "@expo/vector-icons";
 import {
   getStoredToken,
+  isAuthError,
   mobileApi,
   setStoredToken,
 } from "./src/api/client";
+import { useKeyboardVisible } from "./src/hooks/useKeyboardVisible";
+import { resolveBack } from "./src/navigation/backNavigation";
+import { syncDailyReminder } from "./src/notifications/dailyReminder";
 import { AnalyzeScreen } from "./src/screens/AnalyzeScreen";
 import { LearnScreen } from "./src/screens/LearnScreen";
 import { ProfileScreen } from "./src/screens/ProfileScreen";
@@ -36,6 +42,22 @@ const NAV_TABS: { key: TabKey; label: string; icon: keyof typeof Ionicons.glyphM
 ];
 
 export default function App() {
+  return (
+    <SafeAreaProvider>
+      {/* Outermost so its frame starts at screen top: iOS pads the whole app by the keyboard height */}
+      <KeyboardAvoidingView
+        style={styles.root}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
+      >
+        <LearningLabApp />
+      </KeyboardAvoidingView>
+    </SafeAreaProvider>
+  );
+}
+
+function LearningLabApp() {
+  const insets = useSafeAreaInsets();
+  const keyboardVisible = useKeyboardVisible();
   const [user, setUser] = useState<UserProfile | null>(null);
   const [dueCount, setDueCount] = useState(0);
   const [activeTab, setActiveTab] = useState<TabKey>("learn");
@@ -43,6 +65,7 @@ export default function App() {
   const [darkMode, setDarkMode] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [signedOut, setSignedOut] = useState(false);
 
   const palette = darkMode ? DARK_PALETTE : LIGHT_PALETTE;
 
@@ -52,39 +75,89 @@ export default function App() {
     setDueCount(stats.due_now_count);
   }, []);
 
+  const startGuestSession = useCallback(async () => {
+    const guest = await mobileApi.guestLogin();
+    await setStoredToken(guest.access_token);
+    setUser(guest.user);
+    const stats = await mobileApi.getStatsOverview();
+    setDueCount(stats.due_now_count);
+  }, []);
+
   const bootstrap = useCallback(async () => {
     setLoading(true);
     setError("");
     try {
       const token = await getStoredToken();
-      if (token) {
-        await refreshProfile();
-      } else {
-        const guest = await mobileApi.guestLogin();
-        await setStoredToken(guest.access_token);
-        setUser(guest.user);
-        const stats = await mobileApi.getStatsOverview();
-        setDueCount(stats.due_now_count);
+      if (!token) {
+        await startGuestSession();
+        return;
       }
-    } catch {
-      await setStoredToken(null);
       try {
-        const guest = await mobileApi.guestLogin();
-        await setStoredToken(guest.access_token);
-        setUser(guest.user);
-        const stats = await mobileApi.getStatsOverview();
-        setDueCount(stats.due_now_count);
+        await refreshProfile();
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Không thể kết nối Backend API");
+        // Only a rejected token ends the session; offline or a server error keeps the user signed in.
+        if (!isAuthError(err)) throw err;
+        await setStoredToken(null);
+        await startGuestSession();
       }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Không thể kết nối Backend API");
     } finally {
       setLoading(false);
     }
-  }, [refreshProfile]);
+  }, [refreshProfile, startGuestSession]);
 
   useEffect(() => {
     void bootstrap();
   }, [bootstrap]);
+
+  useEffect(() => {
+    const sub = BackHandler.addEventListener("hardwareBackPress", () => {
+      if (signedOut) return false;
+      const next = resolveBack({ activeTab, subView });
+      if (!next) return false;
+      setActiveTab(next.activeTab);
+      setSubView(next.subView);
+      return true;
+    });
+    return () => sub.remove();
+  }, [activeTab, subView, signedOut]);
+
+  // Keep the OS reminder in step with the profile (launch, account switch, settings, due count).
+  // Never prompts here: the permission is asked only right after a user action (see below).
+  const hasUser = user !== null;
+  const reminderEnabled = user?.reminder_enabled ?? false;
+  const reminderTime = user?.reminder_time ?? "";
+  const reminderPromptedRef = useRef(false);
+  const syncReminder = useCallback(
+    (settings: { enabled: boolean; time: string }, mayPrompt: boolean) => {
+      syncDailyReminder({ ...settings, dueCount }, mayPrompt).catch((err: unknown) => {
+        if (__DEV__) console.warn("Daily reminder sync failed", err);
+      });
+    },
+    [dueCount]
+  );
+
+  useEffect(() => {
+    if (!hasUser) return;
+    syncReminder({ enabled: reminderEnabled, time: reminderTime }, false);
+  }, [hasUser, reminderEnabled, reminderTime, syncReminder]);
+
+  const askReminderAfterStudy = () => {
+    if (reminderPromptedRef.current || !reminderEnabled) return;
+    reminderPromptedRef.current = true;
+    syncReminder({ enabled: reminderEnabled, time: reminderTime }, true);
+  };
+
+  const handleAccountDeleted = useCallback(async () => {
+    await setStoredToken(null);
+    void syncDailyReminder({ enabled: false, time: "", dueCount: 0 }, false).catch(() => undefined);
+    setUser(null);
+    setDueCount(0);
+    setActiveTab("learn");
+    setSubView("main");
+    setSignedOut(true);
+  }, []);
 
   if (loading) {
     return (
@@ -93,6 +166,26 @@ export default function App() {
         <Text style={{ color: palette.onSurface, fontWeight: "700", marginTop: 12 }}>
           Đang khởi động Learning Lab...
         </Text>
+      </SafeAreaView>
+    );
+  }
+
+  if (signedOut) {
+    return (
+      <SafeAreaView
+        edges={["top", "left", "right"]}
+        style={[styles.root, { backgroundColor: palette.surface }]}
+      >
+        <StatusBar style={darkMode ? "light" : "dark"} />
+        <AuthScreen
+          palette={palette}
+          onAuthenticated={(token, nextUser) => {
+            void setStoredToken(token);
+            setUser(nextUser);
+            setSignedOut(false);
+            void refreshProfile();
+          }}
+        />
       </SafeAreaView>
     );
   }
@@ -117,7 +210,10 @@ export default function App() {
   }
 
   return (
-    <SafeAreaView style={[styles.root, { backgroundColor: palette.surface }]}>
+    <SafeAreaView
+      edges={["top", "left", "right"]}
+      style={[styles.root, { backgroundColor: palette.surface }]}
+    >
       <StatusBar style={darkMode ? "light" : "dark"} />
 
       {/* Top App Bar */}
@@ -158,7 +254,10 @@ export default function App() {
         {activeTab === "learn" && (
           <LearnScreen
             palette={palette}
-            onStudyProgress={() => void refreshProfile()}
+            onStudyProgress={() => {
+              void refreshProfile();
+              askReminderAfterStudy();
+            }}
             onGoAnalyze={() => setActiveTab("analyze")}
           />
         )}
@@ -181,6 +280,10 @@ export default function App() {
                 onOpenSubView={setSubView}
                 onGoAnalyze={() => setActiveTab("analyze")}
                 onLogout={() => setSubView("auth")}
+                onUpgraded={async (token, nextUser) => {
+                  await setStoredToken(token);
+                  setUser(nextUser);
+                }}
               />
             )}
             {subView === "vault" && (
@@ -200,12 +303,20 @@ export default function App() {
                 darkMode={darkMode}
                 onToggleDarkMode={() => setDarkMode((d) => !d)}
                 onBack={() => setSubView("main")}
-                onUpdated={(nextUser) => setUser(nextUser)}
+                onUpdated={(nextUser) => {
+                  setUser(nextUser);
+                  syncReminder(
+                    { enabled: nextUser.reminder_enabled, time: nextUser.reminder_time },
+                    true
+                  );
+                }}
+                onAccountDeleted={() => void handleAccountDeleted()}
               />
             )}
             {subView === "auth" && (
               <AuthScreen
                 palette={palette}
+                upgradeGuest={user.is_guest}
                 onCancel={() => setSubView("main")}
                 onAuthenticated={(token, nextUser) => {
                   void setStoredToken(token);
@@ -219,8 +330,14 @@ export default function App() {
         )}
       </View>
 
-      {/* Bottom Tab Bar */}
-      <View style={[styles.bottomNav, { backgroundColor: palette.glassBg }]}>
+      {/* Bottom Tab Bar: hidden while typing so it never sits on top of the focused input */}
+      <View
+        style={[
+          styles.bottomNav,
+          { backgroundColor: palette.glassBg, paddingBottom: 16 + insets.bottom },
+          keyboardVisible && styles.hidden,
+        ]}
+      >
         {NAV_TABS.map((tab) => {
           const active = activeTab === tab.key;
           return (
@@ -264,6 +381,7 @@ export default function App() {
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
+  hidden: { display: "none" },
   centered: { flex: 1, justifyContent: "center", alignItems: "center" },
   retryBtn: { paddingHorizontal: 24, paddingVertical: 12, borderRadius: RADII.full },
   topBar: {
@@ -285,7 +403,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-around",
     paddingTop: 10,
-    paddingBottom: 16,
     paddingHorizontal: 12,
     borderTopLeftRadius: 32,
     borderTopRightRadius: 32,

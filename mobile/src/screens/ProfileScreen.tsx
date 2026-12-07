@@ -2,8 +2,10 @@ import React from "react";
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
+import { canEditApiUrl } from "../api/client";
 import { CraftPalette, RADII } from "../theme/tokens";
 import type { ProfileSubView, UserProfile } from "../types";
+import { UpgradeGuestCard } from "./UpgradeGuestCard";
 
 interface ProfileScreenProps {
   palette: CraftPalette;
@@ -11,6 +13,7 @@ interface ProfileScreenProps {
   onOpenSubView: (view: ProfileSubView) => void;
   onGoAnalyze: () => void;
   onLogout: () => void;
+  onUpgraded: (token: string, user: UserProfile) => Promise<void>;
 }
 
 export const ProfileScreen: React.FC<ProfileScreenProps> = ({
@@ -19,6 +22,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   onOpenSubView,
   onGoAnalyze,
   onLogout,
+  onUpgraded,
 }) => {
   const initials =
     user.username
@@ -43,7 +47,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           </View>
           <Text style={styles.heroTitle}>{user.title}</Text>
           <Text style={styles.heroSub}>
-            {user.username} · {user.email}
+            {user.username} · {user.is_guest ? "Tài khoản khách" : user.email}
           </Text>
           <View style={styles.levelBadge}>
             <Ionicons name="ribbon" size={14} color="#fff" />
@@ -73,6 +77,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           </View>
         </View>
       </View>
+
+      {user.is_guest && <UpgradeGuestCard palette={palette} onUpgraded={onUpgraded} />}
 
       {/* Bento Stats */}
       <View style={styles.bentoRow}>
@@ -162,10 +168,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           </View>
           <View style={{ flex: 1 }}>
             <Text style={[styles.menuTitle, { color: palette.onSurface }]}>
-              Cài đặt & Kết nối Backend
+              {canEditApiUrl ? "Cài đặt & Kết nối Backend" : "Cài đặt"}
             </Text>
             <Text style={{ color: palette.onSurfaceVariant, fontSize: 12 }}>
-              Mục tiêu ngày, giờ nhắc ({user.reminder_time}), URL Server
+              Mục tiêu ngày, giờ nhắc ({user.reminder_time}){canEditApiUrl ? ", URL Server" : ""}
             </Text>
           </View>
           <Ionicons name="chevron-forward" size={20} color={palette.outlineVariant} />
