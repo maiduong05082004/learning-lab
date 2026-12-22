@@ -48,3 +48,9 @@ test("goal progress caps at 100% and reports what is left", () => {
   assert.deepEqual(goalProgress(25, 20), { done: 25, target: 20, percent: 100, met: true, remaining: 0 });
   assert.equal(goalProgress(3, 0).target, 1);
 });
+
+test("wrong-answer summary retains the chosen option for later correction", () => {
+  const q = { id: 999 } as QuestionItem;
+  const result = summarizeSession([{ question: q, correct: false, xp: 5, selectedIndex: 2 }], 10);
+  assert.equal(result.wrongSelections[999], 2);
+});

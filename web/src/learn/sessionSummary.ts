@@ -6,6 +6,7 @@ export interface SessionAnswer {
   question: QuestionItem;
   correct: boolean;
   xp: number;
+  selectedIndex?: number;
 }
 
 export interface SessionSummaryData {
@@ -13,6 +14,7 @@ export interface SessionSummaryData {
   correct: number;
   /** Cards answered wrong (or rated "Quên"), once each, in the order they were met. */
   wrong: QuestionItem[];
+  wrongSelections: Record<number, number>;
   /** Whole percent of correct answers; 0 for an empty session. */
   accuracy: number;
   xp: number;
@@ -50,14 +52,19 @@ export function summarizeSession(answers: SessionAnswer[], durationSeconds: numb
   const total = answers.length;
   const correct = answers.filter((a) => a.correct).length;
   const wrong: QuestionItem[] = [];
+  const wrongSelections: Record<number, number> = {};
   for (const a of answers) {
-    if (!a.correct && !wrong.some((q) => q.id === a.question.id)) wrong.push(a.question);
+    if (!a.correct && !wrong.some((q) => q.id === a.question.id)) {
+      wrong.push(a.question);
+      if (a.selectedIndex !== undefined) wrongSelections[a.question.id] = a.selectedIndex;
+    }
   }
   const accuracy = total === 0 ? 0 : Math.round((correct / total) * 100);
   return {
     total,
     correct,
     wrong,
+    wrongSelections,
     accuracy,
     xp: answers.reduce((sum, a) => sum + a.xp, 0),
     duration: formatDuration(durationSeconds),

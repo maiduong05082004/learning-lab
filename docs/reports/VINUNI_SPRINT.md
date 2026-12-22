@@ -46,3 +46,23 @@ Khởi động lại backend để nạp file JSON mới và build lại web (`c
 Mở Learning Lab → Profile → Thư viện câu hỏi → VinUni AI Thực chiến → Thêm 40 câu → Học ngay → chọn ngày. Hoặc chọn chủ đề AI trên Learn, rồi mở thư viện nếu chưa cài. Cài gói nhiều lần không thêm câu trùng.
 
 Tình trạng commit/push: chủ dự án đã duyệt tạo commit trên nhánh riêng `feature/vinuni-ai-sprint`; chưa merge vào main, chưa có review độc lập và chưa triển khai production.
+
+## Đợt 2 — Mở rộng lên 200 câu (22/12/2026)
+
+Chủ dự án đã duyệt cập nhật nhánh riêng `feature/vinuni-ai-sprint`. Base đợt này: `8ebe2a0bbb813eecf0af6835ecfe3f3a7314911e`. Không merge main, không deploy, không đổi dependency hoặc DB schema.
+
+- Giữ nguyên cả 40 câu gốc (chỉ thêm metadata track trong JSON); bổ sung 160 câu tự soạn. Tổng 200 câu khác nhau, 83 cơ bản / 101 trung bình / 16 nâng cao; 49 đoạn Python có kết quả chạy được kiểm thử. Đáp án đúng cân bằng A/B/C/D (50 mỗi vị trí).
+- Nhóm chủ đề: AI 40, Python/data 40, toán/xác suất 30, logic 30, tình huống 20, đề thử 40. Mỗi câu có lời giải và liên kết nguồn kiến thức; số câu, thời lượng và mốc 80% là thiết kế luyện tập, không phải thông tin đề thật. Một số nguồn chỉ chỉ đến mục/chương, không có số dòng riêng.
+- Lịch 50/50/60/40 câu tương ứng 22/23/24/25, 150/150/180/150 phút dự kiến. Ba ngày đầu 10 câu/phiên, ưu tiên chưa học và tăng dần độ khó. Ngày 25 đủ 40 câu trong một phiên, timer 90 phút tự đặt (không tự nộp khi hết giờ); đáp án, màu đúng/sai và XP phiên được ẩn cho đến tổng kết; mỗi đáp án vẫn lưu ngay lên backend. Chưa có cơ chế quay lại sửa đáp án hoặc phục hồi nguyên phiên thi nếu đóng app.
+- Chế độ ôn câu từng sai theo ngày, ưu tiên tỷ lệ đúng thấp, không lẫn các câu chưa học hoặc ngày khác. Tổng kết có mốc 32/40, đáp án đã chọn và lời giải/nguồn cho câu sai. Không có dự báo xác suất đỗ.
+- Thêm metadata track, nâng giới hạn pack; không đổi Vault card fields. Cài lại từ 40 lên 200 chỉ thêm 160 và giữ ID/tiến độ cũ. Library hiển thị số câu và số đã học mỗi ngày động theo dữ liệu.
+- Phạm vi file chỉnh: `backend/app/packs/`, `backend/app/routers/study.py`, `backend/tests/test_packs.py`, web/mobile api client, Learn, StudyCard, VinuniSprint, SessionSummary và helper/tests summary. Không sửa phần ngoài phạm vi sprint.
+
+### Kết quả kiểm thử đợt 2 (thực tế)
+- `cd backend && .venv/bin/python -m pytest -q`: **172 passed, 1 skipped, 2 warnings in 13.74s**. Kiểm chứng 200 câu/6 nhóm/4 ngày, 49 snippet Python, install idempotent và nâng cấp 40→200 giữ tiến độ, lấy đủ 40 câu đề, lọc câu từng sai, cách ly tài khoản.
+- `cd web && npx tsc --noEmit -p . && npm test && npm run build`: TypeScript OK, **20/20 pass**, Vite build OK (46 modules, built in 1.65s).
+- `cd mobile && npx tsc --noEmit && npm test && npx expo-doctor`: TypeScript OK, **45/45 pass**, **18/18 checks passed. No issues detected!**
+- Kiểm thử tương tác trình duyệt toàn bộ đề chưa chạy được: Chromium trong môi trường hiện tại thiếu executable `/usr/lib/chromium/chromium`. Không đánh dấu pass E2E; chưa chạy trên Android/iOS thật, chưa có reviewer độc lập.
+- Telegram: bridge báo thiếu TELEGRAM_BOT_TOKEN trong .env; không thể gửi thông báo nhóm từ môi trường này.
+
+Cách áp dụng sau khi nhánh được triển khai: Profile → Thư viện câu hỏi → VinUni AI Thực chiến → **Thêm 160 câu còn thiếu** (nếu đã cài 40) hoặc **Thêm 200 câu** → Học ngay. 26/12 ôn lỗi nhẹ, kiểm tra giờ thi và giấy tờ. Học hết 200 câu và đạt 32/40 là mốc luyện tự đặt, không bảo đảm đủ điều kiện hoặc đỗ.

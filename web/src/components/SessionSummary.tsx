@@ -6,6 +6,7 @@ interface SessionSummaryProps {
   summary: SessionSummaryData;
   /** Null while /api/stats/overview loads or when it failed: the goal row is then left out. */
   goal: GoalProgress | null;
+  sprintMock?: boolean;
   onRestart: () => void;
   onGoAnalyze: () => void;
 }
@@ -16,6 +17,8 @@ const WrongCardReview: React.FC<{ summary: SessionSummaryData; onExit: () => voi
   const [flipped, setFlipped] = useState(false);
   const card = summary.wrong[index];
   const last = index + 1 >= summary.wrong.length;
+  const selected = summary.wrongSelections[card.id];
+  const [sourceLabel, sourceUrl] = (card.source_excerpt || "").split("\n");
 
   const next = () => {
     if (last) {
@@ -78,6 +81,8 @@ const WrongCardReview: React.FC<{ summary: SessionSummaryData; onExit: () => voi
             <div className="bg-surface-container/60 dark:bg-slate-900 rounded-2xl p-5 space-y-2">
               <span className="text-xs font-extrabold uppercase tracking-wider text-primary">Đáp án chuẩn</span>
               <p className="text-sm md:text-base leading-relaxed">{card.answer}</p>
+              {selected !== undefined && <p className="text-sm">Bạn chọn: <strong>{card.options[selected]}</strong> · Đáp án: <strong>{card.options[card.correct_index]}</strong></p>}
+              {sourceLabel && <div className="text-xs"><p>{sourceLabel}</p>{sourceUrl && /^https:\/\/(developers\.google\.com|docs\.python\.org|openstax\.org)\//.test(sourceUrl) && <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="text-primary underline">Mở tài liệu</a>}</div>}
             </div>
             <button
               type="button"
@@ -105,7 +110,7 @@ const WrongCardReview: React.FC<{ summary: SessionSummaryData; onExit: () => voi
   );
 };
 
-export const SessionSummary: React.FC<SessionSummaryProps> = ({ summary, goal, onRestart, onGoAnalyze }) => {
+export const SessionSummary: React.FC<SessionSummaryProps> = ({ summary, goal, sprintMock, onRestart, onGoAnalyze }) => {
   const [reviewing, setReviewing] = useState(false);
 
   if (reviewing && summary.wrong.length > 0) {
@@ -137,6 +142,7 @@ export const SessionSummary: React.FC<SessionSummaryProps> = ({ summary, goal, o
         ))}
       </div>
 
+      {sprintMock && <p className="text-center font-bold text-sm">{summary.total !== 40 ? "Chưa hoàn thành đủ 40 câu." : summary.correct >= 32 ? "Đạt mục tiêu luyện 32/40." : "Chưa đạt mục tiêu luyện 32/40. Ôn nhóm sai và thử lại."} Không phải điểm chuẩn VinUni.</p>}
       {goal && (
         <div className="bg-surface-low dark:bg-slate-900/60 rounded-2xl p-5 space-y-2">
           <div className="flex justify-between text-sm font-bold">

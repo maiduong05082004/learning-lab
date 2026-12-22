@@ -198,7 +198,7 @@ export const api = {
       body: JSON.stringify({ questions }),
     }),
 
-  getStudyQueue: (params?: { mode?: "due" | "all"; category?: string; limit?: number; topic_prefix?: string }) => {
+  getStudyQueue: (params?: { mode?: "due" | "all" | "weak"; category?: string; limit?: number; topic_prefix?: string }) => {
     const qs = new URLSearchParams();
     if (params?.mode) qs.set("mode", params.mode);
     if (params?.category && params.category !== "All") qs.set("category", params.category);

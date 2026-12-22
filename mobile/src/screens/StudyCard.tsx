@@ -18,6 +18,7 @@ interface StudyCardProps {
   question: QuestionItem;
   mode: "flashcard" | "quiz";
   showAnswer: boolean;
+  deferFeedback?: boolean;
   selectedOpt: number | null;
   lastResult: StudyAnswerResponse | null;
   submitting: boolean;
@@ -35,6 +36,7 @@ export const StudyCard: React.FC<StudyCardProps> = ({
   question,
   mode,
   showAnswer,
+  deferFeedback = false,
   selectedOpt,
   lastResult,
   submitting,
@@ -108,7 +110,7 @@ export const StudyCard: React.FC<StudyCardProps> = ({
             const answered = lastResult !== null;
             let bg = palette.surfaceLow;
             let txt = palette.onSurface;
-            if (answered && idx === question.correct_index) {
+            if (answered && !deferFeedback && idx === question.correct_index) {
               bg = palette.successBg;
               txt = palette.successText;
             } else if (answered && selectedOpt === idx) {
@@ -132,14 +134,15 @@ export const StudyCard: React.FC<StudyCardProps> = ({
         gradientButton("Lật xem đáp án", onFlip)
       ) : null}
 
-      {showAnswer && (
+      {deferFeedback && lastResult && gradientButton(nextLabel, onNext)}
+      {showAnswer && !deferFeedback && (
         <View style={{ gap: 12 }}>
           <View style={[styles.answerBox, { backgroundColor: palette.surfaceContainer }]}>
             <Text style={{ color: palette.primary, fontSize: 11, fontWeight: "800", textTransform: "uppercase" }}>
               Đáp án chuẩn {lastResult && !practice ? `· +${lastResult.xp_earned} XP · Ôn sau ${lastResult.interval_days} ngày` : ""}
             </Text>
             <Text style={{ color: palette.onSurface, fontSize: 14, lineHeight: 20 }}>{question.answer}</Text>
-            {sprint && selectedOpt !== null && lastResult && (
+            {sprint && selectedOpt !== null && (lastResult || practice) && (
               <Text style={{ color: palette.onSurface, fontSize: 13 }}>Bạn chọn: {question.options[selectedOpt]} · Đáp án: {question.options[question.correct_index]}</Text>
             )}
             {sprint && !!sourceLabel && (

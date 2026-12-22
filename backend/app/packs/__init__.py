@@ -27,6 +27,7 @@ class PackQuestion(BaseModel):
     options: list[str] = Field(min_length=4, max_length=4)
     correct_index: int = Field(ge=0, le=3)
     difficulty: Literal["beginner", "intermediate", "advanced"]
+    track: str | None = Field(default=None, max_length=60)
     starter_order: int | None = Field(default=None, ge=1)
     source_excerpt: str = Field(default="", max_length=1000)
 
@@ -71,7 +72,7 @@ class ContentPack(BaseModel):
     description: str = Field(min_length=2, max_length=300)
     category: str = Field(min_length=2, max_length=80)
     order: int = Field(ge=1, description="Position in the library, easiest topic first")
-    questions: list[PackQuestion] = Field(min_length=1, max_length=50)
+    questions: list[PackQuestion] = Field(min_length=1, max_length=200)
     study_plan: list[PackStudyDay] = Field(default_factory=list, max_length=10)
     references: list[PackReference] = Field(default_factory=list, max_length=10)
 
@@ -109,7 +110,7 @@ def load_packs(directory: Path = PACK_DIR) -> dict[str, ContentPack]:
 
 def card_fields(pack: ContentPack, question: PackQuestion) -> dict[str, Any]:
     """The Vault fields of one pack card (everything except bookkeeping such as ``starter_order``)."""
-    fields = {"category": pack.category, **question.model_dump(exclude={"starter_order"})}
+    fields = {"category": pack.category, **question.model_dump(exclude={"starter_order", "track"})}
     # Preserve the legacy starter layout when no source is supplied.
     if not question.source_excerpt:
         fields.pop("source_excerpt", None)

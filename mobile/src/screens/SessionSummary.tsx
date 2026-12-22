@@ -11,11 +11,12 @@ interface SessionSummaryProps {
   summary: SessionSummaryData;
   /** Null while /api/stats/overview loads or when it failed: the goal row is then left out. */
   goal: GoalProgress | null;
+  sprintMock?: boolean;
   onRestart: () => void;
   onGoAnalyze: () => void;
 }
 
-export const SessionSummary: React.FC<SessionSummaryProps> = ({ palette, summary, goal, onRestart, onGoAnalyze }) => {
+export const SessionSummary: React.FC<SessionSummaryProps> = ({ palette, summary, goal, sprintMock, onRestart, onGoAnalyze }) => {
   // Reviewing wrong cards happens on the device only: flip, read, next. No grading, no XP, no SM-2 change.
   const [reviewIndex, setReviewIndex] = useState<number | null>(null);
   const [showAnswer, setShowAnswer] = useState(false);
@@ -39,7 +40,7 @@ export const SessionSummary: React.FC<SessionSummaryProps> = ({ palette, summary
           mode="flashcard"
           practice
           showAnswer={showAnswer}
-          selectedOpt={null}
+          selectedOpt={summary.wrongSelections[summary.wrong[reviewIndex].id] ?? null}
           lastResult={null}
           submitting={false}
           nextLabel={last ? "Xong, về tổng kết" : "Câu sai tiếp theo →"}
@@ -78,6 +79,7 @@ export const SessionSummary: React.FC<SessionSummaryProps> = ({ palette, summary
         ))}
       </View>
 
+      {sprintMock && <Text style={{ color: palette.onSurface, textAlign: "center", fontWeight: "800" }}>{summary.total !== 40 ? "Chưa hoàn thành đủ 40 câu." : summary.correct >= 32 ? "Đạt mục tiêu luyện 32/40." : "Chưa đạt mục tiêu luyện 32/40. Ôn nhóm sai và thử lại."} Không phải điểm chuẩn VinUni.</Text>}
       {goal ? (
         <View style={[styles.goalBox, { backgroundColor: palette.surfaceLow }]}>
           <View style={styles.goalRow}>

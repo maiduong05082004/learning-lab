@@ -49,10 +49,11 @@ export const LearnScreen: React.FC<LearnScreenProps> = ({
   onOpenLibrary,
 }) => {
   const [studyMode, setStudyMode] = useState<"flashcard" | "quiz">("flashcard");
-  const [queueFilter, setQueueFilter] = useState<"due" | "all">(initialCategory === SPRINT_CATEGORY ? "all" : "due");
+  const [queueFilter, setQueueFilter] = useState<"due" | "all" | "weak">(initialCategory === SPRINT_CATEGORY ? "all" : "due");
   const [category, setCategory] = useState<string>(initialCategory);
   const [sprintDay, setSprintDay] = useState<SprintDay>("22/12");
-  const selectCategory = (cat: string) => { setCategory(cat); if (cat === SPRINT_CATEGORY) setQueueFilter("all"); };
+  const isMock = category === SPRINT_CATEGORY && sprintDay === "25/12" && queueFilter === "all";
+  const selectCategory = (cat: string) => { setCategory(cat); if (cat === SPRINT_CATEGORY) { setQueueFilter("all"); if (sprintDay === "25/12") setStudyMode("quiz"); } };
   const selectSprintDay = (day: SprintDay) => { setSprintDay(day); setQueueFilter("all"); setStudyMode(day === "25/12" ? "quiz" : "flashcard"); };
   const [queue, setQueue] = useState<QuestionItem[]>([]);
   const [dueCount, setDueCount] = useState<number>(0);
@@ -83,7 +84,7 @@ export const LearnScreen: React.FC<LearnScreenProps> = ({
     setSubmitError(null);
     setCanSkipCard(false);
     try {
-      const res = await mobileApi.getStudyQueue({ mode: queueFilter, category, limit: 10, topic_prefix: category === SPRINT_CATEGORY ? sprintDay + " · " : undefined });
+      const res = await mobileApi.getStudyQueue({ mode: queueFilter, category, limit: category === SPRINT_CATEGORY && sprintDay === "25/12" && queueFilter === "all" ? 40 : 10, topic_prefix: category === SPRINT_CATEGORY ? sprintDay + " · " : undefined });
       if (round !== roundRef.current) return;
       setQueue(res.items);
       setDueCount(res.due_count);
@@ -118,16 +119,16 @@ export const LearnScreen: React.FC<LearnScreenProps> = ({
         question_id: card.id,
         quality,
         selected_option_index: optIdx,
-        mode: queueFilter === "due" ? "due_review" : studyMode,
+        mode: queueFilter === "due" ? "due_review" : isMock ? "quiz" : studyMode,
       });
       // The server counted the answer even if the round has changed since: refresh XP and the due count (review P13 N6).
-      onStudyProgress();
+      if (!isMock) onStudyProgress();
       if (round !== roundRef.current) return;
       graded = true;
-      answerFeedback(res.is_correct);
+      if (!isMock) answerFeedback(res.is_correct);
       setLastResult(res);
-      setShowAnswer(true);
-      const nextAnswers = [...answers, { question: card, correct: res.is_correct, xp: res.xp_earned }];
+      setShowAnswer(!isMock);
+      const nextAnswers = [...answers, { question: card, correct: res.is_correct, xp: res.xp_earned, selectedIndex: optIdx }];
       setAnswers(nextAnswers);
 
       // Record the session after the last card. Not awaited: the next round must not wait for it to finish.
@@ -137,7 +138,7 @@ export const LearnScreen: React.FC<LearnScreenProps> = ({
         const summary = summarizeSession(nextAnswers, 0);
         mobileApi
           .completeSession({
-            mode: queueFilter === "due" ? "due_review" : studyMode,
+            mode: queueFilter === "due" ? "due_review" : isMock ? "quiz" : studyMode,
             category,
             total_questions: summary.total,
             correct_count: summary.correct,
@@ -186,6 +187,7 @@ export const LearnScreen: React.FC<LearnScreenProps> = ({
     setCanSkipCard(false);
     if (index + 1 >= queue.length) {
       if (lastResult === null) setFinishedAt(Date.now());
+      if (isMock) onStudyProgress();
       setSessionDone(true);
       mobileApi
         .getStatsOverview()
@@ -223,6 +225,7 @@ export const LearnScreen: React.FC<LearnScreenProps> = ({
           return (
             <TouchableOpacity
               key={m}
+              disabled={isMock && m === "flashcard"}
               onPress={() => setStudyMode(m)}
               style={[
                 styles.modeBtn,
@@ -240,7 +243,7 @@ export const LearnScreen: React.FC<LearnScreenProps> = ({
           style={[styles.modeBtn, { backgroundColor: palette.secondaryContainer }]}
         >
           <Text style={[styles.modeBtnText, { color: palette.onSecondaryContainer }]}>
-            {queueFilter === "due" ? "Ưu tiên đến hạn" : "Tất cả"}
+            {queueFilter === "weak" ? "Đang ôn câu sai" : queueFilter === "due" ? "Ưu tiên đến hạn" : "Tất cả"}
           </Text>
         </TouchableOpacity>
       </View>
@@ -272,7 +275,8 @@ export const LearnScreen: React.FC<LearnScreenProps> = ({
         })}
       </ScrollView>
 
-      {category === SPRINT_CATEGORY && <VinuniSprint palette={palette} day={sprintDay} onSelect={selectSprintDay} />}
+      {category === SPRINT_CATEGORY && <><VinuniSprint palette={palette} day={sprintDay} onSelect={selectSprintDay} />
+        <TouchableOpacity style={[styles.secondaryBtn, { backgroundColor: palette.secondaryContainer }]} onPress={() => { setQueueFilter(queueFilter === "weak" ? "all" : "weak"); setStudyMode("quiz"); }}><Text style={{ color: palette.onSecondaryContainer, fontWeight: "800" }}>{queueFilter === "weak" ? "Quay lại học toàn bộ" : "Ôn câu từng sai trong ngày"}</Text></TouchableOpacity></>}
 
       {loading ? (
         <View style={[styles.card, { backgroundColor: palette.surfaceLow }]}>
@@ -281,7 +285,7 @@ export const LearnScreen: React.FC<LearnScreenProps> = ({
       ) : queue.length === 0 ? (
         <View style={[styles.card, { backgroundColor: palette.surfaceLow, alignItems: "center" }]}>
           <Ionicons name="book-outline" size={40} color={palette.primary} />
-          <Text style={[styles.emptyTitle, { color: palette.onSurface }]}>Chưa có câu hỏi ở chủ đề này</Text>
+          <Text style={[styles.emptyTitle, { color: palette.onSurface }]}>{queueFilter === "weak" ? "Chưa có câu từng sai trong ngày" : "Chưa có câu hỏi ở chủ đề này"}</Text>
           <Text style={{ color: palette.onSurfaceVariant, textAlign: "center", fontSize: 13 }}>
             Thêm một gói câu hỏi có sẵn, hoặc để AI tạo câu hỏi từ ghi chú của bạn.
           </Text>
@@ -309,6 +313,7 @@ export const LearnScreen: React.FC<LearnScreenProps> = ({
           palette={palette}
           summary={summarizeSession(answers, (finishedAt - startedAt) / 1000)}
           goal={goal}
+          sprintMock={isMock}
           onRestart={() => void loadQueue()}
           onGoAnalyze={onGoAnalyze}
         />
@@ -319,7 +324,7 @@ export const LearnScreen: React.FC<LearnScreenProps> = ({
               <Text style={{ color: palette.onSurfaceVariant, fontSize: 12, fontWeight: "700" }}>
                 Câu {index + 1} / {queue.length}
               </Text>
-              <Text style={{ color: palette.primary, fontSize: 12, fontWeight: "800" }}>+{sessionXp} XP</Text>
+              <Text style={{ color: palette.primary, fontSize: 12, fontWeight: "800" }}>{isMock ? "Kết quả ở cuối đề" : `+${sessionXp} XP`}</Text>
             </View>
             <View style={[styles.track, { backgroundColor: palette.surfaceHighest }]}>
               <View
@@ -351,7 +356,8 @@ export const LearnScreen: React.FC<LearnScreenProps> = ({
           <StudyCard
             palette={palette}
             question={current}
-            mode={studyMode}
+            mode={isMock ? "quiz" : studyMode}
+            deferFeedback={isMock}
             showAnswer={showAnswer}
             selectedOpt={selectedOpt}
             lastResult={lastResult}

@@ -48,11 +48,20 @@ def get_study_queue(
         clauses.append("next_review_at <= ?")
         params.append(now_iso)
 
+    if mode == "weak":
+        clauses.append("times_reviewed > times_correct")
+    # Sprint study covers unseen questions first, ordered by increasing difficulty.
+    order = "next_review_at ASC, times_reviewed ASC, id ASC"
+    if mode == "weak":
+        order = "CAST(times_correct AS REAL) / times_reviewed ASC, times_reviewed DESC, id ASC"
+    elif mode == "all" and category == "AI Thực chiến" and topic_prefix != "25/12 · ":
+        order = "times_reviewed ASC, CASE difficulty WHEN 'beginner' THEN 0 WHEN 'intermediate' THEN 1 ELSE 2 END, id ASC"
+
     rows = db.execute(
         f"""
         SELECT * FROM questions
         WHERE {' AND '.join(clauses)}
-        ORDER BY next_review_at ASC, times_reviewed ASC, id ASC
+        ORDER BY {order}
         LIMIT ?
         """,
         [*params, limit],

@@ -6,6 +6,7 @@ interface StudyCardProps {
   question: QuestionItem;
   studyMode: "flashcard" | "quiz";
   showAnswer: boolean;
+  deferFeedback?: boolean;
   selectedOpt: number | null;
   lastResult: StudyAnswerResponse | null;
   submitting: boolean;
@@ -21,6 +22,7 @@ export const StudyCard: React.FC<StudyCardProps> = ({
   question,
   studyMode,
   showAnswer,
+  deferFeedback = false,
   selectedOpt,
   lastResult,
   submitting,
@@ -82,7 +84,9 @@ export const StudyCard: React.FC<StudyCardProps> = ({
           const isChosen = selectedOpt === idx;
           let btnStyle =
             "bg-surface-low dark:bg-slate-900/60 text-on-surface dark:text-slate-100 hover:bg-surface-container";
-          if (answered) {
+          if (answered && deferFeedback && isChosen) {
+            btnStyle = "bg-secondary-container text-on-secondary-container";
+          } else if (answered && !deferFeedback) {
             if (isCorrectOpt) {
               btnStyle = "bg-emerald-100 dark:bg-emerald-900/40 text-emerald-900 dark:text-emerald-200";
             } else if (isChosen) {
@@ -116,7 +120,8 @@ export const StudyCard: React.FC<StudyCardProps> = ({
     ) : null}
 
     {/* Answer & SM-2 Rating Controls */}
-    {showAnswer && (
+    {deferFeedback && lastResult && <button type="button" onClick={onNext} className="w-full py-4 rounded-full hero-gradient text-white font-bold">{isLast ? "Nộp đề và xem kết quả" : "Đã lưu · Câu tiếp theo"}</button>}
+    {showAnswer && !deferFeedback && (
       <div className="space-y-4 pt-2">
         <div className="bg-surface-container/60 dark:bg-slate-900 rounded-2xl p-5 space-y-2">
           <div className="flex items-center justify-between">
