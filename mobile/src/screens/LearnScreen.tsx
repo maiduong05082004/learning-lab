@@ -14,12 +14,14 @@ import { createGradeLock } from "../learn/gradeLock";
 import { answerFeedback } from "../learn/haptics";
 import { goalProgress, summarizeSession, type GoalProgress, type SessionAnswer } from "../learn/sessionSummary";
 import { CARD_SHADOW, CraftPalette, RADII } from "../theme/tokens";
+import { SPRINT_CATEGORY, VinuniSprint, type SprintDay } from "./VinuniSprint";
 import type { QuestionItem, StudyAnswerResponse } from "../types";
 import { SessionSummary } from "./SessionSummary";
 import { StudyCard } from "./StudyCard";
 
 interface LearnScreenProps {
   palette: CraftPalette;
+  initialCategory?: string;
   onStudyProgress: () => void;
   onGoAnalyze: () => void;
   /** Opens Profile → Thư viện câu hỏi; the empty Learn screen offers it before the AI analyzer. */
@@ -28,6 +30,7 @@ interface LearnScreenProps {
 
 const CATEGORIES = [
   "All",
+  "AI Thực chiến",
   "SOLID Principles",
   "PHP Basics",
   "Laravel Advanced",
@@ -40,13 +43,17 @@ const CATEGORIES = [
 
 export const LearnScreen: React.FC<LearnScreenProps> = ({
   palette,
+  initialCategory = "All",
   onStudyProgress,
   onGoAnalyze,
   onOpenLibrary,
 }) => {
   const [studyMode, setStudyMode] = useState<"flashcard" | "quiz">("flashcard");
-  const [queueFilter, setQueueFilter] = useState<"due" | "all">("due");
-  const [category, setCategory] = useState<string>("All");
+  const [queueFilter, setQueueFilter] = useState<"due" | "all">(initialCategory === SPRINT_CATEGORY ? "all" : "due");
+  const [category, setCategory] = useState<string>(initialCategory);
+  const [sprintDay, setSprintDay] = useState<SprintDay>("22/12");
+  const selectCategory = (cat: string) => { setCategory(cat); if (cat === SPRINT_CATEGORY) setQueueFilter("all"); };
+  const selectSprintDay = (day: SprintDay) => { setSprintDay(day); setQueueFilter("all"); setStudyMode(day === "25/12" ? "quiz" : "flashcard"); };
   const [queue, setQueue] = useState<QuestionItem[]>([]);
   const [dueCount, setDueCount] = useState<number>(0);
   const [index, setIndex] = useState<number>(0);
@@ -76,7 +83,7 @@ export const LearnScreen: React.FC<LearnScreenProps> = ({
     setSubmitError(null);
     setCanSkipCard(false);
     try {
-      const res = await mobileApi.getStudyQueue({ mode: queueFilter, category, limit: 10 });
+      const res = await mobileApi.getStudyQueue({ mode: queueFilter, category, limit: 10, topic_prefix: category === SPRINT_CATEGORY ? sprintDay + " · " : undefined });
       if (round !== roundRef.current) return;
       setQueue(res.items);
       setDueCount(res.due_count);
@@ -91,7 +98,7 @@ export const LearnScreen: React.FC<LearnScreenProps> = ({
     } finally {
       if (round === roundRef.current) setLoading(false);
     }
-  }, [queueFilter, category, gradeLock]);
+  }, [queueFilter, category, sprintDay, gradeLock]);
 
   useEffect(() => {
     void loadQueue();
@@ -245,7 +252,7 @@ export const LearnScreen: React.FC<LearnScreenProps> = ({
           return (
             <TouchableOpacity
               key={cat}
-              onPress={() => setCategory(cat)}
+              onPress={() => selectCategory(cat)}
               style={[
                 styles.catPill,
                 { backgroundColor: active ? palette.primary : palette.surfaceLow },
@@ -264,6 +271,8 @@ export const LearnScreen: React.FC<LearnScreenProps> = ({
           );
         })}
       </ScrollView>
+
+      {category === SPRINT_CATEGORY && <VinuniSprint palette={palette} day={sprintDay} onSelect={selectSprintDay} />}
 
       {loading ? (
         <View style={[styles.card, { backgroundColor: palette.surfaceLow }]}>

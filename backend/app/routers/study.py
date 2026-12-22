@@ -27,6 +27,7 @@ def get_study_queue(
     mode: str = Query(default="due"),
     category: str | None = Query(default=None),
     limit: int = Query(default=10, ge=1, le=50),
+    topic_prefix: str | None = Query(default=None, min_length=1, max_length=60),
     user: dict[str, Any] = Depends(get_current_user),
     db: sqlite3.Connection = Depends(get_db),
 ) -> dict[str, Any]:
@@ -38,6 +39,10 @@ def get_study_queue(
     if category and category.lower() != "all":
         clauses.append("category = ?")
         params.append(category)
+
+    if topic_prefix:
+        clauses.append("substr(topic_tag, 1, length(?)) = ?")
+        params.extend([topic_prefix, topic_prefix])
 
     if mode == "due":
         clauses.append("next_review_at <= ?")
@@ -61,6 +66,9 @@ def get_study_queue(
         if category and category.lower() != "all":
             fallback_clauses.append("category = ?")
             fallback_params.append(category)
+        if topic_prefix:
+            fallback_clauses.append("substr(topic_tag, 1, length(?)) = ?")
+            fallback_params.extend([topic_prefix, topic_prefix])
         rows = db.execute(
             f"""
             SELECT * FROM questions

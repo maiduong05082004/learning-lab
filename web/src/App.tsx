@@ -21,6 +21,7 @@ export function App() {
   const [user, setUser] = useState<UserProfile | null>(null);
   const [dueCount, setDueCount] = useState<number>(0);
   const [activeTab, setActiveTab] = useState<TabKey>("learn");
+  const [learnCategory, setLearnCategory] = useState("All");
   const [profileSubView, setProfileSubView] = useState<ProfileSubView>("main");
   const [darkMode, setDarkMode] = useState<boolean>(false);
   const [booting, setBooting] = useState<boolean>(true);
@@ -92,6 +93,7 @@ export function App() {
       setStoredToken(null);
       setUser(null);
       setDueCount(0);
+      setLearnCategory("All");
       setActiveTab("learn");
       setProfileSubView("main");
       setSignedOut(true);
@@ -179,6 +181,7 @@ export function App() {
         user={user}
         onDone={(next) => {
           setUser(next);
+          setLearnCategory(next.preferred_topics?.includes("AI Thực chiến") ? "AI Thực chiến" : "All");
           setActiveTab("learn");
           setProfileSubView("main");
           void refreshProfileAndDue();
@@ -203,6 +206,7 @@ export function App() {
       <main className="max-w-5xl mx-auto">
         {activeTab === "learn" && (
           <LearnPage
+            initialCategory={learnCategory}
             onStudyProgress={() => void refreshProfileAndDue()}
             onGoAnalyze={() => setActiveTab("analyze")}
             onOpenLibrary={() => {
@@ -219,7 +223,7 @@ export function App() {
         {activeTab === "stats" && (
           <StatsPage
             user={user}
-            onStartDueReview={() => setActiveTab("learn")}
+            onStartDueReview={() => { setLearnCategory("All"); setActiveTab("learn"); }}
           />
         )}
 
@@ -247,7 +251,7 @@ export function App() {
               <LibraryPage
                 onBack={() => setProfileSubView("main")}
                 onVaultChanged={() => void refreshProfileAndDue()}
-                onGoLearn={() => handleSelectTab("learn")}
+                onGoLearn={(category) => { setLearnCategory(category); handleSelectTab("learn"); }}
               />
             )}
             {profileSubView === "history" && (

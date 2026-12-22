@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { ActivityIndicator, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Alert, Linking, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { mobileApi } from "../api/client";
@@ -11,6 +11,7 @@ import { SubHeader } from "./SubHeader";
 type IconName = React.ComponentProps<typeof Ionicons>["name"];
 
 const PACK_ICONS: Record<string, IconName> = {
+  "vinuni-ai-sprint": "school-outline",
   "php-basics": "code-slash-outline",
   oop: "shapes-outline",
   solid: "construct-outline",
@@ -27,7 +28,7 @@ interface Notice {
 
 function installLabel(pack: ContentPack): string {
   const missing = pack.question_count - pack.installed_count;
-  if (missing <= 0) return "Đã có đủ trong Vault";
+  if (missing <= 0) return "Học ngay · đủ câu hỏi";
   return pack.installed_count > 0 ? `Thêm ${missing} câu còn thiếu` : `Thêm ${pack.question_count} câu vào Vault`;
 }
 
@@ -35,12 +36,13 @@ export const LibraryScreen: React.FC<{
   palette: CraftPalette;
   onBack: () => void;
   onVaultChanged: () => void;
-  onGoLearn: () => void;
+  onGoLearn: (category: string) => void;
 }> = ({ palette, onBack, onVaultChanged, onGoLearn }) => {
   const [packs, setPacks] = useState<ContentPack[] | null>(null);
   const [loadError, setLoadError] = useState("");
   const [installing, setInstalling] = useState<string | null>(null);
   const [notice, setNotice] = useState<Notice | null>(null);
+  const [expandedRefs, setExpandedRefs] = useState<string | null>(null);
   const busyLock = useRef(false);
 
   const load = useCallback(async () => {
@@ -96,10 +98,10 @@ export const LibraryScreen: React.FC<{
 
       {!packs && !loadError ? <ActivityIndicator color={palette.primary} style={{ marginTop: 24 }} /> : null}
 
-      {packs?.map((pack) => {
+      {packs?.slice().sort((a, b) => Number(b.id === "vinuni-ai-sprint") - Number(a.id === "vinuni-ai-sprint")).map((pack) => {
         const complete = pack.installed_count >= pack.question_count;
         const percent = Math.round((pack.installed_count / pack.question_count) * 100);
-        const disabled = complete || installing !== null;
+        const disabled = installing !== null;
         const packNotice = notice?.packId === pack.id ? notice : null;
         return (
           <View key={pack.id} style={[styles.card, { backgroundColor: palette.surfaceLow }]}>
@@ -126,6 +128,33 @@ export const LibraryScreen: React.FC<{
               </View>
             </View>
 
+            {!!pack.study_plan?.length && (
+              <View style={{ gap: 8 }}>
+                <Text style={{ color: palette.onSurfaceVariant, fontSize: 12, fontWeight: "700" }}>Tiến độ đã học (không phải điểm thi)</Text>
+                {pack.study_plan.map((day) => (
+                  <View key={day.day} style={{ flexDirection: "row", justifyContent: "space-between", gap: 8 }}>
+                    <Text style={{ color: palette.onSurface, fontSize: 13, flex: 1 }}>{day.day} · {day.name}</Text>
+                    <Text style={{ color: palette.primary, fontWeight: "800" }}>{day.reviewed_count}/{day.question_count}</Text>
+                  </View>
+                ))}
+              </View>
+            )}
+            {!!pack.references?.length && (
+              <View style={{ gap: 10 }}>
+                <TouchableOpacity accessibilityRole="button" accessibilityState={{ expanded: expandedRefs === pack.id }} onPress={() => setExpandedRefs(expandedRefs === pack.id ? null : pack.id)}>
+                  <Text style={{ color: palette.primary, fontWeight: "800" }}>{expandedRefs === pack.id ? "Ẩn nguồn" : "Nguồn và phạm vi ôn tập"}</Text>
+                </TouchableOpacity>
+                {expandedRefs === pack.id && pack.references.map((ref) => (
+                  <View key={ref.url} style={{ gap: 4 }}>
+                    <TouchableOpacity accessibilityRole="link" onPress={() => void Linking.openURL(ref.url).catch(() => Alert.alert("Không mở được nguồn", ref.url))}>
+                      <Text style={{ color: palette.primary, fontWeight: "800", textDecorationLine: "underline" }}>{ref.title}</Text>
+                    </TouchableOpacity>
+                    <Text style={{ color: palette.onSurfaceVariant, fontSize: 12 }}>{ref.note}</Text>
+                  </View>
+                ))}
+              </View>
+            )}
+
             {packNotice ? (
               <View
                 style={[
@@ -143,27 +172,15 @@ export const LibraryScreen: React.FC<{
                 >
                   {packNotice.text}
                 </Text>
-                {!packNotice.isError ? (
-                  <TouchableOpacity onPress={onGoLearn}>
-                    <Text style={{ color: palette.onSecondaryContainer, fontWeight: "900", textDecorationLine: "underline" }}>
-                      Học ngay
-                    </Text>
-                  </TouchableOpacity>
-                ) : null}
               </View>
             ) : null}
 
             <TouchableOpacity
-              onPress={() => void install(pack)}
+              onPress={() => complete ? onGoLearn(pack.category) : void install(pack)}
               disabled={disabled}
-              style={{ opacity: !complete && installing !== null ? 0.6 : 1 }}
+              style={{ opacity: installing !== null ? 0.6 : 1 }}
             >
-              {complete ? (
-                <View style={[styles.button, { backgroundColor: palette.surfaceContainer }]}>
-                  <Text style={[styles.buttonText, { color: palette.onSurfaceVariant }]}>{installLabel(pack)}</Text>
-                </View>
-              ) : (
-                <LinearGradient
+              <LinearGradient
                   colors={[palette.primary, palette.primaryContainer]}
                   start={{ x: 0, y: 0 }}
                   end={{ x: 1, y: 1 }}
@@ -172,8 +189,7 @@ export const LibraryScreen: React.FC<{
                   <Text style={[styles.buttonText, { color: "#fff" }]}>
                     {installing === pack.id ? "Đang thêm..." : installLabel(pack)}
                   </Text>
-                </LinearGradient>
-              )}
+              </LinearGradient>
             </TouchableOpacity>
           </View>
         );

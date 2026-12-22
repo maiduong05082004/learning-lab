@@ -1,0 +1,722 @@
+{
+  "id": "vinuni-ai-sprint",
+  "title": "VinUni AI Thực chiến • Ôn cấp tốc 22–26/12",
+  "description": "40 câu tự soạn, không phải đề chính thức. 22/12: AI/Precision/Recall/F1. 23/12: Python và dữ liệu. 24/12: xác suất, logic, tình huống. 25/12: thi thử 10 câu (45 phút bấm giờ), chữa lỗi. 26/12: ôn nhẹ, kiểm tra ca thi. Mục tiêu luyện 8/10 mỗi ngày, không phải điểm chuẩn VinUni.",
+  "category": "AI Thực chiến",
+  "order": 11,
+  "study_plan": [
+    {
+      "day": "22/12",
+      "name": "AI và chỉ số",
+      "goal": "Hiểu TP/FP/FN; làm Precision, Recall trước rồi F1; 10 câu.",
+      "minutes": 75
+    },
+    {
+      "day": "23/12",
+      "name": "Python và dữ liệu",
+      "goal": "Đọc và tự chạy if/for/list/dict, lọc dữ liệu thiếu, nhóm đơn hàng; 10 câu.",
+      "minutes": 75
+    },
+    {
+      "day": "24/12",
+      "name": "Xác suất, logic, tình huống",
+      "goal": "Rút không hoàn lại, mệnh đề phản đảo; kiểm tra → xử lý → đo lại; 10 câu.",
+      "minutes": 75
+    },
+    {
+      "day": "25/12",
+      "name": "Luyện đề tổng hợp",
+      "goal": "Bấm giờ 45 phút làm 10 câu; khoảng 30 phút sửa câu sai.",
+      "minutes": 75
+    }
+  ],
+  "references": [
+    {
+      "title": "VinUni — thông tin tuyển sinh chính thức",
+      "note": "Mục III.2 Vòng 2, dòng 143–145 của bản đọc 22/12/2026. Phạm vi gồm logic, lập trình/dữ liệu cơ bản và tình huống. Chưa có điểm đạt, số câu hay thời lượng chính thức của Khóa VI trong phần công bố này.",
+      "url": "https://vinuni.edu.vn/vi/thong-tin-tuyen-sinh-chuong-trinh-dao-tao-nhan-tai-ai-thuc-chien-khoa-co-ban/#:~:text=V%C3%B2ng%202"
+    },
+    {
+      "title": "Google Machine Learning Crash Course",
+      "note": "Tài liệu kiến thức chính thức của Google: các mục Accuracy, Recall, Precision, F1. Bài tập trong gói này được tự soạn.",
+      "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+    },
+    {
+      "title": "Python Tutorial",
+      "note": "Tài liệu Python chính thức: §4.1 if, §4.2 for, §4.8 hàm; §5.1 Lists và §5.5 Dictionaries (liên kết cụ thể trong từng câu).",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html"
+    },
+    {
+      "title": "OpenStax Statistics",
+      "note": "§3.3: luật nhân, luật cộng, ví dụ không hoàn lại. Xem dòng 25–46 trong bản đọc 22/12/2026.",
+      "url": "https://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability"
+    },
+    {
+      "title": "OpenStax Contemporary Mathematics",
+      "note": "§2.5, Example 2.23 và Your Turn 2.23: đảo, phủ định, phản đảo; dòng 94–128 bản đọc 22/12/2026.",
+      "url": "https://openstax.org/books/contemporary-mathematics/pages/2-5-equivalent-statements"
+    },
+    {
+      "title": "AI-TEST — đề ôn cộng đồng",
+      "note": "Trang luyện thử do cộng đồng cung cấp, không phải đề chính thức. Chưa xác minh được từng câu trong phiên kiểm tra này.",
+      "url": "https://hungbil.github.io/AI-TEST/"
+    },
+    {
+      "title": "VinUni AI Thực chiến — bản ôn cộng đồng",
+      "note": "Nguồn được nhắc trong tài liệu người học cung cấp; chưa xác minh được bản gốc câu hỏi hay cấu trúc chính thức của Khóa VI. Không coi đây là đề thật.",
+      "url": "https://github.com/LysLama/vinuni-ai-thuc-chien/blob/main/docs/DE_THI_MAU_THUC_TE_CHIA_SE.md"
+    },
+    {
+      "title": "Khóa V — mô tả do cộng đồng đăng lại",
+      "note": "Thông tin tham khảo từ tài liệu người học cung cấp: 90 phút, thang 100, nhóm toán/định lượng, lập trình/dữ liệu, AI/sản phẩm, logic/đạo đức. Chưa xác minh từ thông báo gốc; không áp dụng mặc định cho Khóa VI.",
+      "url": "https://github.com/LysLama/vinuni-ai-thuc-chien"
+    },
+    {
+      "title": "Studocu — đề mô phỏng nâng cao",
+      "note": "Nguồn cộng đồng được nhắc trong tài liệu người học; không xác minh được đây là đề thật. PCA, Spark, QLoRA, RAG là phần tham khảo nâng cao, ưu tiên sau nội dung cốt lõi.",
+      "url": "https://www.studocu.vn/vn/document/dai-hoc-nguyen-tat-thanh/tri-tue-nhan-tao/vin-uni-ai-thuc-chien-bo-de-thi-danh-gia-nang-luc-sfia-l3-l4/175854582"
+    }
+  ],
+  "questions": [
+    {
+      "topic_tag": "22/12 · Phân loại",
+      "question": "BeeStyle phát hiện đơn gian lận (lớp dương). AI báo “gian lận” và đơn thực sự gian lận. Đây là trường hợp nào?",
+      "hint": "So sánh dự đoán với nhãn thật.",
+      "answer": "TP (True Positive): dự đoán dương và nhãn thật cũng dương. FP là báo nhầm, FN là bỏ sót, TN là xác định đúng đơn bình thường.",
+      "code_snippet": "",
+      "options": [
+        "FP (báo nhầm)",
+        "TP (bắt đúng)",
+        "FN (bỏ sót)",
+        "TN (đúng âm)"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Accuracy, recall, precision and related metrics; Accuracy, Recall, Precision (Ctrl+F)\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+    },
+    {
+      "topic_tag": "22/12 · Ma trận nhầm lẫn",
+      "question": "AI đánh dấu một đơn bình thường là gian lận. Tình huống này thuộc loại nào?",
+      "hint": "Lớp dương là đơn gian lận.",
+      "answer": "FP (False Positive), vì AI dự đoán dương trong khi nhãn thật là âm. FN là trường hợp ngược lại: đơn gian lận bị bỏ qua.",
+      "code_snippet": "",
+      "options": [
+        "TP (bắt đúng)",
+        "TN (đúng âm)",
+        "FN (bỏ sót)",
+        "FP (báo nhầm)"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Accuracy, recall, precision and related metrics; Accuracy, Recall, Precision (Ctrl+F)\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+    },
+    {
+      "topic_tag": "22/12 · Precision & Recall",
+      "question": "Có 10 đơn thật sự gian lận, AI báo 8 đơn, trong đó 6 đơn thực sự gian lận. Precision và Recall lần lượt là bao nhiêu?",
+      "hint": "Cùng tử số: số bắt đúng; tìm hai mẫu số khác nhau.",
+      "answer": "TP=6, FP=2, FN=4. Precision=6/8=75%; Recall=6/10=60%. Nhớ Precision nhìn vào các đơn AI báo, Recall nhìn vào tất cả đơn thật sự gian lận.",
+      "code_snippet": "",
+      "options": [
+        "75%; 60%",
+        "60%; 75%",
+        "60%; 80%",
+        "80%; 60%"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Precision (Ctrl+F: Precision is the proportion)\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=Precision%20is%20the%20proportion"
+    },
+    {
+      "topic_tag": "22/12 · Recall",
+      "question": "Có 20 ảnh lỗi; hệ thống bắt được 15 ảnh lỗi. Recall là bao nhiêu?",
+      "hint": "Mẫu số là toàn bộ ảnh thật sự lỗi.",
+      "answer": "Recall=TP/(TP+FN)=15/20=0,75. FN=5 ảnh lỗi bị bỏ sót.",
+      "code_snippet": "",
+      "options": [
+        "25%",
+        "80%",
+        "75%",
+        "15%"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Recall (Ctrl+F: Recall, or true positive rate)\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=Recall%2C%20or%20true%20positive%20rate"
+    },
+    {
+      "topic_tag": "22/12 · Precision",
+      "question": "AI gắn cờ 12 tin nhắn, 9 tin là spam thật. Precision là bao nhiêu?",
+      "hint": "Mẫu số là toàn bộ tin được AI gắn cờ.",
+      "answer": "Precision=9/(9+3)=9/12=75%. Ba tin không phải spam là FP.",
+      "code_snippet": "",
+      "options": [
+        "90%",
+        "25%",
+        "75%",
+        "33,3%"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Precision (Ctrl+F: Precision is the proportion)\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=Precision%20is%20the%20proportion"
+    },
+    {
+      "topic_tag": "22/12 · Accuracy",
+      "question": "TP=8, TN=18, FP=2, FN=2. Accuracy bằng bao nhiêu, làm tròn một chữ số thập phân?",
+      "hint": "Đếm cả dự đoán dương đúng và dự đoán âm đúng.",
+      "answer": "Accuracy=(TP+TN)/(TP+TN+FP+FN)=26/30≈86,7%.",
+      "code_snippet": "",
+      "options": [
+        "86,7%",
+        "80,0%",
+        "90,0%",
+        "73,3%"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Accuracy; dòng 47–56 bản đọc ngày 22/12/2026\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=Accuracy"
+    },
+    {
+      "topic_tag": "22/12 · F1",
+      "question": "Precision=0,8 và Recall=0,5. F1 gần bằng bao nhiêu?",
+      "hint": "F1 = 2 × P × R / (P + R).",
+      "answer": "F1=2×0,8×0,5/1,3≈0,615. F1 là trung bình điều hòa; không phải (P+R)/2.",
+      "code_snippet": "",
+      "options": [
+        "0,650",
+        "0,400",
+        "0,800",
+        "0,615"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — F1 score; dòng 107–114 bản đọc ngày 22/12/2026\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=F1%20score"
+    },
+    {
+      "topic_tag": "22/12 · Mất cân bằng",
+      "question": "100 đơn gồm 99 đơn thường và 1 đơn gian lận. AI luôn dự đoán “thường”. Nhận xét đúng là gì?",
+      "hint": "Accuracy cao không đảm bảo bắt được đơn hiếm.",
+      "answer": "Accuracy=99%, Recall lớp gian lận=0% (TP=0, FN=1). Precision chưa xác định theo công thức vì không dự đoán dương nào. Đây là lý do cần nhìn nhiều chỉ số.",
+      "code_snippet": "",
+      "options": [
+        "Accuracy 0%, Recall 99%",
+        "Accuracy 99%, Recall 0%",
+        "Accuracy 99%, Recall 99%",
+        "Accuracy 100%, Recall 0%"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Accuracy; dòng 47–56 bản đọc ngày 22/12/2026\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=Accuracy"
+    },
+    {
+      "topic_tag": "22/12 · Chọn metric",
+      "question": "Một hệ thống lọc thư: bỏ sót thư spam bị xem là lỗi nghiêm trọng hơn báo nhầm. Nên ưu tiên chỉ số nào?",
+      "hint": "Bỏ sót là FN; cần tăng tỷ lệ phát hiện dương thật.",
+      "answer": "Ưu tiên Recall, vì Recall đo mức độ phát hiện các trường hợp dương thật. Vẫn giám sát Precision để không gây quá nhiều FP.",
+      "code_snippet": "",
+      "options": [
+        "Recall",
+        "Precision",
+        "Tổng số mẫu",
+        "Thời gian chạy"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Guidance; dòng 100–106 bản đọc ngày 22/12/2026\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=Metric%20%20%20Guidance"
+    },
+    {
+      "topic_tag": "22/12 · Chia dữ liệu",
+      "question": "Muốn đo khả năng dự đoán đơn hàng chưa từng thấy, tập nào nên giữ riêng để đánh giá cuối cùng?",
+      "hint": "Không dùng tập này để chọn mô hình hoặc tinh chỉnh tham số.",
+      "answer": "Tập test độc lập. Tập train để học, validation để chọn cấu hình, test để đánh giá cuối cùng. Nếu dùng test để tối ưu lặp lại thì kết quả có thể bị lạc quan.",
+      "code_snippet": "",
+      "options": [
+        "Tập train đã học",
+        "Tập train nhân đôi",
+        "Tập test độc lập",
+        "Toàn bộ tập đã trộn"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Datasets: Dividing the original dataset (Ctrl+F: test set)\nhttps://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets"
+    },
+    {
+      "topic_tag": "23/12 · If/else",
+      "question": "Đoạn Python sau in gì?",
+      "hint": "Nhánh if kiểm tra toán tử so sánh.",
+      "answer": "price=90 không đạt điều kiện >=100, nên chạy else và in normal. Python dùng dấu hai chấm và thụt lề thay cho ngoặc nhọn.",
+      "code_snippet": "price = 90\nif price >= 100:\n    print('vip')\nelse:\n    print('normal')",
+      "options": [
+        "vip",
+        "90",
+        "Lỗi cú pháp",
+        "normal"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.1 if Statements; dòng 5–22 bản đọc ngày 22/12/2026\nhttps://docs.python.org/3/tutorial/controlflow.html#if-statements"
+    },
+    {
+      "topic_tag": "23/12 · List",
+      "question": "Giá trị của prices[1] là gì?",
+      "hint": "Chỉ số list bắt đầu từ 0.",
+      "answer": "prices[0]=100, prices[1]=200, prices[2]=300. Đây là truy cập phần tử thứ hai.",
+      "code_snippet": "prices = [100, 200, 300]\nprint(prices[1])",
+      "options": [
+        "100",
+        "200",
+        "300",
+        "1"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5.1 More on Lists; dòng 5–42 bản đọc ngày 22/12/2026\nhttps://docs.python.org/3/tutorial/datastructures.html#more-on-lists"
+    },
+    {
+      "topic_tag": "23/12 · For",
+      "question": "Đoạn code sau in ra số nào?",
+      "hint": "Cộng từng phần tử vào biến total.",
+      "answer": "total bắt đầu 0, sau ba lượt là 2 rồi 7 rồi 10. Tương tự SUM trong SQL.",
+      "code_snippet": "total = 0\nfor x in [2, 5, 3]:\n    total += x\nprint(total)",
+      "options": [
+        "15",
+        "7",
+        "10",
+        "3"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.2 for Statements; dòng 25–35 bản đọc ngày 22/12/2026\nhttps://docs.python.org/3/tutorial/controlflow.html#for-statements"
+    },
+    {
+      "topic_tag": "23/12 · Dictionary",
+      "question": "Đoạn chương trình sau in gì?",
+      "hint": "Dictionary truy cập giá trị bằng khóa, không phải vị trí.",
+      "answer": "order[\"price\"] lấy giá trị lưu ở khóa price, bằng 120. Dictionary gần giống associative array trong PHP.",
+      "code_snippet": "order = {\"price\": 120, \"status\": \"paid\"}\nprint(order[\"price\"])",
+      "options": [
+        "120",
+        "paid",
+        "price",
+        "2"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5.5 Dictionaries; dòng 359–362 và ví dụ tiếp theo\nhttps://docs.python.org/3/tutorial/datastructures.html#dictionaries"
+    },
+    {
+      "topic_tag": "23/12 · Lọc dữ liệu",
+      "question": "Danh sách kết quả sau vòng lặp là gì?",
+      "hint": "Điều kiện lọc tương tự WHERE giá >= 100.",
+      "answer": "80 bị loại, 100 và 150 được giữ; append thêm giá trị vào cuối list.",
+      "code_snippet": "out = []\nfor price in [80, 100, 150]:\n    if price >= 100:\n        out.append(price)\nprint(out)",
+      "options": [
+        "[80, 100]",
+        "[100, 150]",
+        "[150]",
+        "[80, 100, 150]"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.2 for Statements; dòng 25–35 bản đọc ngày 22/12/2026\nhttps://docs.python.org/3/tutorial/controlflow.html#for-statements"
+    },
+    {
+      "topic_tag": "23/12 · Dữ liệu thiếu",
+      "question": "Đoạn code bỏ các giá None rồi cộng. Kết quả là bao nhiêu?",
+      "hint": "None là giá trị thiếu, khác số 0.",
+      "answer": "None bị bỏ qua; 100 + 0 + 250 = 350. Kiểm tra is not None tránh loại nhầm 0 hợp lệ.",
+      "code_snippet": "total = 0\nfor p in [100, None, 0, 250]:\n    if p is not None:\n        total += p\nprint(total)",
+      "options": [
+        "250",
+        "100",
+        "0",
+        "350"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.1 if Statements; dòng 5–22 bản đọc ngày 22/12/2026\nhttps://docs.python.org/3/tutorial/controlflow.html#if-statements"
+    },
+    {
+      "topic_tag": "23/12 · Lọc đơn hàng",
+      "question": "Tổng tiền từ những đơn đã thanh toán là bao nhiêu?",
+      "hint": "Chỉ cộng nếu status đúng với điều kiện if.",
+      "answer": "Chỉ đơn paid có giá 120 và 80 được cộng: 200. Đơn pending giá 300 bị bỏ qua. Tương tự WHERE status=paid và SUM(price).",
+      "code_snippet": "orders = [(\"paid\", 120), (\"pending\", 300), (\"paid\", 80)]\ntotal = 0\nfor status, price in orders:\n    if status == \"paid\":\n        total += price\nprint(total)",
+      "options": [
+        "500",
+        "300",
+        "200",
+        "120"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.1 if Statements; dòng 5–22 bản đọc ngày 22/12/2026\nhttps://docs.python.org/3/tutorial/controlflow.html#if-statements"
+    },
+    {
+      "topic_tag": "23/12 · Nhóm dữ liệu",
+      "question": "Kết quả của totals[\"A\"] là bao nhiêu?",
+      "hint": "Dùng get(key, 0) để lấy tổng hiện tại.",
+      "answer": "Nhóm A nhận 10 và 15 nên tổng 25; B nhận 20. Đây là cách làm GROUP BY + SUM bằng dictionary.",
+      "code_snippet": "totals = {}\nfor group, amount in [(\"A\", 10), (\"B\", 20), (\"A\", 15)]:\n    totals[group] = totals.get(group, 0) + amount\nprint(totals[\"A\"])",
+      "options": [
+        "10",
+        "25",
+        "15",
+        "45"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5.5 Dictionaries; dòng 359–362 và ví dụ tiếp theo\nhttps://docs.python.org/3/tutorial/datastructures.html#dictionaries"
+    },
+    {
+      "topic_tag": "23/12 · Hàm",
+      "question": "Đoạn code sau trả về gì?",
+      "hint": "return trả giá trị về nơi gọi.",
+      "answer": "add(3,4) trả về 7; print in 7. Hàm giúp tách việc tính toán để tái sử dụng và kiểm thử.",
+      "code_snippet": "def add(a, b):\n    return a + b\nprint(add(3, 4))",
+      "options": [
+        "34",
+        "(3, 4)",
+        "None",
+        "7"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.8 Defining Functions (Ctrl+F: Defining Functions)\nhttps://docs.python.org/3/tutorial/controlflow.html#defining-functions"
+    },
+    {
+      "topic_tag": "23/12 · Đếm nhãn",
+      "question": "Đoạn code tính số dự đoán dương đúng. Kết quả là bao nhiêu?",
+      "hint": "TP chỉ đếm vị trí mà cả nhãn thật và dự đoán đều bằng 1.",
+      "answer": "Chỉ vị trí 0 và 3 thỏa điều kiện: TP=2. FP=1 tại index 1, FN=1 tại index 2.",
+      "code_snippet": "actual = [1, 0, 1, 1]\npred = [1, 1, 0, 1]\ntp = 0\nfor a, p in zip(actual, pred):\n    if a == 1 and p == 1:\n        tp += 1\nprint(tp)",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.2 for Statements; dòng 25–35 bản đọc ngày 22/12/2026\nhttps://docs.python.org/3/tutorial/controlflow.html#for-statements"
+    },
+    {
+      "topic_tag": "24/12 · Xác suất",
+      "question": "Túi có 4 viên xanh, 6 viên đỏ. Rút ngẫu nhiên 1 viên, xác suất được xanh là bao nhiêu?",
+      "hint": "Số kết quả thuận lợi chia tổng số kết quả đồng khả năng.",
+      "answer": "P(xanh)=4/10=0,4.",
+      "code_snippet": "",
+      "options": [
+        "60%",
+        "40%",
+        "20%",
+        "25%"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 The Multiplication Rule; dòng 25–35 bản đọc ngày 22/12/2026\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability#:~:text=The%20Multiplication%20Rule"
+    },
+    {
+      "topic_tag": "24/12 · Không hoàn lại",
+      "question": "Túi có 4 xanh, 6 đỏ. Rút 2 viên không hoàn lại. Xác suất cả hai xanh là bao nhiêu?",
+      "hint": "Sau lần rút xanh đầu, cả số xanh và tổng số viên cùng giảm một.",
+      "answer": "P=4/10 × 3/9=12/90=2/15≈13,3%. Không dùng 4/10 × 4/10 vì không hoàn lại.",
+      "code_snippet": "",
+      "options": [
+        "16,0%",
+        "40,0%",
+        "13,3%",
+        "30,0%"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 The Multiplication Rule; dòng 25–35 bản đọc ngày 22/12/2026\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability#:~:text=The%20Multiplication%20Rule"
+    },
+    {
+      "topic_tag": "24/12 · Không hoàn lại",
+      "question": "Có 3 ảnh lỗi và 5 ảnh tốt. Rút 2 ảnh ngẫu nhiên không hoàn lại. Xác suất đúng thứ tự lỗi rồi tốt?",
+      "hint": "Sau lượt đầu, tập còn 7 ảnh.",
+      "answer": "P=3/8 × 5/7=15/56≈26,8%. Chỉ xét thứ tự lỗi rồi tốt; không nhân đôi.",
+      "code_snippet": "",
+      "options": [
+        "15/56",
+        "15/64",
+        "30/56",
+        "8/15"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 The Multiplication Rule; dòng 25–35 bản đọc ngày 22/12/2026\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability#:~:text=The%20Multiplication%20Rule"
+    },
+    {
+      "topic_tag": "24/12 · Bù xác suất",
+      "question": "Một bộ 5 ảnh gồm 2 lỗi, 3 tốt. Lấy 2 ảnh không hoàn lại. Xác suất có ít nhất 1 ảnh lỗi?",
+      "hint": "Tính 1 trừ xác suất cả hai ảnh tốt.",
+      "answer": "P(ít nhất một lỗi)=1−(3/5 × 2/4)=1−0,3=0,7.",
+      "code_snippet": "",
+      "options": [
+        "30%",
+        "40%",
+        "60%",
+        "70%"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 The Multiplication Rule; dòng 25–35 bản đọc ngày 22/12/2026\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability#:~:text=The%20Multiplication%20Rule"
+    },
+    {
+      "topic_tag": "24/12 · Hai biến cố",
+      "question": "P(A)=0,4, P(B)=0,5, P(A và B)=0,2. P(A hoặc B) bằng bao nhiêu?",
+      "hint": "Khi cộng hai xác suất, phần giao bị đếm hai lần.",
+      "answer": "P(A∪B)=P(A)+P(B)−P(A∩B)=0,4+0,5−0,2=0,7.",
+      "code_snippet": "",
+      "options": [
+        "0,7",
+        "0,9",
+        "0,2",
+        "0,1"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 The Addition Rule; dòng 36–46 bản đọc ngày 22/12/2026\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability#:~:text=The%20Addition%20Rule"
+    },
+    {
+      "topic_tag": "24/12 · Logic",
+      "question": "Quy tắc nói “Nếu đơn gian lận thì đơn bị kiểm tra”. Biết đơn không bị kiểm tra, kết luận nào chắc chắn theo chính quy tắc?",
+      "hint": "Dùng mệnh đề phản đảo: A ⇒ B tương đương ¬B ⇒ ¬A.",
+      "answer": "Đơn không gian lận, suy ra theo giả thiết A⇒B và ¬B. Không suy ngược B⇒A. Đây là bài logic lý tưởng, không khẳng định quy tắc AI thực tế luôn đúng.",
+      "code_snippet": "",
+      "options": [
+        "Đơn chắc chắn gian lận",
+        "Mọi đơn đều gian lận",
+        "Không thể dùng quy tắc",
+        "Đơn không gian lận"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.5 Example 2.23; dòng 94–108 bản đọc ngày 22/12/2026\nhttps://openstax.org/books/contemporary-mathematics/pages/2-5-equivalent-statements#:~:text=Example%202.23"
+    },
+    {
+      "topic_tag": "24/12 · Logic đảo",
+      "question": "Biết “Nếu A thì B”. Chỉ biết B đúng. Có thể khẳng định A đúng không?",
+      "hint": "Tìm trường hợp B đúng do nguyên nhân khác A.",
+      "answer": "Không. B có thể đúng vì lý do khác. B⇒A là mệnh đề đảo, không tương đương A⇒B trong trường hợp tổng quát.",
+      "code_snippet": "",
+      "options": [
+        "Có, luôn đúng",
+        "Không, chưa đủ dữ kiện",
+        "Có, do mệnh đề phản đảo",
+        "Không, A luôn sai"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.5 Example 2.23; dòng 94–108 bản đọc ngày 22/12/2026\nhttps://openstax.org/books/contemporary-mathematics/pages/2-5-equivalent-statements#:~:text=Example%202.23"
+    },
+    {
+      "topic_tag": "24/12 · Overfitting",
+      "question": "Mô hình đạt 99% accuracy trên train và 68% trên test độc lập. Giả thuyết nên kiểm tra trước là gì?",
+      "hint": "Kết quả train và test chênh lệch lớn.",
+      "answer": "Có khả năng overfitting (học quá sát dữ liệu train). Kiểm tra cách chia tập, phân bố, chất lượng nhãn; cân nhắc đơn giản hóa hoặc regularization và đánh giá lại trên dữ liệu độc lập. Không thể khẳng định nguyên nhân chỉ từ hai số.",
+      "code_snippet": "",
+      "options": [
+        "Test chắc chắn bị hỏng",
+        "Mô hình chắc chắn tối ưu",
+        "Có thể overfitting",
+        "Không cần đánh giá nữa"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Overfitting (Ctrl+F: overfitting)\nhttps://developers.google.com/machine-learning/crash-course/overfitting/overfitting"
+    },
+    {
+      "topic_tag": "24/12 · Triển khai AI",
+      "question": "Mô hình hoạt động tốt ở test nhưng kém sau triển khai. Bước đầu hợp lý nhất là gì?",
+      "hint": "Chẩn đoán trước khi thay mô hình.",
+      "answer": "So sánh phân bố dữ liệu mới với dữ liệu cũ, kiểm tra pipeline, nhãn và các nhóm lỗi; sau đó xử lý nguyên nhân, đo lại Precision/Recall/F1 và theo dõi. Không chỉ huấn luyện lại mù quáng.",
+      "code_snippet": "",
+      "options": [
+        "Huấn luyện lại ngay không đo lỗi",
+        "Tăng ngẫu nhiên tham số",
+        "Chỉ báo cáo accuracy cũ",
+        "Kiểm tra dữ liệu và pipeline"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Datasets: Dividing the original dataset; tình huống hiệu năng thực tế kém, dòng 125–128 bản đọc 22/12/2026\nhttps://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets#:~:text=Determine%20how%20the%20original%20dataset"
+    },
+    {
+      "topic_tag": "24/12 · Đạo đức AI",
+      "question": "Một mô hình có accuracy cao toàn bộ nhưng tỷ lệ lỗi rất khác nhau ở các nhóm khách. Nên làm gì?",
+      "hint": "Không chỉ nhìn trung bình; xem rủi ro với các nhóm.",
+      "answer": "Đo riêng chỉ số theo nhóm, xem chất lượng và tính đại diện của dữ liệu, đánh giá công bằng và giảm tác hại, rồi kiểm thử lại. Không tự thu thập thêm dữ liệu nhạy cảm khi không có căn cứ/phép.",
+      "code_snippet": "",
+      "options": [
+        "Chỉ dùng accuracy chung để kết luận",
+        "Đo lỗi theo nhóm và kiểm tra dữ liệu",
+        "Ẩn kết quả nhóm có lỗi",
+        "Bỏ mọi bước kiểm thử"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Fairness (Ctrl+F: fairness)\nhttps://developers.google.com/machine-learning/crash-course/fairness/"
+    },
+    {
+      "topic_tag": "25/12 · Thi thử · Precision",
+      "question": "Một AI báo 40 ảnh lỗi, 30 ảnh đúng là lỗi; tổng cộng có 50 ảnh lỗi thật. Precision là bao nhiêu?",
+      "hint": "",
+      "answer": "TP=30, FP=10, FN=20. Precision=30/40=75%. Recall=30/50=60%.",
+      "code_snippet": "",
+      "options": [
+        "60%",
+        "80%",
+        "75%",
+        "50%"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Precision (Ctrl+F: Precision is the proportion)\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=Precision%20is%20the%20proportion"
+    },
+    {
+      "topic_tag": "25/12 · Thi thử · F1",
+      "question": "TP=6, FP=2, FN=4. F1 gần bằng bao nhiêu?",
+      "hint": "",
+      "answer": "F1=2TP/(2TP+FP+FN)=12/(12+2+4)=12/18≈0,667.",
+      "code_snippet": "",
+      "options": [
+        "0,667",
+        "0,750",
+        "0,600",
+        "0,500"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — F1 score; dòng 107–114 bản đọc ngày 22/12/2026\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=F1%20score"
+    },
+    {
+      "topic_tag": "25/12 · Thi thử · Python",
+      "question": "Chương trình Python sau in gì?",
+      "hint": "",
+      "answer": "Chỉ số chẵn 2 và 4 thỏa x % 2 == 0, tổng bằng 6.",
+      "code_snippet": "total = 0\nfor x in [1, 2, 3, 4]:\n    if x % 2 == 0:\n        total += x\nprint(total)",
+      "options": [
+        "10",
+        "6",
+        "4",
+        "2"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.2 for Statements; dòng 25–35 bản đọc ngày 22/12/2026\nhttps://docs.python.org/3/tutorial/controlflow.html#for-statements"
+    },
+    {
+      "topic_tag": "25/12 · Thi thử · Dữ liệu",
+      "question": "Kết quả counts[\"shirt\"] là bao nhiêu?",
+      "hint": "",
+      "answer": "shirt xuất hiện 2 lần; get(key,0) trả 0 nếu chưa có khóa, rồi tăng 1 mỗi lần gặp.",
+      "code_snippet": "counts = {}\nfor item in [\"shirt\", \"shoe\", \"shirt\"]:\n    counts[item] = counts.get(item, 0) + 1\nprint(counts[\"shirt\"])",
+      "options": [
+        "1",
+        "3",
+        "0",
+        "2"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5.5 Dictionaries; dòng 359–362 và ví dụ tiếp theo\nhttps://docs.python.org/3/tutorial/datastructures.html#dictionaries"
+    },
+    {
+      "topic_tag": "25/12 · Thi thử · Dữ liệu thiếu",
+      "question": "Với các giá trị [60, None, 120], nếu bỏ giá thiếu, trung bình số hợp lệ là bao nhiêu?",
+      "hint": "",
+      "answer": "Có 2 giá hợp lệ, tổng 180. Mean=180/2=90. Không chia cho 3 vì None không phải số 0.",
+      "code_snippet": "",
+      "options": [
+        "60",
+        "120",
+        "90",
+        "180"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.1 if Statements; dòng 5–22 bản đọc ngày 22/12/2026\nhttps://docs.python.org/3/tutorial/controlflow.html#if-statements"
+    },
+    {
+      "topic_tag": "25/12 · Thi thử · Xác suất",
+      "question": "Hộp có 5 ảnh lỗi và 5 ảnh tốt. Chọn 2 ảnh không hoàn lại. Xác suất cả hai lỗi là bao nhiêu?",
+      "hint": "",
+      "answer": "P=5/10 × 4/9=2/9≈22,2%.",
+      "code_snippet": "",
+      "options": [
+        "1/4",
+        "2/9",
+        "1/2",
+        "4/5"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 The Multiplication Rule; dòng 25–35 bản đọc ngày 22/12/2026\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability#:~:text=The%20Multiplication%20Rule"
+    },
+    {
+      "topic_tag": "25/12 · Thi thử · Logic",
+      "question": "Từ “Nếu dữ liệu thiếu thì cần kiểm tra”, mệnh đề nào tương đương?",
+      "hint": "",
+      "answer": "Phản đảo của A⇒B là ¬B⇒¬A. Do đó nếu không cần kiểm tra thì dữ liệu không thiếu, chỉ theo giả thiết của đề.",
+      "code_snippet": "",
+      "options": [
+        "Không cần kiểm tra ⇒ dữ liệu không thiếu",
+        "Cần kiểm tra một đơn ⇒ dữ liệu của đơn đó bị thiếu",
+        "Không thiếu ⇒ không cần kiểm tra",
+        "Dữ liệu thiếu ⇒ không cần kiểm tra"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.5 Example 2.23; dòng 94–108 bản đọc ngày 22/12/2026\nhttps://openstax.org/books/contemporary-mathematics/pages/2-5-equivalent-statements#:~:text=Example%202.23"
+    },
+    {
+      "topic_tag": "25/12 · Thi thử · Đánh giá",
+      "question": "Tập test đã được dùng nhiều lần để chọn siêu tham số. Cách đánh giá cuối đáng tin cậy hơn là gì?",
+      "hint": "",
+      "answer": "Dùng validation để tinh chỉnh và một tập test độc lập chưa dùng. Nếu tập test cũ đã ảnh hưởng việc chọn mô hình, cần tập đánh giá mới.",
+      "code_snippet": "",
+      "options": [
+        "Tiếp tục tối ưu nhiều lần trên test cũ",
+        "Chỉ đánh giá trên tập train",
+        "Lấy điểm cao nhất trên test cũ",
+        "Dùng test mới chưa tham gia tinh chỉnh"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Datasets: Dividing the original dataset (Ctrl+F: test set)\nhttps://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets"
+    },
+    {
+      "topic_tag": "25/12 · Thi thử · Sản phẩm",
+      "question": "Sai sót báo nhầm đơn bình thường gây mất khách nhiều hơn bỏ sót. Nên kiểm soát chỉ số nào để dự đoán dương đáng tin hơn?",
+      "hint": "",
+      "answer": "Precision phản ánh số dự đoán dương đúng trong tổng dự đoán dương. Nếu FP tốn kém, cũng theo dõi FPR và cân bằng Recall theo tác động kinh doanh.",
+      "code_snippet": "",
+      "options": [
+        "Precision",
+        "Recall",
+        "Số mẫu train",
+        "Số vòng lặp"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Guidance; dòng 100–106 bản đọc ngày 22/12/2026\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=Metric%20%20%20Guidance"
+    },
+    {
+      "topic_tag": "25/12 · Thi thử · Tình huống",
+      "question": "AI nhận diện ảnh lỗi giảm chất lượng ở cửa hàng mới. Kế hoạch nào tốt nhất?",
+      "hint": "",
+      "answer": "Kiểm tra dữ liệu mới, pipeline và nhãn, phân tích sai theo từng nhóm; sửa có mục tiêu, đánh giá trên tập độc lập đại diện môi trường mới rồi theo dõi.",
+      "code_snippet": "",
+      "options": [
+        "Đổi mô hình → bỏ đánh giá",
+        "Bỏ qua → dùng điểm train",
+        "Kiểm tra → xử lý → đo lại",
+        "Chỉnh ngẫu nhiên → triển khai"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Datasets: Dividing the original dataset; tình huống hiệu năng thực tế kém, dòng 125–128 bản đọc 22/12/2026\nhttps://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets#:~:text=Determine%20how%20the%20original%20dataset"
+    }
+  ]
+}

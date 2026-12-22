@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useState } from "react";
+import { SPRINT_CATEGORY } from "./VinuniSprint";
 import type { QuestionItem, StudyAnswerResponse } from "../types";
 
 interface StudyCardProps {
@@ -28,7 +29,11 @@ export const StudyCard: React.FC<StudyCardProps> = ({
   onChoose,
   onRate,
   onNext,
-}) => (
+}) => {
+  const [hintFor, setHintFor] = useState<number | null>(null);
+  const sprint = question.category === SPRINT_CATEGORY;
+  const [sourceLabel, sourceUrl] = (question.source_excerpt || "").split("\n");
+  return (
   <div className="bg-surface-lowest dark:bg-slate-800 rounded-[2rem] p-6 md:p-8 craft-shadow space-y-6">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <div className="flex items-center gap-2">
@@ -54,7 +59,10 @@ export const StudyCard: React.FC<StudyCardProps> = ({
       </pre>
     )}
 
-    {question.hint && (
+    {question.hint && sprint && !showAnswer && hintFor !== question.id && (
+      <button type="button" onClick={() => setHintFor(question.id)} className="text-sm font-bold text-primary underline">Hiện gợi ý</button>
+    )}
+    {question.hint && (!sprint || hintFor === question.id) && (
       <div className="bg-surface-low dark:bg-slate-900/60 rounded-xl p-4 flex items-start gap-3">
         <span className="material-symbols-outlined text-primary text-lg mt-0.5">
           lightbulb
@@ -124,6 +132,17 @@ export const StudyCard: React.FC<StudyCardProps> = ({
           <p className="text-sm md:text-base text-on-surface dark:text-slate-100 leading-relaxed">
             {question.answer}
           </p>
+          {sprint && selectedOpt !== null && lastResult && (
+            <p className="text-sm">Bạn chọn: <strong>{question.options[selectedOpt]}</strong> · Đáp án: <strong>{question.options[question.correct_index]}</strong></p>
+          )}
+          {sprint && sourceLabel && (
+            <div className="text-xs text-on-surface-variant dark:text-slate-300 border-t border-slate-400/20 pt-2">
+              <p>{sourceLabel}</p>
+              {sourceUrl && /^https:\/\/(developers\.google\.com|docs\.python\.org|openstax\.org)\//.test(sourceUrl) && (
+                <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="text-primary dark:text-indigo-300 font-bold underline">Mở đúng mục tài liệu</a>
+              )}
+            </div>
+          )}
         </div>
 
         {lastResult === null ? (
@@ -176,3 +195,4 @@ export const StudyCard: React.FC<StudyCardProps> = ({
     </p>
   </div>
 );
+};

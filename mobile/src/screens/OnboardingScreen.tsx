@@ -150,7 +150,7 @@ export const OnboardingScreen: React.FC<{
           <>
             <Text style={[styles.heading, { color: palette.onSurface }]}>Chào {user.username}! Bạn muốn học gì?</Text>
             <Text style={[styles.sub, { color: palette.onSurfaceVariant }]}>
-              Chọn một hoặc nhiều chủ đề. Mỗi chủ đề là một gói 12 câu hỏi được thêm vào Vault để học ngay.
+              Chọn một hoặc nhiều chủ đề. Các gói có số câu riêng và sẽ được thêm vào Vault để học ngay.
             </Text>
             {user.is_guest && onSignIn ? (
               <TouchableOpacity
@@ -174,7 +174,7 @@ export const OnboardingScreen: React.FC<{
                 Thư viện câu hỏi.
               </Text>
             ) : null}
-            {packs?.map((pack) => {
+            {packs?.slice().sort((a, b) => Number(b.id === "vinuni-ai-sprint") - Number(a.id === "vinuni-ai-sprint")).map((pack) => {
               const on = selected.includes(pack.id);
               return (
                 <TouchableOpacity
@@ -186,7 +186,7 @@ export const OnboardingScreen: React.FC<{
                   style={choiceStyle(on)}
                 >
                   <View style={{ flex: 1 }}>
-                    <Text style={[styles.choiceTitle, { color: palette.onSurface }]}>{pack.title}</Text>
+                    <Text style={[styles.choiceTitle, { color: palette.onSurface }]}>{pack.title} · {pack.question_count} câu</Text>
                     <Text style={{ color: palette.onSurfaceVariant, fontSize: 12, marginTop: 2 }}>{pack.description}</Text>
                   </View>
                   <Ionicons

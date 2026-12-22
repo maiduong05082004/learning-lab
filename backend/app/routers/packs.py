@@ -25,8 +25,13 @@ def owned_questions(db: sqlite3.Connection, user_id: int) -> set[str]:
     return {row["question"] for row in rows}
 
 
-def summarize(pack: ContentPack, owned: set[str]) -> dict[str, Any]:
-    return {
+def reviewed_questions(db: sqlite3.Connection, user_id: int) -> set[str]:
+    rows = db.execute("SELECT question FROM questions WHERE user_id = ? AND times_reviewed > 0", (user_id,)).fetchall()
+    return {row["question"] for row in rows}
+
+
+def summarize(pack: ContentPack, owned: set[str], reviewed: set[str] | None = None) -> dict[str, Any]:
+    result = {
         "id": pack.id,
         "title": pack.title,
         "description": pack.description,
@@ -34,6 +39,19 @@ def summarize(pack: ContentPack, owned: set[str]) -> dict[str, Any]:
         "question_count": len(pack.questions),
         "installed_count": sum(1 for q in pack.questions if q.question in owned),
     }
+    if pack.study_plan:
+        reviewed = reviewed or set()
+        result["study_plan"] = [
+            {
+                **day.model_dump(),
+                "question_count": sum(q.topic_tag.startswith(day.day + " · ") for q in pack.questions),
+                "reviewed_count": sum(q.topic_tag.startswith(day.day + " · ") and q.question in reviewed for q in pack.questions),
+            }
+            for day in pack.study_plan
+        ]
+    if pack.references:
+        result["references"] = [ref.model_dump() for ref in pack.references]
+    return result
 
 
 @router.get("")
@@ -43,7 +61,8 @@ def list_packs(
 ) -> dict[str, Any]:
     """All built-in packs with how many of each pack's cards the user already has."""
     owned = owned_questions(db, user["id"])
-    return {"items": [summarize(pack, owned) for pack in PACKS.values()]}
+    reviewed = reviewed_questions(db, user["id"])
+    return {"items": [summarize(pack, owned, reviewed) for pack in PACKS.values()]}
 
 
 @router.post("/{pack_id}/install")
@@ -71,4 +90,4 @@ def install_pack(
         added += 1
 
     unlocked = evaluate_and_unlock_badges(db, user["id"]) if added else []
-    return {"pack": summarize(pack, owned), "added": added, "unlocked_badges": unlocked}
+    return {"pack": summarize(pack, owned, reviewed_questions(db, user["id"])), "added": added, "unlocked_badges": unlocked}

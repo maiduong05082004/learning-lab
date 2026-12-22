@@ -5,9 +5,11 @@ import { StudyCard } from "../components/StudyCard";
 import { createGradeLock } from "../learn/gradeLock";
 import { goalProgress, summarizeSession, type GoalProgress, type SessionAnswer } from "../learn/sessionSummary";
 import { RATING_KEYS, claimShortcutKey, isFlipKey, isNextKey, optionIndexForKey } from "../learn/shortcuts";
+import { SPRINT_CATEGORY, VinuniSprint, type SprintDay } from "../components/VinuniSprint";
 import type { QuestionItem, StudyAnswerResponse } from "../types";
 
 interface LearnPageProps {
+  initialCategory?: string;
   onStudyProgress: () => void;
   onGoAnalyze: () => void;
   /** Opens Profile → Thư viện câu hỏi; the empty Learn screen offers it before the AI analyzer. */
@@ -16,6 +18,7 @@ interface LearnPageProps {
 
 const CATEGORIES = [
   "All",
+  "AI Thực chiến",
   "SOLID Principles",
   "PHP Basics",
   "Laravel Advanced",
@@ -26,10 +29,13 @@ const CATEGORIES = [
   "Custom Notes",
 ];
 
-export const LearnPage: React.FC<LearnPageProps> = ({ onStudyProgress, onGoAnalyze, onOpenLibrary }) => {
+export const LearnPage: React.FC<LearnPageProps> = ({ initialCategory = "All", onStudyProgress, onGoAnalyze, onOpenLibrary }) => {
   const [studyMode, setStudyMode] = useState<"flashcard" | "quiz">("flashcard");
-  const [queueFilter, setQueueFilter] = useState<"due" | "all">("due");
-  const [category, setCategory] = useState<string>("All");
+  const [queueFilter, setQueueFilter] = useState<"due" | "all">(initialCategory === SPRINT_CATEGORY ? "all" : "due");
+  const [category, setCategory] = useState<string>(initialCategory);
+  const [sprintDay, setSprintDay] = useState<SprintDay>("22/12");
+  const selectCategory = (cat: string) => { setCategory(cat); if (cat === SPRINT_CATEGORY) setQueueFilter("all"); };
+  const selectSprintDay = (day: SprintDay) => { setSprintDay(day); setQueueFilter("all"); setStudyMode(day === "25/12" ? "quiz" : "flashcard"); };
   const [queue, setQueue] = useState<QuestionItem[]>([]);
   const [dueCount, setDueCount] = useState<number>(0);
   const [isFallback, setIsFallback] = useState<boolean>(false);
@@ -60,7 +66,7 @@ export const LearnPage: React.FC<LearnPageProps> = ({ onStudyProgress, onGoAnaly
     setSubmitError(null);
     setCanSkipCard(false);
     try {
-      const res = await api.getStudyQueue({ mode: queueFilter, category, limit: 10 });
+      const res = await api.getStudyQueue({ mode: queueFilter, category, limit: 10, topic_prefix: category === SPRINT_CATEGORY ? sprintDay + " · " : undefined });
       if (round !== roundRef.current) return;
       setQueue(res.items);
       setDueCount(res.due_count);
@@ -76,7 +82,7 @@ export const LearnPage: React.FC<LearnPageProps> = ({ onStudyProgress, onGoAnaly
     } finally {
       if (round === roundRef.current) setLoading(false);
     }
-  }, [queueFilter, category, gradeLock]);
+  }, [queueFilter, category, sprintDay, gradeLock]);
 
   useEffect(() => {
     void loadQueue();
@@ -267,7 +273,7 @@ export const LearnPage: React.FC<LearnPageProps> = ({ onStudyProgress, onGoAnaly
           <button
             key={cat}
             type="button"
-            onClick={() => setCategory(cat)}
+            onClick={() => selectCategory(cat)}
             className={`shrink-0 px-4 py-2 rounded-full text-xs font-bold transition-all ${
               category === cat
                 ? "bg-primary text-white"
@@ -278,6 +284,8 @@ export const LearnPage: React.FC<LearnPageProps> = ({ onStudyProgress, onGoAnaly
           </button>
         ))}
       </section>
+
+      {category === SPRINT_CATEGORY && <VinuniSprint day={sprintDay} onSelect={selectSprintDay} />}
 
       {/* Main Card Area */}
       {loading ? (

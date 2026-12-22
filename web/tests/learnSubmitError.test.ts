@@ -150,6 +150,7 @@ function loadLearnPage(mockApi: Record<string, unknown>) {
     "../components/StudyCard": { StudyCard },
     "../components/SessionSummary": { SessionSummary },
     "../learn/gradeLock": { createGradeLock },
+    "../components/VinuniSprint": { SPRINT_CATEGORY: "AI Thực chiến", VinuniSprint: Symbol("VinuniSprint") },
     "../learn/sessionSummary": sessionSummary,
     "../learn/shortcuts": shortcuts,
   };

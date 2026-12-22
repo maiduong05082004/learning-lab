@@ -69,13 +69,14 @@ def test_packs_load_in_learning_order_with_learn_categories():
     assert list(PACKS) == [
         "php-basics", "oop", "solid", "laravel", "sql", "design-patterns",
         "algorithms-1", "algorithms-2", "algorithms-3", "nextjs",  # P15
+        "vinuni-ai-sprint",
     ]
     screens = {path: learn_categories(path) for path in LEARN_SCREENS}
     assert screens[LEARN_SCREENS[0]] == screens[LEARN_SCREENS[1]]
     for pack in PACKS.values():
         # A pack whose category has no chip could only be studied under "Tất cả chủ đề".
         assert pack.category in screens[LEARN_SCREENS[0]], pack.id
-        assert 10 <= len(pack.questions) <= 30, pack.id
+        assert 10 <= len(pack.questions) <= (40 if pack.id == "vinuni-ai-sprint" else 30), pack.id
 
 
 def test_the_algorithms_path_goes_from_basic_to_advanced():
@@ -278,3 +279,63 @@ def test_two_installs_at_once_do_not_duplicate_cards(env, monkeypatch: pytest.Mo
     assert sorted(results) == [0, 12]
     texts = vault_questions(db_file, user_id)
     assert len(texts) == len(set(texts))
+
+
+def test_vinuni_sprint_content_and_python_outputs():
+    import contextlib
+    import io
+
+    pack = PACKS["vinuni-ai-sprint"]
+    assert len(pack.questions) == 40
+    assert [day.day for day in pack.study_plan] == ["22/12", "23/12", "24/12", "25/12"]
+    assert all(sum(q.topic_tag.startswith(day.day + " · ") for q in pack.questions) == 10 for day in pack.study_plan)
+    assert pack.references and "VinUni" in pack.references[0].title
+    assert Counter(q.correct_index for q in pack.questions) == {0: 10, 1: 10, 2: 10, 3: 10}
+    snippets = 0
+    for q in pack.questions:
+        assert q.source_excerpt.startswith("Bài tự soạn · ")
+        assert "\nhttps://" in q.source_excerpt
+        if q.topic_tag.startswith("25/12"):
+            assert q.hint == ""
+        if q.code_snippet:
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                exec(q.code_snippet, {})
+            assert out.getvalue().strip() == q.options[q.correct_index], q.question
+            snippets += 1
+    assert snippets >= 10
+
+
+def test_vinuni_install_day_filter_sources_and_reviewed_progress(env):
+    client, db_file = env
+    headers = auth(register(client, "sprint@example.com"))
+    initial = packs_by_id(client, headers["Authorization"].split()[1])["vinuni-ai-sprint"]
+    assert initial["installed_count"] == 0
+    assert [day["reviewed_count"] for day in initial["study_plan"]] == [0, 0, 0, 0]
+    res = client.post("/api/packs/vinuni-ai-sprint/install", headers=headers)
+    assert res.status_code == 200 and res.json()["added"] == 40
+    assert client.post("/api/packs/vinuni-ai-sprint/install", headers=headers).json()["added"] == 0
+    for day in (22, 23, 24, 25):
+        query = {"mode": "all", "category": "AI Thực chiến", "topic_prefix": f"{day}/12 · "}
+        cards = client.get("/api/study/queue", headers=headers, params=query).json()["items"]
+        assert len(cards) == 10
+        assert all(q["topic_tag"].startswith(f"{day}/12 · ") and q["source_excerpt"] for q in cards)
+        if day == 22:
+            card = cards[0]
+            assert client.post("/api/study/answer", headers=headers, json={
+                "question_id": card["id"], "quality": 5, "selected_option_index": card["correct_index"], "mode": "quiz"
+            }).json()["is_correct"] is True
+    # Literal prefix: SQL LIKE wildcards in client input must not broaden the selection.
+    assert client.get("/api/study/queue", headers=headers, params={"mode": "all", "topic_prefix": "%"}).json()["items"] == []
+    # A due queue that falls back to free practice must retain both the category and the date.
+    with sqlite3.connect(db_file) as conn:
+        conn.execute("UPDATE questions SET next_review_at = '2099-01-01T00:00:00+00:00'")
+    fallback = client.get("/api/study/queue", headers=headers, params={
+        "mode": "due", "category": "AI Thực chiến", "topic_prefix": "23/12 · "
+    }).json()
+    assert fallback["is_fallback_practice"] is True
+    assert len(fallback["items"]) == 10 and all(q["topic_tag"].startswith("23/12 · ") for q in fallback["items"])
+    after = client.get("/api/packs", headers=headers).json()["items"][-1]
+    assert [day["reviewed_count"] for day in after["study_plan"]] == [1, 0, 0, 0]
+    other = packs_by_id(client, register(client, "second-sprint@example.com"))["vinuni-ai-sprint"]
+    assert other["installed_count"] == 0 and all(day["reviewed_count"] == 0 for day in other["study_plan"])
