@@ -4,6 +4,7 @@ import type { ContentPack } from "../types";
 import { BackHeader } from "./VaultAndHistoryViews";
 
 const PACK_ICONS: Record<string, string> = {
+  "vinuni-ai-sprint": "school",
   "php-basics": "code",
   oop: "category",
   solid: "architecture",
@@ -20,7 +21,7 @@ interface Notice {
 export const LibraryPage: React.FC<{
   onBack: () => void;
   onVaultChanged: () => void;
-  onGoLearn: () => void;
+  onGoLearn: (category: string) => void;
 }> = ({ onBack, onVaultChanged, onGoLearn }) => {
   const [packs, setPacks] = useState<ContentPack[] | null>(null);
   const [loadError, setLoadError] = useState("");
@@ -88,7 +89,7 @@ export const LibraryPage: React.FC<{
       )}
 
       <div className="grid gap-4 md:grid-cols-2">
-        {packs?.map((pack) => {
+        {packs?.slice().sort((a, b) => Number(b.id === "vinuni-ai-sprint") - Number(a.id === "vinuni-ai-sprint")).map((pack) => {
           const missing = pack.question_count - pack.installed_count;
           const complete = missing <= 0;
           const percent = Math.round((pack.installed_count / pack.question_count) * 100);
@@ -96,7 +97,7 @@ export const LibraryPage: React.FC<{
           return (
             <article
               key={pack.id}
-              className="bg-surface-low dark:bg-slate-800 rounded-3xl p-5 flex flex-col gap-4"
+              className={`bg-surface-low dark:bg-slate-800 rounded-3xl p-5 flex flex-col gap-4 ${pack.id === "vinuni-ai-sprint" ? "md:col-span-2" : ""}`}
               data-pack={pack.id}
             >
               <div className="flex items-start gap-4">
@@ -122,12 +123,34 @@ export const LibraryPage: React.FC<{
                 </div>
               </div>
 
+              {!!pack.study_plan?.length && (
+                <div className="space-y-2">
+                  <p className="text-xs font-bold text-on-surface-variant dark:text-slate-300">Tiến độ đã học (không phải điểm thi)</p>
+                  {pack.study_plan.map((day) => (
+                    <div key={day.day} className="flex items-center justify-between gap-2 text-sm">
+                      <span>{day.day} · {day.name}</span>
+                      <span className="font-bold shrink-0">{day.reviewed_count}/{day.question_count}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {!!pack.references?.length && (
+                <details className="text-sm">
+                  <summary className="font-bold cursor-pointer">Nguồn và phạm vi ôn tập</summary>
+                  <div className="space-y-3 mt-2">
+                    {pack.references.map((ref) => (
+                      <div key={ref.url}>
+                        <a className="text-primary dark:text-indigo-300 underline font-bold" href={ref.url} target="_blank" rel="noopener noreferrer">{ref.title}</a>
+                        <p className="text-xs mt-1">{ref.note}</p>
+                      </div>
+                    ))}
+                  </div>
+                </details>
+              )}
+
               {notice?.packId === pack.id && (
                 <div className="flex items-center justify-between gap-3 rounded-2xl bg-secondary-container/60 text-on-secondary-container px-4 py-3 text-sm font-semibold">
                   <span>{notice.text}</span>
-                  <button type="button" onClick={onGoLearn} className="font-extrabold underline shrink-0">
-                    Học ngay
-                  </button>
                 </div>
               )}
               {installError?.packId === pack.id && (
@@ -136,18 +159,14 @@ export const LibraryPage: React.FC<{
 
               <button
                 type="button"
-                onClick={() => void install(pack)}
-                disabled={complete || installing !== null}
-                className={`mt-auto w-full py-3 rounded-full text-sm font-extrabold transition-all ${
-                  complete
-                    ? "bg-surface-container dark:bg-slate-700 text-on-surface-variant dark:text-slate-300"
-                    : "hero-gradient text-white shadow-md shadow-primary/20 active:scale-[0.98]"
-                } disabled:cursor-not-allowed ${!complete && installing !== null ? "opacity-60" : ""}`}
+                onClick={() => complete ? onGoLearn(pack.category) : void install(pack)}
+                disabled={installing !== null}
+                className={`mt-auto w-full py-3 rounded-full text-sm font-extrabold transition-all hero-gradient text-white shadow-md shadow-primary/20 active:scale-[0.98] disabled:cursor-not-allowed ${installing !== null ? "opacity-60" : ""}`}
               >
                 {busy
                   ? "Đang thêm..."
                   : complete
-                    ? "Đã có đủ trong Vault"
+                    ? "Học ngay · đủ câu hỏi"
                     : pack.installed_count > 0
                       ? `Thêm ${missing} câu còn thiếu`
                       : `Thêm ${pack.question_count} câu vào Vault`}

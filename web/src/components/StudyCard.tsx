@@ -1,10 +1,12 @@
-import React from "react";
+import React, { useState } from "react";
+import { SPRINT_CATEGORY } from "./VinuniSprint";
 import type { QuestionItem, StudyAnswerResponse } from "../types";
 
 interface StudyCardProps {
   question: QuestionItem;
   studyMode: "flashcard" | "quiz";
   showAnswer: boolean;
+  deferFeedback?: boolean;
   selectedOpt: number | null;
   lastResult: StudyAnswerResponse | null;
   submitting: boolean;
@@ -20,6 +22,7 @@ export const StudyCard: React.FC<StudyCardProps> = ({
   question,
   studyMode,
   showAnswer,
+  deferFeedback = false,
   selectedOpt,
   lastResult,
   submitting,
@@ -28,7 +31,11 @@ export const StudyCard: React.FC<StudyCardProps> = ({
   onChoose,
   onRate,
   onNext,
-}) => (
+}) => {
+  const [hintFor, setHintFor] = useState<number | null>(null);
+  const sprint = question.category === SPRINT_CATEGORY;
+  const [sourceLabel, sourceUrl] = (question.source_excerpt || "").split("\n");
+  return (
   <div className="bg-surface-lowest dark:bg-slate-800 rounded-[2rem] p-6 md:p-8 craft-shadow space-y-6">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <div className="flex items-center gap-2">
@@ -54,7 +61,10 @@ export const StudyCard: React.FC<StudyCardProps> = ({
       </pre>
     )}
 
-    {question.hint && (
+    {question.hint && sprint && !showAnswer && hintFor !== question.id && (
+      <button type="button" onClick={() => setHintFor(question.id)} className="text-sm font-bold text-primary underline">Hiện gợi ý</button>
+    )}
+    {question.hint && (!sprint || hintFor === question.id) && (
       <div className="bg-surface-low dark:bg-slate-900/60 rounded-xl p-4 flex items-start gap-3">
         <span className="material-symbols-outlined text-primary text-lg mt-0.5">
           lightbulb
@@ -74,7 +84,9 @@ export const StudyCard: React.FC<StudyCardProps> = ({
           const isChosen = selectedOpt === idx;
           let btnStyle =
             "bg-surface-low dark:bg-slate-900/60 text-on-surface dark:text-slate-100 hover:bg-surface-container";
-          if (answered) {
+          if (answered && deferFeedback && isChosen) {
+            btnStyle = "bg-secondary-container text-on-secondary-container";
+          } else if (answered && !deferFeedback) {
             if (isCorrectOpt) {
               btnStyle = "bg-emerald-100 dark:bg-emerald-900/40 text-emerald-900 dark:text-emerald-200";
             } else if (isChosen) {
@@ -108,7 +120,8 @@ export const StudyCard: React.FC<StudyCardProps> = ({
     ) : null}
 
     {/* Answer & SM-2 Rating Controls */}
-    {showAnswer && (
+    {deferFeedback && lastResult && <button type="button" onClick={onNext} className="w-full py-4 rounded-full hero-gradient text-white font-bold">{isLast ? "Nộp đề và xem kết quả" : "Đã lưu · Câu tiếp theo"}</button>}
+    {showAnswer && !deferFeedback && (
       <div className="space-y-4 pt-2">
         <div className="bg-surface-container/60 dark:bg-slate-900 rounded-2xl p-5 space-y-2">
           <div className="flex items-center justify-between">
@@ -124,6 +137,17 @@ export const StudyCard: React.FC<StudyCardProps> = ({
           <p className="text-sm md:text-base text-on-surface dark:text-slate-100 leading-relaxed">
             {question.answer}
           </p>
+          {sprint && selectedOpt !== null && lastResult && (
+            <p className="text-sm">Bạn chọn: <strong>{question.options[selectedOpt]}</strong> · Đáp án: <strong>{question.options[question.correct_index]}</strong></p>
+          )}
+          {sprint && sourceLabel && (
+            <div className="text-xs text-on-surface-variant dark:text-slate-300 border-t border-slate-400/20 pt-2">
+              <p>{sourceLabel}</p>
+              {sourceUrl && /^https:\/\/(developers\.google\.com|docs\.python\.org|openstax\.org)\//.test(sourceUrl) && (
+                <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="text-primary dark:text-indigo-300 font-bold underline">Mở đúng mục tài liệu</a>
+              )}
+            </div>
+          )}
         </div>
 
         {lastResult === null ? (
@@ -176,3 +200,4 @@ export const StudyCard: React.FC<StudyCardProps> = ({
     </p>
   </div>
 );
+};

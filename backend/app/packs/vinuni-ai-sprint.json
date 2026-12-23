@@ -1,0 +1,3487 @@
+{
+  "id": "vinuni-ai-sprint",
+  "title": "VinUni AI Thực chiến • Ôn cấp tốc 22–26/12",
+  "description": "200 câu tự soạn: AI 40, Python/dữ liệu 40, toán 30, logic 30, tình huống 20, đề thử 40. Lịch 22–25/12: 50–50–60–40 câu. Mục tiêu luyện ≥80%, không phải điểm chuẩn VinUni. 26/12 ôn lỗi nhẹ.",
+  "category": "AI Thực chiến",
+  "order": 24,
+  "study_plan": [
+    {
+      "day": "22/12",
+      "name": "AI & Python nền tảng",
+      "goal": "50 câu (5 phiên ×10): feature/label, phân loại/hồi quy, ma trận nhầm lẫn, chia tập; Python list/dict/range. TP/FP/FN/TN; Precision=TP/(TP+FP), Recall=TP/(TP+FN), F1=2PR/(P+R).",
+      "minutes": 150
+    },
+    {
+      "day": "23/12",
+      "name": "Python, dữ liệu & toán",
+      "goal": "50 câu (5 phiên ×10): hàm, vòng lặp, lọc dữ liệu; mean=tổng/n, median=giữa sau sắp xếp; P(A∪B)=P(A)+P(B)−P(A∩B). Không hoàn lại: cập nhật mẫu số.",
+      "minutes": 150
+    },
+    {
+      "day": "24/12",
+      "name": "Logic & tình huống",
+      "goal": "60 câu (6 phiên ×10): P⇒Q chỉ sai khi P đúng Q sai; De Morgan; suy luận; kiểm tra rò rỉ, drift, công bằng, KPI. Với tình huống: kiểm tra → xử lý → đo lại.",
+      "minutes": 180
+    },
+    {
+      "day": "25/12",
+      "name": "Đề thử 40 câu",
+      "goal": "Luyện 40 câu trong 90 phút tự đặt, sau đó chữa lỗi. Mục tiêu ít nhất 32/40; không phải ngưỡng chính thức. Ôn lại các nhóm sai nhiều.",
+      "minutes": 150
+    }
+  ],
+  "references": [
+    {
+      "title": "VinUni — thông tin tuyển sinh chính thức",
+      "note": "Mục III.2 Vòng 2, dòng 143–145 của bản đọc 22/12/2026. Phạm vi gồm logic, lập trình/dữ liệu cơ bản và tình huống. Chưa có điểm đạt, số câu hay thời lượng chính thức của Khóa VI trong phần công bố này.",
+      "url": "https://vinuni.edu.vn/vi/thong-tin-tuyen-sinh-chuong-trinh-dao-tao-nhan-tai-ai-thuc-chien-khoa-co-ban/#:~:text=V%C3%B2ng%202"
+    },
+    {
+      "title": "Google Machine Learning Crash Course",
+      "note": "Tài liệu kiến thức chính thức của Google: các mục Accuracy, Recall, Precision, F1. Bài tập trong gói này được tự soạn.",
+      "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+    },
+    {
+      "title": "Python Tutorial",
+      "note": "Tài liệu Python chính thức: §4.1 if, §4.2 for, §4.8 hàm; §5.1 Lists và §5.5 Dictionaries (liên kết cụ thể trong từng câu).",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html"
+    },
+    {
+      "title": "OpenStax Statistics",
+      "note": "§3.3: luật nhân, luật cộng, ví dụ không hoàn lại. Xem dòng 25–46 trong bản đọc 22/12/2026.",
+      "url": "https://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability"
+    },
+    {
+      "title": "OpenStax Contemporary Mathematics",
+      "note": "§2.5, Example 2.23 và Your Turn 2.23: đảo, phủ định, phản đảo; dòng 94–128 bản đọc 22/12/2026.",
+      "url": "https://openstax.org/books/contemporary-mathematics/pages/2-5-equivalent-statements"
+    },
+    {
+      "title": "AI-TEST — đề ôn cộng đồng",
+      "note": "Trang luyện thử do cộng đồng cung cấp, không phải đề chính thức. Chưa xác minh được từng câu trong phiên kiểm tra này.",
+      "url": "https://hungbil.github.io/AI-TEST/"
+    },
+    {
+      "title": "VinUni AI Thực chiến — bản ôn cộng đồng",
+      "note": "Nguồn được nhắc trong tài liệu người học cung cấp; chưa xác minh được bản gốc câu hỏi hay cấu trúc chính thức của Khóa VI. Không coi đây là đề thật.",
+      "url": "https://github.com/LysLama/vinuni-ai-thuc-chien/blob/main/docs/DE_THI_MAU_THUC_TE_CHIA_SE.md"
+    },
+    {
+      "title": "Khóa V — mô tả do cộng đồng đăng lại",
+      "note": "Thông tin tham khảo từ tài liệu người học cung cấp: 90 phút, thang 100, nhóm toán/định lượng, lập trình/dữ liệu, AI/sản phẩm, logic/đạo đức. Chưa xác minh từ thông báo gốc; không áp dụng mặc định cho Khóa VI.",
+      "url": "https://github.com/LysLama/vinuni-ai-thuc-chien"
+    },
+    {
+      "title": "Studocu — đề mô phỏng nâng cao",
+      "note": "Nguồn cộng đồng được nhắc trong tài liệu người học; không xác minh được đây là đề thật. PCA, Spark, QLoRA, RAG là phần tham khảo nâng cao, ưu tiên sau nội dung cốt lõi.",
+      "url": "https://www.studocu.vn/vn/document/dai-hoc-nguyen-tat-thanh/tri-tue-nhan-tao/vin-uni-ai-thuc-chien-bo-de-thi-danh-gia-nang-luc-sfia-l3-l4/175854582"
+    },
+    {
+      "title": "Nguồn bổ sung chính thống",
+      "note": "Google Intro to ML/MLCC (các mục loại ML, ngưỡng, tiền xử lý, giám sát), OpenStax Statistics Ch.2 và Contemporary Mathematics Ch.2. Liên kết chính xác theo từng câu, không sao chép đề thi.",
+      "url": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml"
+    }
+  ],
+  "questions": [
+    {
+      "topic_tag": "22/12 · Phân loại",
+      "question": "BeeStyle phát hiện đơn gian lận (lớp dương). AI báo “gian lận” và đơn thực sự gian lận. Đây là trường hợp nào?",
+      "hint": "So sánh dự đoán với nhãn thật.",
+      "answer": "TP (True Positive): dự đoán dương và nhãn thật cũng dương. FP là báo nhầm, FN là bỏ sót, TN là xác định đúng đơn bình thường.",
+      "code_snippet": "",
+      "options": [
+        "FP (báo nhầm)",
+        "TP (bắt đúng)",
+        "FN (bỏ sót)",
+        "TN (đúng âm)"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Accuracy, recall, precision and related metrics; Accuracy, Recall, Precision (Ctrl+F)\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Ma trận nhầm lẫn",
+      "question": "AI đánh dấu một đơn bình thường là gian lận. Tình huống này thuộc loại nào?",
+      "hint": "Lớp dương là đơn gian lận.",
+      "answer": "FP (False Positive), vì AI dự đoán dương trong khi nhãn thật là âm. FN là trường hợp ngược lại: đơn gian lận bị bỏ qua.",
+      "code_snippet": "",
+      "options": [
+        "TP (bắt đúng)",
+        "TN (đúng âm)",
+        "FN (bỏ sót)",
+        "FP (báo nhầm)"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Accuracy, recall, precision and related metrics; Accuracy, Recall, Precision (Ctrl+F)\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Precision & Recall",
+      "question": "Có 10 đơn thật sự gian lận, AI báo 8 đơn, trong đó 6 đơn thực sự gian lận. Precision và Recall lần lượt là bao nhiêu?",
+      "hint": "Cùng tử số: số bắt đúng; tìm hai mẫu số khác nhau.",
+      "answer": "TP=6, FP=2, FN=4. Precision=6/8=75%; Recall=6/10=60%. Nhớ Precision nhìn vào các đơn AI báo, Recall nhìn vào tất cả đơn thật sự gian lận.",
+      "code_snippet": "",
+      "options": [
+        "75%; 60%",
+        "60%; 75%",
+        "60%; 80%",
+        "80%; 60%"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Precision (Ctrl+F: Precision is the proportion)\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=Precision%20is%20the%20proportion",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Recall",
+      "question": "Có 20 ảnh lỗi; hệ thống bắt được 15 ảnh lỗi. Recall là bao nhiêu?",
+      "hint": "Mẫu số là toàn bộ ảnh thật sự lỗi.",
+      "answer": "Recall=TP/(TP+FN)=15/20=0,75. FN=5 ảnh lỗi bị bỏ sót.",
+      "code_snippet": "",
+      "options": [
+        "25%",
+        "80%",
+        "75%",
+        "15%"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Recall (Ctrl+F: Recall, or true positive rate)\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=Recall%2C%20or%20true%20positive%20rate",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Precision",
+      "question": "AI gắn cờ 12 tin nhắn, 9 tin là spam thật. Precision là bao nhiêu?",
+      "hint": "Mẫu số là toàn bộ tin được AI gắn cờ.",
+      "answer": "Precision=9/(9+3)=9/12=75%. Ba tin không phải spam là FP.",
+      "code_snippet": "",
+      "options": [
+        "90%",
+        "25%",
+        "75%",
+        "33,3%"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Precision (Ctrl+F: Precision is the proportion)\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=Precision%20is%20the%20proportion",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Accuracy",
+      "question": "TP=8, TN=18, FP=2, FN=2. Accuracy bằng bao nhiêu, làm tròn một chữ số thập phân?",
+      "hint": "Đếm cả dự đoán dương đúng và dự đoán âm đúng.",
+      "answer": "Accuracy=(TP+TN)/(TP+TN+FP+FN)=26/30≈86,7%.",
+      "code_snippet": "",
+      "options": [
+        "86,7%",
+        "80,0%",
+        "90,0%",
+        "73,3%"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Accuracy; dòng 47–56 bản đọc ngày 22/12/2026\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=Accuracy",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · F1",
+      "question": "Precision=0,8 và Recall=0,5. F1 gần bằng bao nhiêu?",
+      "hint": "F1 = 2 × P × R / (P + R).",
+      "answer": "F1=2×0,8×0,5/1,3≈0,615. F1 là trung bình điều hòa; không phải (P+R)/2.",
+      "code_snippet": "",
+      "options": [
+        "0,650",
+        "0,400",
+        "0,800",
+        "0,615"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — F1 score; dòng 107–114 bản đọc ngày 22/12/2026\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=F1%20score",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Mất cân bằng",
+      "question": "100 đơn gồm 99 đơn thường và 1 đơn gian lận. AI luôn dự đoán “thường”. Nhận xét đúng là gì?",
+      "hint": "Accuracy cao không đảm bảo bắt được đơn hiếm.",
+      "answer": "Accuracy=99%, Recall lớp gian lận=0% (TP=0, FN=1). Precision chưa xác định theo công thức vì không dự đoán dương nào. Đây là lý do cần nhìn nhiều chỉ số.",
+      "code_snippet": "",
+      "options": [
+        "Accuracy 0%, Recall 99%",
+        "Accuracy 99%, Recall 0%",
+        "Accuracy 99%, Recall 99%",
+        "Accuracy 100%, Recall 0%"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Accuracy; dòng 47–56 bản đọc ngày 22/12/2026\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=Accuracy",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Chọn metric",
+      "question": "Một hệ thống lọc thư: bỏ sót thư spam bị xem là lỗi nghiêm trọng hơn báo nhầm. Nên ưu tiên chỉ số nào?",
+      "hint": "Bỏ sót là FN; cần tăng tỷ lệ phát hiện dương thật.",
+      "answer": "Ưu tiên Recall, vì Recall đo mức độ phát hiện các trường hợp dương thật. Vẫn giám sát Precision để không gây quá nhiều FP.",
+      "code_snippet": "",
+      "options": [
+        "Recall",
+        "Precision",
+        "Tổng số mẫu",
+        "Thời gian chạy"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Guidance; dòng 100–106 bản đọc ngày 22/12/2026\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=Metric%20%20%20Guidance",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Chia dữ liệu",
+      "question": "Muốn đo khả năng dự đoán đơn hàng chưa từng thấy, tập nào nên giữ riêng để đánh giá cuối cùng?",
+      "hint": "Không dùng tập này để chọn mô hình hoặc tinh chỉnh tham số.",
+      "answer": "Tập test độc lập. Tập train để học, validation để chọn cấu hình, test để đánh giá cuối cùng. Nếu dùng test để tối ưu lặp lại thì kết quả có thể bị lạc quan.",
+      "code_snippet": "",
+      "options": [
+        "Tập train đã học",
+        "Tập train nhân đôi",
+        "Tập test độc lập",
+        "Toàn bộ tập đã trộn"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Datasets: Dividing the original dataset (Ctrl+F: test set)\nhttps://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "23/12 · If/else",
+      "question": "Đoạn Python sau in gì?",
+      "hint": "Nhánh if kiểm tra toán tử so sánh.",
+      "answer": "price=90 không đạt điều kiện >=100, nên chạy else và in normal. Python dùng dấu hai chấm và thụt lề thay cho ngoặc nhọn.",
+      "code_snippet": "price = 90\nif price >= 100:\n    print('vip')\nelse:\n    print('normal')",
+      "options": [
+        "vip",
+        "90",
+        "Lỗi cú pháp",
+        "normal"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.1 if Statements; dòng 5–22 bản đọc ngày 22/12/2026\nhttps://docs.python.org/3/tutorial/controlflow.html#if-statements",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "23/12 · List",
+      "question": "Giá trị của prices[1] là gì?",
+      "hint": "Chỉ số list bắt đầu từ 0.",
+      "answer": "prices[0]=100, prices[1]=200, prices[2]=300. Đây là truy cập phần tử thứ hai.",
+      "code_snippet": "prices = [100, 200, 300]\nprint(prices[1])",
+      "options": [
+        "100",
+        "200",
+        "300",
+        "1"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5.1 More on Lists; dòng 5–42 bản đọc ngày 22/12/2026\nhttps://docs.python.org/3/tutorial/datastructures.html#more-on-lists",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "23/12 · For",
+      "question": "Đoạn code sau in ra số nào?",
+      "hint": "Cộng từng phần tử vào biến total.",
+      "answer": "total bắt đầu 0, sau ba lượt là 2 rồi 7 rồi 10. Tương tự SUM trong SQL.",
+      "code_snippet": "total = 0\nfor x in [2, 5, 3]:\n    total += x\nprint(total)",
+      "options": [
+        "15",
+        "7",
+        "10",
+        "3"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.2 for Statements; dòng 25–35 bản đọc ngày 22/12/2026\nhttps://docs.python.org/3/tutorial/controlflow.html#for-statements",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "23/12 · Dictionary",
+      "question": "Đoạn chương trình sau in gì?",
+      "hint": "Dictionary truy cập giá trị bằng khóa, không phải vị trí.",
+      "answer": "order[\"price\"] lấy giá trị lưu ở khóa price, bằng 120. Dictionary gần giống associative array trong PHP.",
+      "code_snippet": "order = {\"price\": 120, \"status\": \"paid\"}\nprint(order[\"price\"])",
+      "options": [
+        "120",
+        "paid",
+        "price",
+        "2"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5.5 Dictionaries; dòng 359–362 và ví dụ tiếp theo\nhttps://docs.python.org/3/tutorial/datastructures.html#dictionaries",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "23/12 · Lọc dữ liệu",
+      "question": "Danh sách kết quả sau vòng lặp là gì?",
+      "hint": "Điều kiện lọc tương tự WHERE giá >= 100.",
+      "answer": "80 bị loại, 100 và 150 được giữ; append thêm giá trị vào cuối list.",
+      "code_snippet": "out = []\nfor price in [80, 100, 150]:\n    if price >= 100:\n        out.append(price)\nprint(out)",
+      "options": [
+        "[80, 100]",
+        "[100, 150]",
+        "[150]",
+        "[80, 100, 150]"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.2 for Statements; dòng 25–35 bản đọc ngày 22/12/2026\nhttps://docs.python.org/3/tutorial/controlflow.html#for-statements",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "23/12 · Dữ liệu thiếu",
+      "question": "Đoạn code bỏ các giá None rồi cộng. Kết quả là bao nhiêu?",
+      "hint": "None là giá trị thiếu, khác số 0.",
+      "answer": "None bị bỏ qua; 100 + 0 + 250 = 350. Kiểm tra is not None tránh loại nhầm 0 hợp lệ.",
+      "code_snippet": "total = 0\nfor p in [100, None, 0, 250]:\n    if p is not None:\n        total += p\nprint(total)",
+      "options": [
+        "250",
+        "100",
+        "0",
+        "350"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.1 if Statements; dòng 5–22 bản đọc ngày 22/12/2026\nhttps://docs.python.org/3/tutorial/controlflow.html#if-statements",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "23/12 · Lọc đơn hàng",
+      "question": "Tổng tiền từ những đơn đã thanh toán là bao nhiêu?",
+      "hint": "Chỉ cộng nếu status đúng với điều kiện if.",
+      "answer": "Chỉ đơn paid có giá 120 và 80 được cộng: 200. Đơn pending giá 300 bị bỏ qua. Tương tự WHERE status=paid và SUM(price).",
+      "code_snippet": "orders = [(\"paid\", 120), (\"pending\", 300), (\"paid\", 80)]\ntotal = 0\nfor status, price in orders:\n    if status == \"paid\":\n        total += price\nprint(total)",
+      "options": [
+        "500",
+        "300",
+        "200",
+        "120"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.1 if Statements; dòng 5–22 bản đọc ngày 22/12/2026\nhttps://docs.python.org/3/tutorial/controlflow.html#if-statements",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "23/12 · Nhóm dữ liệu",
+      "question": "Kết quả của totals[\"A\"] là bao nhiêu?",
+      "hint": "Dùng get(key, 0) để lấy tổng hiện tại.",
+      "answer": "Nhóm A nhận 10 và 15 nên tổng 25; B nhận 20. Đây là cách làm GROUP BY + SUM bằng dictionary.",
+      "code_snippet": "totals = {}\nfor group, amount in [(\"A\", 10), (\"B\", 20), (\"A\", 15)]:\n    totals[group] = totals.get(group, 0) + amount\nprint(totals[\"A\"])",
+      "options": [
+        "10",
+        "25",
+        "15",
+        "45"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5.5 Dictionaries; dòng 359–362 và ví dụ tiếp theo\nhttps://docs.python.org/3/tutorial/datastructures.html#dictionaries",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "23/12 · Hàm",
+      "question": "Đoạn code sau trả về gì?",
+      "hint": "return trả giá trị về nơi gọi.",
+      "answer": "add(3,4) trả về 7; print in 7. Hàm giúp tách việc tính toán để tái sử dụng và kiểm thử.",
+      "code_snippet": "def add(a, b):\n    return a + b\nprint(add(3, 4))",
+      "options": [
+        "34",
+        "(3, 4)",
+        "None",
+        "7"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.8 Defining Functions (Ctrl+F: Defining Functions)\nhttps://docs.python.org/3/tutorial/controlflow.html#defining-functions",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "23/12 · Đếm nhãn",
+      "question": "Đoạn code tính số dự đoán dương đúng. Kết quả là bao nhiêu?",
+      "hint": "TP chỉ đếm vị trí mà cả nhãn thật và dự đoán đều bằng 1.",
+      "answer": "Chỉ vị trí 0 và 3 thỏa điều kiện: TP=2. FP=1 tại index 1, FN=1 tại index 2.",
+      "code_snippet": "actual = [1, 0, 1, 1]\npred = [1, 1, 0, 1]\ntp = 0\nfor a, p in zip(actual, pred):\n    if a == 1 and p == 1:\n        tp += 1\nprint(tp)",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.2 for Statements; dòng 25–35 bản đọc ngày 22/12/2026\nhttps://docs.python.org/3/tutorial/controlflow.html#for-statements",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "24/12 · Xác suất",
+      "question": "Túi có 4 viên xanh, 6 viên đỏ. Rút ngẫu nhiên 1 viên, xác suất được xanh là bao nhiêu?",
+      "hint": "Số kết quả thuận lợi chia tổng số kết quả đồng khả năng.",
+      "answer": "P(xanh)=4/10=0,4.",
+      "code_snippet": "",
+      "options": [
+        "60%",
+        "40%",
+        "20%",
+        "25%"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 The Multiplication Rule; dòng 25–35 bản đọc ngày 22/12/2026\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability#:~:text=The%20Multiplication%20Rule",
+      "track": "Toán/xác suất"
+    },
+    {
+      "topic_tag": "24/12 · Không hoàn lại",
+      "question": "Túi có 4 xanh, 6 đỏ. Rút 2 viên không hoàn lại. Xác suất cả hai xanh là bao nhiêu?",
+      "hint": "Sau lần rút xanh đầu, cả số xanh và tổng số viên cùng giảm một.",
+      "answer": "P=4/10 × 3/9=12/90=2/15≈13,3%. Không dùng 4/10 × 4/10 vì không hoàn lại.",
+      "code_snippet": "",
+      "options": [
+        "16,0%",
+        "40,0%",
+        "13,3%",
+        "30,0%"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 The Multiplication Rule; dòng 25–35 bản đọc ngày 22/12/2026\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability#:~:text=The%20Multiplication%20Rule",
+      "track": "Toán/xác suất"
+    },
+    {
+      "topic_tag": "24/12 · Không hoàn lại",
+      "question": "Có 3 ảnh lỗi và 5 ảnh tốt. Rút 2 ảnh ngẫu nhiên không hoàn lại. Xác suất đúng thứ tự lỗi rồi tốt?",
+      "hint": "Sau lượt đầu, tập còn 7 ảnh.",
+      "answer": "P=3/8 × 5/7=15/56≈26,8%. Chỉ xét thứ tự lỗi rồi tốt; không nhân đôi.",
+      "code_snippet": "",
+      "options": [
+        "15/56",
+        "15/64",
+        "30/56",
+        "8/15"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 The Multiplication Rule; dòng 25–35 bản đọc ngày 22/12/2026\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability#:~:text=The%20Multiplication%20Rule",
+      "track": "Toán/xác suất"
+    },
+    {
+      "topic_tag": "24/12 · Bù xác suất",
+      "question": "Một bộ 5 ảnh gồm 2 lỗi, 3 tốt. Lấy 2 ảnh không hoàn lại. Xác suất có ít nhất 1 ảnh lỗi?",
+      "hint": "Tính 1 trừ xác suất cả hai ảnh tốt.",
+      "answer": "P(ít nhất một lỗi)=1−(3/5 × 2/4)=1−0,3=0,7.",
+      "code_snippet": "",
+      "options": [
+        "30%",
+        "40%",
+        "60%",
+        "70%"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 The Multiplication Rule; dòng 25–35 bản đọc ngày 22/12/2026\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability#:~:text=The%20Multiplication%20Rule",
+      "track": "Toán/xác suất"
+    },
+    {
+      "topic_tag": "24/12 · Hai biến cố",
+      "question": "P(A)=0,4, P(B)=0,5, P(A và B)=0,2. P(A hoặc B) bằng bao nhiêu?",
+      "hint": "Khi cộng hai xác suất, phần giao bị đếm hai lần.",
+      "answer": "P(A∪B)=P(A)+P(B)−P(A∩B)=0,4+0,5−0,2=0,7.",
+      "code_snippet": "",
+      "options": [
+        "0,7",
+        "0,9",
+        "0,2",
+        "0,1"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 The Addition Rule; dòng 36–46 bản đọc ngày 22/12/2026\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability#:~:text=The%20Addition%20Rule",
+      "track": "Toán/xác suất"
+    },
+    {
+      "topic_tag": "24/12 · Logic",
+      "question": "Quy tắc nói “Nếu đơn gian lận thì đơn bị kiểm tra”. Biết đơn không bị kiểm tra, kết luận nào chắc chắn theo chính quy tắc?",
+      "hint": "Dùng mệnh đề phản đảo: A ⇒ B tương đương ¬B ⇒ ¬A.",
+      "answer": "Đơn không gian lận, suy ra theo giả thiết A⇒B và ¬B. Không suy ngược B⇒A. Đây là bài logic lý tưởng, không khẳng định quy tắc AI thực tế luôn đúng.",
+      "code_snippet": "",
+      "options": [
+        "Đơn chắc chắn gian lận",
+        "Mọi đơn đều gian lận",
+        "Không thể dùng quy tắc",
+        "Đơn không gian lận"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.5 Example 2.23; dòng 94–108 bản đọc ngày 22/12/2026\nhttps://openstax.org/books/contemporary-mathematics/pages/2-5-equivalent-statements#:~:text=Example%202.23",
+      "track": "Logic"
+    },
+    {
+      "topic_tag": "24/12 · Logic đảo",
+      "question": "Biết “Nếu A thì B”. Chỉ biết B đúng. Có thể khẳng định A đúng không?",
+      "hint": "Tìm trường hợp B đúng do nguyên nhân khác A.",
+      "answer": "Không. B có thể đúng vì lý do khác. B⇒A là mệnh đề đảo, không tương đương A⇒B trong trường hợp tổng quát.",
+      "code_snippet": "",
+      "options": [
+        "Có, luôn đúng",
+        "Không, chưa đủ dữ kiện",
+        "Có, do mệnh đề phản đảo",
+        "Không, A luôn sai"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.5 Example 2.23; dòng 94–108 bản đọc ngày 22/12/2026\nhttps://openstax.org/books/contemporary-mathematics/pages/2-5-equivalent-statements#:~:text=Example%202.23",
+      "track": "Logic"
+    },
+    {
+      "topic_tag": "24/12 · Overfitting",
+      "question": "Mô hình đạt 99% accuracy trên train và 68% trên test độc lập. Giả thuyết nên kiểm tra trước là gì?",
+      "hint": "Kết quả train và test chênh lệch lớn.",
+      "answer": "Có khả năng overfitting (học quá sát dữ liệu train). Kiểm tra cách chia tập, phân bố, chất lượng nhãn; cân nhắc đơn giản hóa hoặc regularization và đánh giá lại trên dữ liệu độc lập. Không thể khẳng định nguyên nhân chỉ từ hai số.",
+      "code_snippet": "",
+      "options": [
+        "Test chắc chắn bị hỏng",
+        "Mô hình chắc chắn tối ưu",
+        "Có thể overfitting",
+        "Không cần đánh giá nữa"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Overfitting (Ctrl+F: overfitting)\nhttps://developers.google.com/machine-learning/crash-course/overfitting/overfitting",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "24/12 · Triển khai AI",
+      "question": "Mô hình hoạt động tốt ở test nhưng kém sau triển khai. Bước đầu hợp lý nhất là gì?",
+      "hint": "Chẩn đoán trước khi thay mô hình.",
+      "answer": "So sánh phân bố dữ liệu mới với dữ liệu cũ, kiểm tra pipeline, nhãn và các nhóm lỗi; sau đó xử lý nguyên nhân, đo lại Precision/Recall/F1 và theo dõi. Không chỉ huấn luyện lại mù quáng.",
+      "code_snippet": "",
+      "options": [
+        "Huấn luyện lại ngay không đo lỗi",
+        "Tăng ngẫu nhiên tham số",
+        "Chỉ báo cáo accuracy cũ",
+        "Kiểm tra dữ liệu và pipeline"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Datasets: Dividing the original dataset; tình huống hiệu năng thực tế kém, dòng 125–128 bản đọc 22/12/2026\nhttps://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets#:~:text=Determine%20how%20the%20original%20dataset",
+      "track": "Tình huống"
+    },
+    {
+      "topic_tag": "24/12 · Đạo đức AI",
+      "question": "Một mô hình có accuracy cao toàn bộ nhưng tỷ lệ lỗi rất khác nhau ở các nhóm khách. Nên làm gì?",
+      "hint": "Không chỉ nhìn trung bình; xem rủi ro với các nhóm.",
+      "answer": "Đo riêng chỉ số theo nhóm, xem chất lượng và tính đại diện của dữ liệu, đánh giá công bằng và giảm tác hại, rồi kiểm thử lại. Không tự thu thập thêm dữ liệu nhạy cảm khi không có căn cứ/phép.",
+      "code_snippet": "",
+      "options": [
+        "Chỉ dùng accuracy chung để kết luận",
+        "Đo lỗi theo nhóm và kiểm tra dữ liệu",
+        "Ẩn kết quả nhóm có lỗi",
+        "Bỏ mọi bước kiểm thử"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Fairness (Ctrl+F: fairness)\nhttps://developers.google.com/machine-learning/crash-course/fairness/",
+      "track": "Tình huống"
+    },
+    {
+      "topic_tag": "25/12 · Thi thử · Precision",
+      "question": "Một AI báo 40 ảnh lỗi, 30 ảnh đúng là lỗi; tổng cộng có 50 ảnh lỗi thật. Precision là bao nhiêu?",
+      "hint": "",
+      "answer": "TP=30, FP=10, FN=20. Precision=30/40=75%. Recall=30/50=60%.",
+      "code_snippet": "",
+      "options": [
+        "60%",
+        "80%",
+        "75%",
+        "50%"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Precision (Ctrl+F: Precision is the proportion)\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=Precision%20is%20the%20proportion",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Thi thử · F1",
+      "question": "TP=6, FP=2, FN=4. F1 gần bằng bao nhiêu?",
+      "hint": "",
+      "answer": "F1=2TP/(2TP+FP+FN)=12/(12+2+4)=12/18≈0,667.",
+      "code_snippet": "",
+      "options": [
+        "0,667",
+        "0,750",
+        "0,600",
+        "0,500"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — F1 score; dòng 107–114 bản đọc ngày 22/12/2026\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=F1%20score",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Thi thử · Python",
+      "question": "Chương trình Python sau in gì?",
+      "hint": "",
+      "answer": "Chỉ số chẵn 2 và 4 thỏa x % 2 == 0, tổng bằng 6.",
+      "code_snippet": "total = 0\nfor x in [1, 2, 3, 4]:\n    if x % 2 == 0:\n        total += x\nprint(total)",
+      "options": [
+        "10",
+        "6",
+        "4",
+        "2"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.2 for Statements; dòng 25–35 bản đọc ngày 22/12/2026\nhttps://docs.python.org/3/tutorial/controlflow.html#for-statements",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Thi thử · Dữ liệu",
+      "question": "Kết quả counts[\"shirt\"] là bao nhiêu?",
+      "hint": "",
+      "answer": "shirt xuất hiện 2 lần; get(key,0) trả 0 nếu chưa có khóa, rồi tăng 1 mỗi lần gặp.",
+      "code_snippet": "counts = {}\nfor item in [\"shirt\", \"shoe\", \"shirt\"]:\n    counts[item] = counts.get(item, 0) + 1\nprint(counts[\"shirt\"])",
+      "options": [
+        "1",
+        "3",
+        "0",
+        "2"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5.5 Dictionaries; dòng 359–362 và ví dụ tiếp theo\nhttps://docs.python.org/3/tutorial/datastructures.html#dictionaries",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Thi thử · Dữ liệu thiếu",
+      "question": "Với các giá trị [60, None, 120], nếu bỏ giá thiếu, trung bình số hợp lệ là bao nhiêu?",
+      "hint": "",
+      "answer": "Có 2 giá hợp lệ, tổng 180. Mean=180/2=90. Không chia cho 3 vì None không phải số 0.",
+      "code_snippet": "",
+      "options": [
+        "60",
+        "120",
+        "90",
+        "180"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.1 if Statements; dòng 5–22 bản đọc ngày 22/12/2026\nhttps://docs.python.org/3/tutorial/controlflow.html#if-statements",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Thi thử · Xác suất",
+      "question": "Hộp có 5 ảnh lỗi và 5 ảnh tốt. Chọn 2 ảnh không hoàn lại. Xác suất cả hai lỗi là bao nhiêu?",
+      "hint": "",
+      "answer": "P=5/10 × 4/9=2/9≈22,2%.",
+      "code_snippet": "",
+      "options": [
+        "1/4",
+        "2/9",
+        "1/2",
+        "4/5"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 The Multiplication Rule; dòng 25–35 bản đọc ngày 22/12/2026\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability#:~:text=The%20Multiplication%20Rule",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Thi thử · Logic",
+      "question": "Từ “Nếu dữ liệu thiếu thì cần kiểm tra”, mệnh đề nào tương đương?",
+      "hint": "",
+      "answer": "Phản đảo của A⇒B là ¬B⇒¬A. Do đó nếu không cần kiểm tra thì dữ liệu không thiếu, chỉ theo giả thiết của đề.",
+      "code_snippet": "",
+      "options": [
+        "Không cần kiểm tra ⇒ dữ liệu không thiếu",
+        "Cần kiểm tra một đơn ⇒ dữ liệu của đơn đó bị thiếu",
+        "Không thiếu ⇒ không cần kiểm tra",
+        "Dữ liệu thiếu ⇒ không cần kiểm tra"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.5 Example 2.23; dòng 94–108 bản đọc ngày 22/12/2026\nhttps://openstax.org/books/contemporary-mathematics/pages/2-5-equivalent-statements#:~:text=Example%202.23",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Thi thử · Đánh giá",
+      "question": "Tập test đã được dùng nhiều lần để chọn siêu tham số. Cách đánh giá cuối đáng tin cậy hơn là gì?",
+      "hint": "",
+      "answer": "Dùng validation để tinh chỉnh và một tập test độc lập chưa dùng. Nếu tập test cũ đã ảnh hưởng việc chọn mô hình, cần tập đánh giá mới.",
+      "code_snippet": "",
+      "options": [
+        "Tiếp tục tối ưu nhiều lần trên test cũ",
+        "Chỉ đánh giá trên tập train",
+        "Lấy điểm cao nhất trên test cũ",
+        "Dùng test mới chưa tham gia tinh chỉnh"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Datasets: Dividing the original dataset (Ctrl+F: test set)\nhttps://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Thi thử · Sản phẩm",
+      "question": "Sai sót báo nhầm đơn bình thường gây mất khách nhiều hơn bỏ sót. Nên kiểm soát chỉ số nào để dự đoán dương đáng tin hơn?",
+      "hint": "",
+      "answer": "Precision phản ánh số dự đoán dương đúng trong tổng dự đoán dương. Nếu FP tốn kém, cũng theo dõi FPR và cân bằng Recall theo tác động kinh doanh.",
+      "code_snippet": "",
+      "options": [
+        "Precision",
+        "Recall",
+        "Số mẫu train",
+        "Số vòng lặp"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Guidance; dòng 100–106 bản đọc ngày 22/12/2026\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=Metric%20%20%20Guidance",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Thi thử · Tình huống",
+      "question": "AI nhận diện ảnh lỗi giảm chất lượng ở cửa hàng mới. Kế hoạch nào tốt nhất?",
+      "hint": "",
+      "answer": "Kiểm tra dữ liệu mới, pipeline và nhãn, phân tích sai theo từng nhóm; sửa có mục tiêu, đánh giá trên tập độc lập đại diện môi trường mới rồi theo dõi.",
+      "code_snippet": "",
+      "options": [
+        "Đổi mô hình → bỏ đánh giá",
+        "Bỏ qua → dùng điểm train",
+        "Kiểm tra → xử lý → đo lại",
+        "Chỉnh ngẫu nhiên → triển khai"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Datasets: Dividing the original dataset; tình huống hiệu năng thực tế kém, dòng 125–128 bản đọc 22/12/2026\nhttps://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets#:~:text=Determine%20how%20the%20original%20dataset",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "22/12 · ML cơ bản",
+      "question": "Dự đoán giá bán một căn hộ bằng dữ liệu đã có giá thật thuộc bài toán gì?",
+      "hint": "Xem đầu ra là số hay nhóm.",
+      "answer": "Giá bán là giá trị số, và nhãn giá thật đã có để huấn luyện.",
+      "code_snippet": "",
+      "options": [
+        "Học tăng cường",
+        "Phân loại hai lớp",
+        "Phân cụm không giám sát",
+        "Hồi quy có giám sát"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google Introduction to ML — Supervised / Unsupervised learning\nhttps://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · ML cơ bản",
+      "question": "Tách khách hàng thành các nhóm hành vi mà không có nhãn nhóm trước là gì?",
+      "hint": "Có nhãn hay chưa?",
+      "answer": "Phân cụm tìm nhóm tương tự khi không có nhãn sẵn.",
+      "code_snippet": "",
+      "options": [
+        "Tối ưu ngưỡng",
+        "Phân cụm",
+        "Phân loại có nhãn",
+        "Hồi quy"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google Introduction to ML — Supervised / Unsupervised learning\nhttps://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · ML cơ bản",
+      "question": "Dự đoán email thuộc spam, quảng cáo hay thư thường là dạng gì?",
+      "hint": "Đầu ra là ba loại.",
+      "answer": "Mỗi email được gán một trong ba nhãn rời rạc.",
+      "code_snippet": "",
+      "options": [
+        "Phân loại đa lớp",
+        "Phân cụm không nhãn",
+        "Hồi quy tuyến tính",
+        "Học tăng cường"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google Introduction to ML — Supervised / Unsupervised learning\nhttps://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · ML cơ bản",
+      "question": "Cột nào là label khi dự đoán khách có mua lại hay không?",
+      "hint": "Mục tiêu cần dự đoán là gì?",
+      "answer": "Label là kết quả cần dự đoán, các cột còn lại có thể là feature.",
+      "code_snippet": "",
+      "options": [
+        "Giá trị giỏ hàng",
+        "Kênh truy cập",
+        "Có mua lại (0/1)",
+        "Số đơn đã mua"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google Introduction to ML — Supervised / Unsupervised learning\nhttps://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · ML cơ bản",
+      "question": "Mô hình dùng số giờ học để dự đoán điểm thi. Số giờ học đóng vai trò gì?",
+      "hint": "Phân biệt dữ liệu vào với kết quả.",
+      "answer": "Feature là biến đầu vào, điểm thi là label.",
+      "code_snippet": "",
+      "options": [
+        "Feature đầu vào",
+        "Loss huấn luyện",
+        "Testing metric",
+        "Label mục tiêu"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google Introduction to ML — Supervised / Unsupervised learning\nhttps://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · ML cơ bản",
+      "question": "Hệ thống chơi trò chơi học từ phần thưởng sau các hành động thuộc nhóm học nào?",
+      "hint": "Tìm tín hiệu phản hồi.",
+      "answer": "Agent học cách chọn hành động bằng tín hiệu thưởng, không chỉ dự đoán nhãn.",
+      "code_snippet": "",
+      "options": [
+        "Phân loại có giám sát",
+        "Hồi quy có giám sát",
+        "Học tăng cường",
+        "Phân cụm dữ liệu"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google Introduction to ML — Supervised / Unsupervised learning\nhttps://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · ML cơ bản",
+      "question": "Khi đã huấn luyện xong, đưa một ảnh mới vào để lấy dự đoán gọi là gì?",
+      "hint": "Đây là lúc dùng mô hình.",
+      "answer": "Inference là áp dụng mô hình đã học lên dữ liệu mới.",
+      "code_snippet": "",
+      "options": [
+        "Gán nhãn thủ công",
+        "Tối ưu tham số",
+        "Tạo tập huấn luyện",
+        "Suy luận (inference)"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google Introduction to ML — Supervised / Unsupervised learning\nhttps://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Ma trận nhầm lẫn",
+      "question": "AI dự đoán không lỗi và sản phẩm thực sự không lỗi, nếu lỗi là lớp dương. Đây là gì?",
+      "hint": "Cả hai đều âm.",
+      "answer": "True Negative là dự đoán âm đúng.",
+      "code_snippet": "",
+      "options": [
+        "FP",
+        "TP",
+        "TN",
+        "FN"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Thresholds and confusion matrix\nhttps://developers.google.com/machine-learning/crash-course/classification/thresholding",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Ma trận nhầm lẫn",
+      "question": "Có 25 khách hủy đơn thật, AI phát hiện đúng 20 người. FN bằng bao nhiêu?",
+      "hint": "Tổng dương thật = TP + FN.",
+      "answer": "FN = 25 - 20 = 5 khách bị bỏ sót.",
+      "code_snippet": "",
+      "options": [
+        "5",
+        "25",
+        "45",
+        "20"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Thresholds and confusion matrix\nhttps://developers.google.com/machine-learning/crash-course/classification/thresholding",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Chỉ số",
+      "question": "TP=18, FP=6, FN=2. Precision bằng bao nhiêu?",
+      "hint": "Chia TP cho số dự đoán dương.",
+      "answer": "Precision = 18/(18+6) = 0,75.",
+      "code_snippet": "",
+      "options": [
+        "75%",
+        "60%",
+        "90%",
+        "80%"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Accuracy, Recall, Precision, F1\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Chỉ số",
+      "question": "TP=24, FN=8, FP=16. Recall bằng bao nhiêu?",
+      "hint": "Chia TP cho số dương thật.",
+      "answer": "Recall = 24/(24+8) = 0,75.",
+      "code_snippet": "",
+      "options": [
+        "60%",
+        "50%",
+        "80%",
+        "75%"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Accuracy, Recall, Precision, F1\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Chỉ số",
+      "question": "TP=12, TN=68, FP=8, FN=12. Accuracy là bao nhiêu?",
+      "hint": "Tổng dự đoán đúng gồm TP và TN.",
+      "answer": "Accuracy = (12+68)/100 = 80%.",
+      "code_snippet": "",
+      "options": [
+        "68%",
+        "88%",
+        "80%",
+        "60%"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Accuracy, Recall, Precision, F1\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Chỉ số",
+      "question": "Precision=0,6 và Recall=0,75. F1 gần nhất là bao nhiêu?",
+      "hint": "Dùng trung bình điều hòa.",
+      "answer": "F1=2×0,6×0,75/(0,6+0,75)=2/3. Không lấy trung bình cộng.",
+      "code_snippet": "",
+      "options": [
+        "0,667",
+        "0,450",
+        "0,900",
+        "0,675"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Accuracy, Recall, Precision, F1\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Chỉ số",
+      "question": "Bộ lọc chặn nhầm nhiều thư hợp lệ. Muốn số thư bị chặn thực sự là spam cao hơn, ưu tiên chỉ số gì?",
+      "hint": "Nhìn các thư bị chặn.",
+      "answer": "Precision đo chất lượng của các dự đoán dương; tăng nó giúp giảm tỷ trọng báo nhầm.",
+      "code_snippet": "",
+      "options": [
+        "Số lượng mẫu",
+        "Precision",
+        "Recall",
+        "Tỷ lệ âm thật"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Accuracy, Recall, Precision, F1\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Ngưỡng",
+      "question": "Quy tắc: dự đoán dương nếu score >=0,7. Có scores 0,2; 0,68; 0,7; 0,91. Bao nhiêu dự đoán dương?",
+      "hint": "Chú ý dấu bằng.",
+      "answer": "0,7 và 0,91 thỏa quy tắc >=0,7, còn 0,68 không.",
+      "code_snippet": "",
+      "options": [
+        "2",
+        "4",
+        "1",
+        "3"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Thresholds and confusion matrix\nhttps://developers.google.com/machine-learning/crash-course/classification/thresholding",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Ngưỡng",
+      "question": "Giữ nguyên scores, hạ ngưỡng phân loại. Điều gì luôn đúng với số dự đoán dương?",
+      "hint": "So sánh hai tập dự đoán dương.",
+      "answer": "Ngưỡng thấp hơn chỉ có thể giữ nguyên hoặc thêm mẫu dương.",
+      "code_snippet": "",
+      "options": [
+        "Luôn tăng chính xác 1",
+        "Luôn bằng 0",
+        "Luôn giảm",
+        "Không giảm"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Thresholds and confusion matrix\nhttps://developers.google.com/machine-learning/crash-course/classification/thresholding",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Ngưỡng",
+      "question": "Giữ nguyên scores và nhãn, tăng ngưỡng dương. Recall thay đổi thế nào?",
+      "hint": "TP có thể giữ hoặc giảm.",
+      "answer": "TP không thể tăng khi tập dự đoán dương thu hẹp; dương thật cố định nên recall không tăng.",
+      "code_snippet": "",
+      "options": [
+        "Luôn tăng",
+        "Không tăng",
+        "Luôn bằng 1",
+        "Không thể xác định từ quy tắc"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Thresholds and confusion matrix\nhttps://developers.google.com/machine-learning/crash-course/classification/thresholding",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Chỉ số",
+      "question": "TP=30, FP=10, FN=20. F1 bằng bao nhiêu?",
+      "hint": "Dùng trực tiếp TP FP FN.",
+      "answer": "Công thức tương đương F1=2TP/(2TP+FP+FN)=60/90=2/3.",
+      "code_snippet": "",
+      "options": [
+        "2/3",
+        "3/4",
+        "1/2",
+        "3/5"
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Accuracy, Recall, Precision, F1\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Đánh giá",
+      "question": "Model A đạt 98% train và 60% test; B đạt 88% train và 84% test. Nếu test đại diện và cùng điều kiện, ưu tiên model nào?",
+      "hint": "Xem kết quả dữ liệu chưa thấy.",
+      "answer": "B có kết quả test tốt hơn và khoảng cách train-test nhỏ hơn.",
+      "code_snippet": "",
+      "options": [
+        "Hai model chắc chắn ngang nhau",
+        "B, tổng quát tốt hơn",
+        "A, train cao hơn",
+        "A, test thấp hơn"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Overfitting and generalization\nhttps://developers.google.com/machine-learning/crash-course/overfitting/overfitting",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Đánh giá",
+      "question": "Cả train lẫn validation đều sai nhiều và gần bằng nhau. Dấu hiệu phù hợp nhất?",
+      "hint": "Sai cả dữ liệu học lẫn dữ liệu mới.",
+      "answer": "Mô hình có thể quá đơn giản hoặc chưa học tốt; không có khoảng cách lớn train-val.",
+      "code_snippet": "",
+      "options": [
+        "Underfitting",
+        "Recall hoàn hảo",
+        "Leakage chắc chắn",
+        "Overfitting rõ rệt"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Overfitting and generalization\nhttps://developers.google.com/machine-learning/crash-course/overfitting/overfitting",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Đánh giá",
+      "question": "Tập validation dùng chủ yếu để làm gì?",
+      "hint": "Phân biệt validation và test.",
+      "answer": "Validation hỗ trợ chọn hyperparameter; test để đánh giá cuối khi quy trình đã cố định.",
+      "code_snippet": "",
+      "options": [
+        "Công bố kết quả cuối duy nhất",
+        "Huấn luyện mọi tham số",
+        "Thay thế nhãn thật",
+        "Chọn cấu hình mô hình"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Overfitting and generalization\nhttps://developers.google.com/machine-learning/crash-course/overfitting/overfitting",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Đánh giá",
+      "question": "Vì sao không nên thử 50 cấu hình rồi chọn cấu hình tốt nhất trên test?",
+      "hint": "Test nên được giữ độc lập.",
+      "answer": "Tối ưu theo test khiến kết quả không còn đánh giá độc lập, dễ lạc quan quá mức.",
+      "code_snippet": "",
+      "options": [
+        "Test bị dùng như validation",
+        "Train không còn feature",
+        "Số lớp tự tăng thêm",
+        "Test tự mất nhãn"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Overfitting and generalization\nhttps://developers.google.com/machine-learning/crash-course/overfitting/overfitting",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Đánh giá",
+      "question": "Có 1.000 mẫu, chia 70% train, 15% validation, 15% test. Số mẫu validation?",
+      "hint": "Đổi 15% thành 0,15.",
+      "answer": "1.000×15%=150 mẫu validation.",
+      "code_snippet": "",
+      "options": [
+        "700",
+        "70",
+        "300",
+        "150"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Overfitting and generalization\nhttps://developers.google.com/machine-learning/crash-course/overfitting/overfitting",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Tiền xử lý",
+      "question": "Màu áo đỏ/xanh/trắng không có thứ tự tự nhiên. Cách biểu diễn thông dụng?",
+      "hint": "Màu áo là dữ liệu phân loại.",
+      "answer": "One-hot biểu diễn từng loại bằng biến nhị phân, không áp đặt thứ tự giả.",
+      "code_snippet": "",
+      "options": [
+        "Xóa mọi mẫu màu khác đỏ",
+        "Gán bậc lớn nhỏ cố định",
+        "One-hot encoding",
+        "Dùng giá làm nhãn màu"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Working with categorical data\nhttps://developers.google.com/machine-learning/crash-course/categorical-data",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Tiền xử lý",
+      "question": "Đưa feature tuổi và thu nhập về thang tương tự nhằm hỗ trợ thuật toán nhạy với độ lớn. Đây là gì?",
+      "hint": "Thay đổi thang đo feature.",
+      "answer": "Scaling tránh đặc trưng có độ lớn số học áp đảo; phù hợp tùy thuật toán.",
+      "code_snippet": "",
+      "options": [
+        "Chia dữ liệu theo nhãn",
+        "Tăng số lớp đích",
+        "Chuẩn hóa thang đo",
+        "Gán nhãn dữ liệu"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Transforming data\nhttps://developers.google.com/machine-learning/crash-course/overfitting/transforming-data",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Tiền xử lý",
+      "question": "Min-max scaling với min=10, max=50. Giá trị 30 biến thành gì?",
+      "hint": "Trừ min rồi chia khoảng biến thiên.",
+      "answer": "(30-10)/(50-10)=20/40=0,5.",
+      "code_snippet": "",
+      "options": [
+        "0,3",
+        "2,0",
+        "0,5",
+        "0,6"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Transforming data\nhttps://developers.google.com/machine-learning/crash-course/overfitting/transforming-data",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Rò rỉ dữ liệu",
+      "question": "Dự đoán đơn có bị trả lại trước khi giao, nhưng dùng ngày hoàn tiền làm feature. Sai ở đâu?",
+      "hint": "Feature có sẵn khi dự đoán không?",
+      "answer": "Ngày hoàn tiền chưa tồn tại tại thời điểm dự đoán; dùng nó làm đánh giá ảo cao.",
+      "code_snippet": "",
+      "options": [
+        "Ngưỡng phân loại quá thấp",
+        "Hồi quy thay phân loại",
+        "Feature có quá ít biến",
+        "Rò rỉ thông tin tương lai"
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Monitoring pipelines: leakage, data slices, real-world metrics\nhttps://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Đánh giá",
+      "question": "Trong dự đoán chuỗi doanh thu theo tuần, cách chia nào mô phỏng triển khai tốt nhất?",
+      "hint": "Mô phỏng dự báo tương lai.",
+      "answer": "Chia theo thời gian để không dùng dữ liệu tương lai dự đoán quá khứ.",
+      "code_snippet": "",
+      "options": [
+        "Train và test giống hệt",
+        "Trộn tương lai vào train",
+        "Train tuần cũ, test tuần mới",
+        "Chọn tuần dễ làm test"
+      ],
+      "correct_index": 2,
+      "difficulty": "advanced",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Monitoring pipelines: leakage, data slices, real-world metrics\nhttps://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Chỉ số",
+      "question": "Một model luôn dự đoán âm, trong dữ liệu có 15 dương và 85 âm. Recall lớp dương là?",
+      "hint": "Không hề bắt được dương thật.",
+      "answer": "TP=0, FN=15 nên recall=0%; accuracy có thể cao 85%.",
+      "code_snippet": "",
+      "options": [
+        "15%",
+        "100%",
+        "85%",
+        "0%"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Accuracy, Recall, Precision, F1\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+      "track": "AI"
+    },
+    {
+      "topic_tag": "22/12 · Toán tử",
+      "question": "Python: kết quả chia nguyên 19 cho 4 là gì?",
+      "hint": "Phân biệt / và //.",
+      "answer": "// lấy thương làm tròn xuống: 4.",
+      "code_snippet": "print(19 // 4)",
+      "options": [
+        "3",
+        "4.75",
+        "4",
+        "5"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §3 Numbers and text\nhttps://docs.python.org/3/tutorial/introduction.html",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "22/12 · Toán tử",
+      "question": "Python: số dư khi chia 29 cho 6 bằng bao nhiêu?",
+      "hint": "% lấy phần dư.",
+      "answer": "29=6×4+5 nên phần dư là 5.",
+      "code_snippet": "print(29 % 6)",
+      "options": [
+        "5",
+        "4",
+        "0",
+        "6"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §3 Numbers and text\nhttps://docs.python.org/3/tutorial/introduction.html",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "22/12 · Chuỗi",
+      "question": "Python: ký tự cuối của chuỗi sau là gì?",
+      "hint": "Đếm từ bên phải.",
+      "answer": "Chỉ số -1 trỏ đến phần tử cuối.",
+      "code_snippet": "s = 'VinUni'\nprint(s[-1])",
+      "options": [
+        "U",
+        "V",
+        "n",
+        "i"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §3 Numbers and text\nhttps://docs.python.org/3/tutorial/introduction.html",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "22/12 · Chuỗi",
+      "question": "Python: đoạn cắt từ chỉ số 1 đến trước 4 trả về gì?",
+      "hint": "Điểm dừng không được lấy.",
+      "answer": "Slice lấy 1, 2, 3 và loại chỉ số 4.",
+      "code_snippet": "print('abcdEF'[1:4])",
+      "options": [
+        "bcdE",
+        "cdE",
+        "abc",
+        "bcd"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §3 Numbers and text\nhttps://docs.python.org/3/tutorial/introduction.html",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "22/12 · List",
+      "question": "Python: sau khi append thì list dài bao nhiêu?",
+      "hint": "Đếm phần tử sau thao tác.",
+      "answer": "append thêm một phần tử, len tăng từ 2 lên 3.",
+      "code_snippet": "x = [2, 5]\nx.append(9)\nprint(len(x))",
+      "options": [
+        "9",
+        "16",
+        "2",
+        "3"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5 Data structures\nhttps://docs.python.org/3/tutorial/datastructures.html",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "22/12 · List",
+      "question": "Python: giá trị phần tử đầu tiên sau khi sort là gì?",
+      "hint": "sort mặc định tăng dần.",
+      "answer": "sort sắp tăng dần tại chỗ: [2,7,9].",
+      "code_snippet": "a = [9, 2, 7]\na.sort()\nprint(a[0])",
+      "options": [
+        "0",
+        "7",
+        "2",
+        "9"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5 Data structures\nhttps://docs.python.org/3/tutorial/datastructures.html",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "22/12 · Range",
+      "question": "Python: range(2, 9, 3) sinh danh sách nào?",
+      "hint": "Tăng 3 mỗi lần.",
+      "answer": "Bắt đầu 2, bước 3, dừng trước 9.",
+      "code_snippet": "print(list(range(2, 9, 3)))",
+      "options": [
+        "[2, 5, 9]",
+        "[3, 6, 9]",
+        "[2, 3, 4]",
+        "[2, 5, 8]"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4 Control flow, range, functions\nhttps://docs.python.org/3/tutorial/controlflow.html",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "22/12 · Boolean",
+      "question": "Python: biểu thức kết hợp and/or sau có giá trị gì?",
+      "hint": "Tính từng vế.",
+      "answer": "Vế đầu đúng nhưng vế sau sai; and cần cả hai đúng.",
+      "code_snippet": "print(3 < 5 and 8 == 7)",
+      "options": [
+        "None",
+        "0",
+        "False",
+        "True"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4 Control flow, range, functions\nhttps://docs.python.org/3/tutorial/controlflow.html",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "22/12 · Set",
+      "question": "Python: có bao nhiêu giá trị duy nhất?",
+      "hint": "Đếm mỗi giá trị một lần.",
+      "answer": "Set loại các giá trị lặp, còn 3,4,5.",
+      "code_snippet": "print(len(set([3, 3, 4, 5, 4])))",
+      "options": [
+        "5",
+        "3",
+        "4",
+        "2"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5 Data structures\nhttps://docs.python.org/3/tutorial/datastructures.html",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "22/12 · Dictionary",
+      "question": "Python: dict.get xử lý khóa không tồn tại thế nào trong ví dụ?",
+      "hint": "Đọc đối số mặc định.",
+      "answer": "get trả giá trị mặc định 0 nếu không có khóa y.",
+      "code_snippet": "d = {'x': 8}\nprint(d.get('y', 0))",
+      "options": [
+        "0",
+        "None",
+        "8",
+        "KeyError"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5 Data structures\nhttps://docs.python.org/3/tutorial/datastructures.html",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "22/12 · Vòng lặp",
+      "question": "Python: tổng các số từ 1 tới 4 là gì?",
+      "hint": "Liệt kê giá trị n.",
+      "answer": "1+2+3+4=10; range loại 5.",
+      "code_snippet": "s = 0\nfor n in range(1, 5):\n    s += n\nprint(s)",
+      "options": [
+        "10",
+        "6",
+        "4",
+        "15"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4 Control flow, range, functions\nhttps://docs.python.org/3/tutorial/controlflow.html",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "23/12 · Vòng lặp",
+      "question": "Python: vòng lặp có break sau đây in gì?",
+      "hint": "break kết thúc vòng lặp.",
+      "answer": "Vòng lặp dừng khi gặp 9, chỉ cộng 2+4.",
+      "code_snippet": "s = 0\nfor n in [2, 4, 9, 1]:\n    if n > 5:\n        break\n    s += n\nprint(s)",
+      "options": [
+        "16",
+        "6",
+        "7",
+        "15"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4 Control flow, range, functions\nhttps://docs.python.org/3/tutorial/controlflow.html",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "23/12 · Vòng lặp",
+      "question": "Python: kết quả khi bỏ qua số âm là gì?",
+      "hint": "continue chỉ bỏ qua lượt hiện tại.",
+      "answer": "continue bỏ qua -2; tổng 4+6=10.",
+      "code_snippet": "s = 0\nfor x in [4, -2, 6]:\n    if x < 0:\n        continue\n    s += x\nprint(s)",
+      "options": [
+        "10",
+        "4",
+        "8",
+        "12"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4 Control flow, range, functions\nhttps://docs.python.org/3/tutorial/controlflow.html",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "23/12 · List comprehension",
+      "question": "Python: lọc số chẵn rồi bình phương cho ra gì?",
+      "hint": "Điều kiện lọc trước phép biến đổi.",
+      "answer": "Chọn 2 và 4, sau đó bình phương chúng.",
+      "code_snippet": "print([x*x for x in [1, 2, 3, 4] if x % 2 == 0])",
+      "options": [
+        "[1, 4, 9, 16]",
+        "[1, 9]",
+        "[2, 4]",
+        "[4, 16]"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5 Data structures\nhttps://docs.python.org/3/tutorial/datastructures.html",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "23/12 · Dictionary",
+      "question": "Python: cập nhật số lượng mặt hàng có sẵn cho ra gì?",
+      "hint": "Đọc giá trị cũ rồi cộng.",
+      "answer": "Tăng giá trị của key ao từ 3 lên 5.",
+      "code_snippet": "stock = {'ao': 3}\nstock['ao'] += 2\nprint(stock['ao'])",
+      "options": [
+        "2",
+        "6",
+        "5",
+        "3"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5 Data structures\nhttps://docs.python.org/3/tutorial/datastructures.html",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "23/12 · Dictionary",
+      "question": "Python: đếm tần suất 'A' từ danh sách dưới đây?",
+      "hint": "Theo dõi riêng khóa A.",
+      "answer": "A xuất hiện 3 lần; get(x,0) giúp khởi tạo số đếm.",
+      "code_snippet": "d = {}\nfor x in ['A','B','A','C','A']:\n    d[x] = d.get(x, 0) + 1\nprint(d['A'])",
+      "options": [
+        "1",
+        "5",
+        "2",
+        "3"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5 Data structures\nhttps://docs.python.org/3/tutorial/datastructures.html",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "23/12 · Set",
+      "question": "Python: kích thước giao hai tập hợp?",
+      "hint": "Phần tử có ở cả hai tập.",
+      "answer": "Giao a & b là {2,3}, hai phần tử.",
+      "code_snippet": "a = {1, 2, 3}\nb = {2, 3, 4}\nprint(len(a & b))",
+      "options": [
+        "2",
+        "4",
+        "1",
+        "3"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5 Data structures\nhttps://docs.python.org/3/tutorial/datastructures.html",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "23/12 · Set",
+      "question": "Python: hợp hai tập có bao nhiêu phần tử?",
+      "hint": "Gộp hai tập và bỏ trùng.",
+      "answer": "Hợp có 1,3,5,7; không đếm trùng.",
+      "code_snippet": "print(len({1, 3, 5} | {3, 5, 7}))",
+      "options": [
+        "4",
+        "3",
+        "6",
+        "2"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5 Data structures\nhttps://docs.python.org/3/tutorial/datastructures.html",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "23/12 · Hàm",
+      "question": "Python: hàm giảm giá mặc định sau trả về gì?",
+      "hint": "Xem giá trị tham số mặc định.",
+      "answer": "Không truyền discount thì dùng 10; 90-10=80.",
+      "code_snippet": "def price(x, discount=10):\n    return x-discount\nprint(price(90))",
+      "options": [
+        "90",
+        "10",
+        "100",
+        "80"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4 Control flow, range, functions\nhttps://docs.python.org/3/tutorial/controlflow.html",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "23/12 · Hàm",
+      "question": "Python: giá trị biến ngoài hàm sau khi gọi f?",
+      "hint": "Scope của biến ở đâu?",
+      "answer": "x trong f là biến cục bộ, không thay đổi x bên ngoài.",
+      "code_snippet": "x = 7\ndef f():\n    x = 2\n    return x\nf()\nprint(x)",
+      "options": [
+        "2",
+        "None",
+        "7",
+        "9"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4 Control flow, range, functions\nhttps://docs.python.org/3/tutorial/controlflow.html",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "23/12 · List",
+      "question": "Python: thay đổi qua biến tham chiếu b cho kết quả gì?",
+      "hint": "Phép gán không sao chép list.",
+      "answer": "b và a cùng tham chiếu một list, append ảnh hưởng cả hai.",
+      "code_snippet": "a = [1, 2]\nb = a\nb.append(3)\nprint(a)",
+      "options": [
+        "[1, 2, 3]",
+        "[1, 2]",
+        "[3]",
+        "[2, 3]"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5 Data structures\nhttps://docs.python.org/3/tutorial/datastructures.html",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "23/12 · List",
+      "question": "Python: dùng shallow copy với list số nguyên, a còn gì?",
+      "hint": "Phân biệt sao chép với tham chiếu.",
+      "answer": "Slice toàn bộ tạo list mới; gán b[0] không đổi a.",
+      "code_snippet": "a = [1, 2]\nb = a[:]\nb[0] = 9\nprint(a)",
+      "options": [
+        "[1, 2]",
+        "[2]",
+        "[9, 2]",
+        "[1, 9]"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5 Data structures\nhttps://docs.python.org/3/tutorial/datastructures.html",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "23/12 · Dữ liệu thiếu",
+      "question": "Python: có bao nhiêu mục khác None (giữ cả 0)?",
+      "hint": "Không dùng if x để lọc None.",
+      "answer": "0 là dữ liệu hợp lệ, chỉ bỏ hai None.",
+      "code_snippet": "items = [None, 0, 4, None, 7]\nprint(sum(x is not None for x in items))",
+      "options": [
+        "3",
+        "5",
+        "4",
+        "2"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5 Data structures\nhttps://docs.python.org/3/tutorial/datastructures.html",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "23/12 · Dữ liệu",
+      "question": "Python: trung bình danh sách này bằng gì?",
+      "hint": "Tổng chia số phần tử.",
+      "answer": "Tổng 18 chia 3 bằng 6.0; / cho float.",
+      "code_snippet": "a = [3, 5, 10]\nprint(sum(a) / len(a))",
+      "options": [
+        "9.0",
+        "5.0",
+        "18.0",
+        "6.0"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §3 Numbers and text\nhttps://docs.python.org/3/tutorial/introduction.html",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "23/12 · Sắp xếp",
+      "question": "Python: phần tử lớn thứ hai sau sắp xếp giảm dần?",
+      "hint": "Index bắt đầu từ 0.",
+      "answer": "Danh sách giảm dần: [8,5,3,1], index 1 là 5.",
+      "code_snippet": "a = sorted([8, 1, 5, 3], reverse=True)\nprint(a[1])",
+      "options": [
+        "8",
+        "5",
+        "1",
+        "3"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5 Data structures\nhttps://docs.python.org/3/tutorial/datastructures.html",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "23/12 · Chuỗi",
+      "question": "Python: tách chuỗi CSV đơn giản có bao nhiêu cột?",
+      "hint": "Đếm mục sau split.",
+      "answer": "split theo dấu phẩy tạo ba mục A,12,blue.",
+      "code_snippet": "print(len('A,12,blue'.split(',')))",
+      "options": [
+        "1",
+        "3",
+        "2",
+        "9"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §3 Numbers and text\nhttps://docs.python.org/3/tutorial/introduction.html",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "23/12 · Duyệt dữ liệu",
+      "question": "Python: enumerate với start=1 in chỉ số bao nhiêu?",
+      "hint": "start thay đổi chỉ số khởi đầu.",
+      "answer": "Chỉ số bắt đầu 1; y là mục thứ hai.",
+      "code_snippet": "for i, item in enumerate(['x','y','z'], start=1):\n    if item == 'y':\n        print(i)",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5 Data structures\nhttps://docs.python.org/3/tutorial/datastructures.html",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "23/12 · Duyệt dữ liệu",
+      "question": "Python: zip hai list, tổng tích từng cặp là gì?",
+      "hint": "Chỉ có hai cặp.",
+      "answer": "zip dừng ở list ngắn hơn; 1×4+2×5=14.",
+      "code_snippet": "print(sum(x*y for x,y in zip([1,2,3],[4,5])))",
+      "options": [
+        "18",
+        "29",
+        "14",
+        "9"
+      ],
+      "correct_index": 2,
+      "difficulty": "advanced",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5 Data structures\nhttps://docs.python.org/3/tutorial/datastructures.html",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "23/12 · Dữ liệu",
+      "question": "Python: lọc đơn hoàn thành có phần trăm nào?",
+      "hint": "Đếm ok và chia tổng.",
+      "answer": "3 trên 4 đơn là 75%.",
+      "code_snippet": "orders = ['ok','fail','ok','ok']\nprint(100 * orders.count('ok') // len(orders))",
+      "options": [
+        "75",
+        "25",
+        "100",
+        "3"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5 Data structures\nhttps://docs.python.org/3/tutorial/datastructures.html",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "23/12 · Vòng lặp",
+      "question": "Python: vòng while kết thúc sau bao nhiêu lượt?",
+      "hint": "Theo dõi n sau mỗi lần chia nguyên.",
+      "answer": "19→9→4→2→1 qua 4 lượt.",
+      "code_snippet": "n = 19\ncount = 0\nwhile n > 1:\n    n //= 2\n    count += 1\nprint(count)",
+      "options": [
+        "9",
+        "4",
+        "5",
+        "3"
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4 Control flow, range, functions\nhttps://docs.python.org/3/tutorial/controlflow.html",
+      "track": "Python/data"
+    },
+    {
+      "topic_tag": "23/12 · Thống kê",
+      "question": "Trung bình các điểm 4, 6, 8, 10 là bao nhiêu?",
+      "hint": "Cộng rồi chia số lượng.",
+      "answer": "Tổng 28 chia 4 bằng 7.",
+      "code_snippet": "",
+      "options": [
+        "8",
+        "7",
+        "6",
+        "28"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §2.5–2.7 Mean, median, spread\nhttps://openstax.org/books/statistics/pages/2-chapter-review",
+      "track": "Toán/xác suất"
+    },
+    {
+      "topic_tag": "23/12 · Thống kê",
+      "question": "Median của 9, 1, 7, 3, 5 là gì?",
+      "hint": "Sắp xếp trước.",
+      "answer": "Sắp xếp 1,3,5,7,9; phần tử giữa là 5.",
+      "code_snippet": "",
+      "options": [
+        "3",
+        "9",
+        "7",
+        "5"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §2.5–2.7 Mean, median, spread\nhttps://openstax.org/books/statistics/pages/2-chapter-review",
+      "track": "Toán/xác suất"
+    },
+    {
+      "topic_tag": "23/12 · Thống kê",
+      "question": "Median của 2, 4, 6, 20 là gì?",
+      "hint": "Số phần tử chẵn.",
+      "answer": "Có 4 giá trị, lấy trung bình hai vị trí giữa: (4+6)/2=5.",
+      "code_snippet": "",
+      "options": [
+        "6",
+        "8",
+        "4",
+        "5"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §2.5–2.7 Mean, median, spread\nhttps://openstax.org/books/statistics/pages/2-chapter-review",
+      "track": "Toán/xác suất"
+    },
+    {
+      "topic_tag": "23/12 · Thống kê",
+      "question": "Mode của 1, 2, 2, 3, 4, 4, 4 là gì?",
+      "hint": "Đếm tần suất.",
+      "answer": "4 xuất hiện ba lần, nhiều nhất.",
+      "code_snippet": "",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "4"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §2.5–2.7 Mean, median, spread\nhttps://openstax.org/books/statistics/pages/2-chapter-review",
+      "track": "Toán/xác suất"
+    },
+    {
+      "topic_tag": "23/12 · Thống kê",
+      "question": "Range của 12, 4, 15, 9 bằng bao nhiêu?",
+      "hint": "Lấy lớn nhất trừ nhỏ nhất.",
+      "answer": "Range=max-min=15-4=11.",
+      "code_snippet": "",
+      "options": [
+        "15",
+        "11",
+        "8",
+        "6"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §2.5–2.7 Mean, median, spread\nhttps://openstax.org/books/statistics/pages/2-chapter-review",
+      "track": "Toán/xác suất"
+    },
+    {
+      "topic_tag": "23/12 · Thống kê",
+      "question": "Dãy chi phí 10, 11, 12, 13, 300. Đại lượng mô tả mức điển hình ít bị ngoại lệ kéo lên hơn?",
+      "hint": "Chú ý ngoại lệ 300.",
+      "answer": "Median=12, còn trung bình bị 300 kéo lên mạnh.",
+      "code_snippet": "",
+      "options": [
+        "Median",
+        "Mean",
+        "Giá trị lớn nhất",
+        "Tổng"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §2.5–2.7 Mean, median, spread\nhttps://openstax.org/books/statistics/pages/2-chapter-review",
+      "track": "Toán/xác suất"
+    },
+    {
+      "topic_tag": "23/12 · Thống kê",
+      "question": "Tập dữ liệu 5, 5, 5 có độ lệch chuẩn bao nhiêu?",
+      "hint": "Không có độ phân tán.",
+      "answer": "Tất cả giá trị bằng trung bình, độ lệch đều bằng 0.",
+      "code_snippet": "",
+      "options": [
+        "1",
+        "0",
+        "15",
+        "5"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §2.5–2.7 Mean, median, spread\nhttps://openstax.org/books/statistics/pages/2-chapter-review",
+      "track": "Toán/xác suất"
+    },
+    {
+      "topic_tag": "23/12 · Thống kê",
+      "question": "Dãy A=4,5,6 và B=0,5,10 có cùng mean. Dãy nào có độ lệch chuẩn lớn hơn?",
+      "hint": "Mean hai dãy cùng bằng 5.",
+      "answer": "B có khoảng cách tới mean lớn hơn, nên độ phân tán lớn hơn.",
+      "code_snippet": "",
+      "options": [
+        "Bằng nhau",
+        "Không thể so sánh",
+        "A",
+        "B"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §2.5–2.7 Mean, median, spread\nhttps://openstax.org/books/statistics/pages/2-chapter-review",
+      "track": "Toán/xác suất"
+    },
+    {
+      "topic_tag": "23/12 · Thống kê",
+      "question": "Lớp A có 10 người điểm TB 6, lớp B có 30 người điểm TB 8. TB chung bằng bao nhiêu?",
+      "hint": "Dùng trọng số số người.",
+      "answer": "(10×6+30×8)/40=300/40=7,5.",
+      "code_snippet": "",
+      "options": [
+        "6,5",
+        "7,0",
+        "8,0",
+        "7,5"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §2.5–2.7 Mean, median, spread\nhttps://openstax.org/books/statistics/pages/2-chapter-review",
+      "track": "Toán/xác suất"
+    },
+    {
+      "topic_tag": "23/12 · Thống kê",
+      "question": "Tổng 6 số là 48, thêm số 15. Trung bình mới bằng bao nhiêu?",
+      "hint": "Cập nhật cả tổng và số lượng.",
+      "answer": "Tổng mới 63, số lượng mới 7; 63/7=9.",
+      "code_snippet": "",
+      "options": [
+        "8",
+        "63",
+        "9",
+        "10,5"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §2.5–2.7 Mean, median, spread\nhttps://openstax.org/books/statistics/pages/2-chapter-review",
+      "track": "Toán/xác suất"
+    },
+    {
+      "topic_tag": "23/12 · Thống kê",
+      "question": "Tỷ lệ chuyển đổi tăng từ 20% lên 25%. Tăng bao nhiêu điểm phần trăm?",
+      "hint": "Phân biệt điểm % và % tăng tương đối.",
+      "answer": "Mức chênh lệch tuyệt đối là 25-20=5 điểm phần trăm; tăng tương đối 25%.",
+      "code_snippet": "",
+      "options": [
+        "125 điểm %",
+        "5 điểm %",
+        "25 điểm %",
+        "20 điểm %"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §2.5–2.7 Mean, median, spread\nhttps://openstax.org/books/statistics/pages/2-chapter-review",
+      "track": "Toán/xác suất"
+    },
+    {
+      "topic_tag": "23/12 · Xác suất",
+      "question": "Xúc xắc công bằng 6 mặt, xác suất ra số lớn hơn 4?",
+      "hint": "Đếm kết quả thỏa điều kiện.",
+      "answer": "Có hai kết quả thuận lợi 5,6 trên 6.",
+      "code_snippet": "",
+      "options": [
+        "1/2",
+        "2/3",
+        "1/3",
+        "1/6"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 Probability rules\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability",
+      "track": "Toán/xác suất"
+    },
+    {
+      "topic_tag": "23/12 · Xác suất",
+      "question": "Tung 2 đồng xu công bằng độc lập. Xác suất cả hai ngửa?",
+      "hint": "Hai phép tung độc lập.",
+      "answer": "1/2×1/2=1/4.",
+      "code_snippet": "",
+      "options": [
+        "1/2",
+        "1/4",
+        "1/8",
+        "3/4"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 Probability rules\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability",
+      "track": "Toán/xác suất"
+    },
+    {
+      "topic_tag": "23/12 · Xác suất",
+      "question": "Xác suất lỗi 0,08. Xác suất không lỗi là?",
+      "hint": "Dùng 1-P(lỗi).",
+      "answer": "Biến cố đối có xác suất 1-0,08=0,92.",
+      "code_snippet": "",
+      "options": [
+        "1,08",
+        "0,82",
+        "0,92",
+        "0,08"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 Probability rules\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability",
+      "track": "Toán/xác suất"
+    },
+    {
+      "topic_tag": "23/12 · Xác suất",
+      "question": "Hộp 4 bi đỏ, 6 bi xanh. Rút 2 lần có hoàn lại, xác suất cả hai đỏ?",
+      "hint": "Hoàn lại nên tỷ lệ không đổi.",
+      "answer": "P=4/10×4/10=16/100=4/25.",
+      "code_snippet": "",
+      "options": [
+        "1/5",
+        "4/25",
+        "2/15",
+        "2/5"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 Probability rules\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability",
+      "track": "Toán/xác suất"
+    },
+    {
+      "topic_tag": "23/12 · Xác suất",
+      "question": "Hộp 3 đỏ, 5 xanh. Rút hai bi không hoàn lại, xác suất cả hai xanh?",
+      "hint": "Mẫu số và số xanh đều giảm 1.",
+      "answer": "5/8×4/7=20/56=5/14.",
+      "code_snippet": "",
+      "options": [
+        "25/64",
+        "3/8",
+        "5/8",
+        "5/14"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 Probability rules\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability",
+      "track": "Toán/xác suất"
+    },
+    {
+      "topic_tag": "23/12 · Xác suất",
+      "question": "P(A)=0,5; P(B)=0,4; P(A∩B)=0,2. P(A∪B) là?",
+      "hint": "Trừ phần giao bị đếm hai lần.",
+      "answer": "P(A∪B)=0,5+0,4-0,2=0,7.",
+      "code_snippet": "",
+      "options": [
+        "0,9",
+        "0,3",
+        "0,7",
+        "0,2"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 Probability rules\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability",
+      "track": "Toán/xác suất"
+    },
+    {
+      "topic_tag": "23/12 · Xác suất",
+      "question": "Trong 100 khách, 40 dùng app, 12 trong nhóm app mua hàng. P(mua khi dùng app) là?",
+      "hint": "Chỉ xét nhóm app.",
+      "answer": "Điều kiện dùng app làm mẫu số 40; 12/40=30%.",
+      "code_snippet": "",
+      "options": [
+        "48%",
+        "12%",
+        "30%",
+        "40%"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 Probability rules\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability",
+      "track": "Toán/xác suất"
+    },
+    {
+      "topic_tag": "23/12 · Xác suất",
+      "question": "A và B độc lập, P(A)=0,3 và P(B)=0,6. P(A∩B) là?",
+      "hint": "Dùng luật nhân.",
+      "answer": "Với độc lập, xác suất đồng thời bằng tích 0,3×0,6.",
+      "code_snippet": "",
+      "options": [
+        "0,18",
+        "0,3",
+        "0,42",
+        "0,9"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 Probability rules\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability",
+      "track": "Toán/xác suất"
+    },
+    {
+      "topic_tag": "23/12 · Xác suất",
+      "question": "Hai biến cố xung khắc có P(A)=0,2; P(B)=0,5. P(A hoặc B) là?",
+      "hint": "Không thể cùng xảy ra.",
+      "answer": "Xung khắc nên phần giao bằng 0, cộng 0,2+0,5.",
+      "code_snippet": "",
+      "options": [
+        "0,1",
+        "0,7",
+        "0,3",
+        "0,5"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 Probability rules\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability",
+      "track": "Toán/xác suất"
+    },
+    {
+      "topic_tag": "23/12 · Xác suất",
+      "question": "Có 3 áo và 4 quần khác nhau. Chọn đúng một áo và một quần được bao nhiêu bộ?",
+      "hint": "Áp dụng quy tắc nhân.",
+      "answer": "Mỗi áo ghép với 4 quần, 3×4=12.",
+      "code_snippet": "",
+      "options": [
+        "24",
+        "7",
+        "12",
+        "4"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.3 Truth tables\nhttps://openstax.org/books/contemporary-mathematics/pages/2-3-constructing-truth-tables",
+      "track": "Toán/xác suất"
+    },
+    {
+      "topic_tag": "24/12 · Xác suất",
+      "question": "Tung 3 đồng xu công bằng độc lập. Xác suất có ít nhất một mặt ngửa?",
+      "hint": "Tính trường hợp không có ngửa.",
+      "answer": "Biến cố đối là cả ba sấp: 1/8. Vì vậy 1-1/8=7/8.",
+      "code_snippet": "",
+      "options": [
+        "1/2",
+        "3/8",
+        "7/8",
+        "1/8"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 Probability rules\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability",
+      "track": "Toán/xác suất"
+    },
+    {
+      "topic_tag": "24/12 · Xác suất",
+      "question": "Có 5 người. Chọn 2 người vào nhóm không phân vai. Số cách chọn?",
+      "hint": "Thứ tự chọn không quan trọng.",
+      "answer": "5×4/2=10; mỗi cặp bị đếm hai lần khi xét thứ tự.",
+      "code_snippet": "",
+      "options": [
+        "10",
+        "5",
+        "20",
+        "25"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.3 Truth tables\nhttps://openstax.org/books/contemporary-mathematics/pages/2-3-constructing-truth-tables",
+      "track": "Toán/xác suất"
+    },
+    {
+      "topic_tag": "24/12 · Xác suất",
+      "question": "Trong 200 đơn, có 30 gian lận; 24 đơn gian lận bị cảnh báo. Xác suất cảnh báo khi biết đơn gian lận?",
+      "hint": "Chỉ xét 30 gian lận.",
+      "answer": "Điều kiện gian lận: 24/30=80%, không dùng tổng 200.",
+      "code_snippet": "",
+      "options": [
+        "15%",
+        "92%",
+        "80%",
+        "12%"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 Probability rules\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability",
+      "track": "Toán/xác suất"
+    },
+    {
+      "topic_tag": "24/12 · Thống kê",
+      "question": "Dữ liệu tổng thể 2,4,6 có phương sai bao nhiêu?",
+      "hint": "Chia N, không chia N-1.",
+      "answer": "Mean=4; bình phương độ lệch 4,0,4. Phương sai tổng thể =8/3.",
+      "code_snippet": "",
+      "options": [
+        "4",
+        "8/3",
+        "2",
+        "8"
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §2.5–2.7 Mean, median, spread\nhttps://openstax.org/books/statistics/pages/2-chapter-review",
+      "track": "Toán/xác suất"
+    },
+    {
+      "topic_tag": "24/12 · Mệnh đề",
+      "question": "P đúng, Q sai. P AND Q có giá trị gì?",
+      "hint": "Cần đồng thời hai điều kiện.",
+      "answer": "AND chỉ đúng khi cả hai đúng.",
+      "code_snippet": "",
+      "options": [
+        "Không xác định",
+        "Đúng",
+        "Sai",
+        "Vừa đúng vừa sai"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.3 Truth tables\nhttps://openstax.org/books/contemporary-mathematics/pages/2-3-constructing-truth-tables",
+      "track": "Logic"
+    },
+    {
+      "topic_tag": "24/12 · Mệnh đề",
+      "question": "P sai, Q đúng. P OR Q theo logic bao hàm có giá trị gì?",
+      "hint": "Một vế đúng là đủ.",
+      "answer": "OR bao hàm đúng nếu ít nhất một vế đúng.",
+      "code_snippet": "",
+      "options": [
+        "Vừa đúng vừa sai",
+        "Đúng",
+        "Sai",
+        "Không xác định"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.3 Truth tables\nhttps://openstax.org/books/contemporary-mathematics/pages/2-3-constructing-truth-tables",
+      "track": "Logic"
+    },
+    {
+      "topic_tag": "24/12 · Mệnh đề",
+      "question": "P đúng, Q đúng. P XOR Q có giá trị gì?",
+      "hint": "XOR khác OR bao hàm.",
+      "answer": "XOR đúng khi đúng chính xác một vế, hai vế cùng đúng cho sai.",
+      "code_snippet": "",
+      "options": [
+        "Cả hai giá trị",
+        "Sai",
+        "Không xác định",
+        "Đúng"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.3 Truth tables\nhttps://openstax.org/books/contemporary-mathematics/pages/2-3-constructing-truth-tables",
+      "track": "Logic"
+    },
+    {
+      "topic_tag": "24/12 · Mệnh đề",
+      "question": "Khi nào P ⇒ Q sai?",
+      "hint": "Xét khi lời hứa bị vi phạm.",
+      "answer": "Kéo theo chỉ sai khi tiền đề đúng mà kết luận sai.",
+      "code_snippet": "",
+      "options": [
+        "P đúng, Q sai",
+        "P đúng, Q đúng",
+        "P sai, Q đúng",
+        "P sai, Q sai"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — Ch. 2 Logic; §§2.4–2.7\nhttps://openstax.org/books/contemporary-mathematics/pages/2-introduction",
+      "track": "Logic"
+    },
+    {
+      "topic_tag": "24/12 · Mệnh đề",
+      "question": "P và Q đều sai. P ⇒ Q có giá trị theo bảng chân trị?",
+      "hint": "Xem bảng chân trị kéo theo.",
+      "answer": "Mệnh đề kéo theo với tiền đề sai luôn đúng theo logic cổ điển.",
+      "code_snippet": "",
+      "options": [
+        "Không xác định",
+        "Bằng Q trong mọi trường hợp",
+        "Đúng",
+        "Sai"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — Ch. 2 Logic; §§2.4–2.7\nhttps://openstax.org/books/contemporary-mathematics/pages/2-introduction",
+      "track": "Logic"
+    },
+    {
+      "topic_tag": "24/12 · Mệnh đề",
+      "question": "P ⇔ Q đúng trong điều kiện nào?",
+      "hint": "So sánh hai giá trị.",
+      "answer": "Tương đương đúng khi cùng đúng hoặc cùng sai.",
+      "code_snippet": "",
+      "options": [
+        "Chỉ P đúng Q sai",
+        "P và Q khác giá trị",
+        "P sai trong mọi trường hợp",
+        "P và Q cùng giá trị"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — Ch. 2 Logic; §§2.4–2.7\nhttps://openstax.org/books/contemporary-mathematics/pages/2-introduction",
+      "track": "Logic"
+    },
+    {
+      "topic_tag": "24/12 · Phủ định",
+      "question": "Phủ định của 'Tất cả đơn hàng đều hợp lệ' là gì?",
+      "hint": "Đổi lượng từ mọi thành tồn tại.",
+      "answer": "Phủ định của mọi là tồn tại ít nhất một đối tượng không thỏa.",
+      "code_snippet": "",
+      "options": [
+        "Tất cả đơn hàng đều không hợp lệ",
+        "Không tồn tại đơn hàng nào",
+        "Có ít nhất một đơn không hợp lệ",
+        "Mọi đơn hàng đều có mã riêng"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — Ch. 2 Logic; §§2.4–2.7\nhttps://openstax.org/books/contemporary-mathematics/pages/2-introduction",
+      "track": "Logic"
+    },
+    {
+      "topic_tag": "24/12 · Phủ định",
+      "question": "Phủ định của 'Có ít nhất một lỗi' là gì?",
+      "hint": "Đổi tồn tại thành không có.",
+      "answer": "Phủ định tồn tại một lỗi là toàn bộ không lỗi.",
+      "code_snippet": "",
+      "options": [
+        "Mọi bản ghi đều có lỗi",
+        "Không có lỗi nào",
+        "Có ít nhất hai lỗi",
+        "Chỉ có đúng một lỗi"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — Ch. 2 Logic; §§2.4–2.7\nhttps://openstax.org/books/contemporary-mathematics/pages/2-introduction",
+      "track": "Logic"
+    },
+    {
+      "topic_tag": "24/12 · De Morgan",
+      "question": "Biểu thức tương đương NOT(P AND Q) là gì?",
+      "hint": "Đổi phép nối khi đẩy NOT vào.",
+      "answer": "De Morgan đổi AND thành OR và phủ định từng vế.",
+      "code_snippet": "",
+      "options": [
+        "NOT P AND NOT Q",
+        "P OR Q",
+        "P AND NOT Q",
+        "NOT P OR NOT Q"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — Ch. 2 Logic; §§2.4–2.7\nhttps://openstax.org/books/contemporary-mathematics/pages/2-introduction",
+      "track": "Logic"
+    },
+    {
+      "topic_tag": "24/12 · De Morgan",
+      "question": "Biểu thức tương đương NOT(P OR Q) là gì?",
+      "hint": "Cả hai đều phải sai.",
+      "answer": "Phủ định OR là AND của hai phủ định.",
+      "code_snippet": "",
+      "options": [
+        "NOT P OR NOT Q",
+        "P AND Q",
+        "NOT P AND NOT Q",
+        "P OR NOT Q"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — Ch. 2 Logic; §§2.4–2.7\nhttps://openstax.org/books/contemporary-mathematics/pages/2-introduction",
+      "track": "Logic"
+    },
+    {
+      "topic_tag": "24/12 · Suy luận",
+      "question": "Nếu có vé thì được vào. An có vé. Kết luận hợp lệ?",
+      "hint": "Dùng đúng chiều kéo theo.",
+      "answer": "Modus ponens: P⇒Q và P suy ra Q.",
+      "code_snippet": "",
+      "options": [
+        "An được vào",
+        "An không được vào",
+        "Không ai được vào",
+        "Chỉ An được vào"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — Ch. 2 Logic; §§2.4–2.7\nhttps://openstax.org/books/contemporary-mathematics/pages/2-introduction",
+      "track": "Logic"
+    },
+    {
+      "topic_tag": "24/12 · Suy luận",
+      "question": "Nếu server chạy thì healthcheck trả OK. Healthcheck không OK. Theo giả thiết kết luận gì?",
+      "hint": "Dùng phản đảo.",
+      "answer": "Modus tollens: P⇒Q và ¬Q suy ra ¬P, dựa đúng giả thiết đề bài.",
+      "code_snippet": "",
+      "options": [
+        "Server không chạy",
+        "Mọi client lỗi",
+        "Healthcheck không liên quan",
+        "Server chắc chắn đang chạy"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — Ch. 2 Logic; §§2.4–2.7\nhttps://openstax.org/books/contemporary-mathematics/pages/2-introduction",
+      "track": "Logic"
+    },
+    {
+      "topic_tag": "24/12 · Suy luận",
+      "question": "Nếu đường truyền lỗi thì request thất bại. Request thất bại. Có thể kết luận chắc chắn đường truyền lỗi không?",
+      "hint": "Phân biệt mệnh đề và đảo.",
+      "answer": "Khẳng định hậu quả không suy được tiền đề; request còn có thể thất bại do server.",
+      "code_snippet": "",
+      "options": [
+        "Không, vì request chắc chắn thành công",
+        "Có, vì kết quả đã xuất hiện",
+        "Không, có thể có nguyên nhân khác",
+        "Có, vì tiền đề luôn đúng"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — Ch. 2 Logic; §§2.4–2.7\nhttps://openstax.org/books/contemporary-mathematics/pages/2-introduction",
+      "track": "Logic"
+    },
+    {
+      "topic_tag": "24/12 · Suy luận",
+      "question": "Mọi backend developer biết lập trình. Minh là backend developer. Suy ra gì?",
+      "hint": "Đi từ tập con tới tập cha.",
+      "answer": "Minh thuộc tập backend, tập này nằm trong tập biết lập trình.",
+      "code_snippet": "",
+      "options": [
+        "Minh là frontend developer",
+        "Mọi người lập trình là backend developer",
+        "Minh không biết lập trình",
+        "Minh biết lập trình"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — Ch. 2 Logic; §§2.4–2.7\nhttps://openstax.org/books/contemporary-mathematics/pages/2-introduction",
+      "track": "Logic"
+    },
+    {
+      "topic_tag": "24/12 · Suy luận",
+      "question": "Mọi A là B; mọi B là C. Kết luận đúng?",
+      "hint": "Nối hai điều kiện cùng chiều.",
+      "answer": "Tính bắc cầu của quan hệ tập con: A⊆B⊆C.",
+      "code_snippet": "",
+      "options": [
+        "Mọi C là B và A",
+        "Không A nào là C",
+        "Mọi C là A",
+        "Mọi A là C"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — Ch. 2 Logic; §§2.4–2.7\nhttps://openstax.org/books/contemporary-mathematics/pages/2-introduction",
+      "track": "Logic"
+    },
+    {
+      "topic_tag": "24/12 · Suy luận",
+      "question": "Một số sinh viên biết Python. Mọi người biết Python biết viết code. Kết luận chắc chắn?",
+      "hint": "Giữ nguyên lượng từ một số.",
+      "answer": "Các sinh viên được nêu nằm trong nhóm biết Python nên biết code.",
+      "code_snippet": "",
+      "options": [
+        "Mọi sinh viên biết viết code",
+        "Một số sinh viên biết viết code",
+        "Mọi người viết code là sinh viên",
+        "Không sinh viên nào biết code"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — Ch. 2 Logic; §§2.4–2.7\nhttps://openstax.org/books/contemporary-mathematics/pages/2-introduction",
+      "track": "Logic"
+    },
+    {
+      "topic_tag": "24/12 · Suy luận",
+      "question": "Không nhân viên nhóm A nào thuộc nhóm B. Lan thuộc A. Kết luận nào hợp lệ?",
+      "hint": "Kiểm tra phần giao.",
+      "answer": "Hai nhóm rời nhau; Lan ở A nên không thể ở B.",
+      "code_snippet": "",
+      "options": [
+        "Lan không thuộc B",
+        "Không có thành viên A",
+        "Mọi người không B đều thuộc A",
+        "Lan thuộc cả A và B"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — Ch. 2 Logic; §§2.4–2.7\nhttps://openstax.org/books/contemporary-mathematics/pages/2-introduction",
+      "track": "Logic"
+    },
+    {
+      "topic_tag": "24/12 · Tập hợp",
+      "question": "30 người biết Python, 20 biết SQL, 10 biết cả hai. Có bao nhiêu biết ít nhất một?",
+      "hint": "Trừ phần giao.",
+      "answer": "Hợp =30+20-10=40.",
+      "code_snippet": "",
+      "options": [
+        "30",
+        "40",
+        "50",
+        "60"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.3 Truth tables\nhttps://openstax.org/books/contemporary-mathematics/pages/2-3-constructing-truth-tables",
+      "track": "Logic"
+    },
+    {
+      "topic_tag": "24/12 · Tập hợp",
+      "question": "50 học viên, 28 biết Python, 32 biết SQL, tất cả biết ít nhất một. Biết cả hai bao nhiêu?",
+      "hint": "Đảo công thức hợp.",
+      "answer": "Giao=28+32-50=10.",
+      "code_snippet": "",
+      "options": [
+        "18",
+        "60",
+        "22",
+        "10"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.3 Truth tables\nhttps://openstax.org/books/contemporary-mathematics/pages/2-3-constructing-truth-tables",
+      "track": "Logic"
+    },
+    {
+      "topic_tag": "24/12 · Tập hợp",
+      "question": "Trong 40 người, 24 biết A, 18 biết B, 8 biết cả hai. Không biết môn nào có bao nhiêu?",
+      "hint": "Tính hợp rồi lấy bù.",
+      "answer": "Hợp=24+18-8=34; không biết môn nào=40-34=6.",
+      "code_snippet": "",
+      "options": [
+        "16",
+        "8",
+        "34",
+        "6"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.3 Truth tables\nhttps://openstax.org/books/contemporary-mathematics/pages/2-3-constructing-truth-tables",
+      "track": "Logic"
+    },
+    {
+      "topic_tag": "24/12 · Thứ tự",
+      "question": "An đến trước Bình, Bình đến trước Chi. Ai nhất thiết đến sau An?",
+      "hint": "Dùng tính bắc cầu.",
+      "answer": "An trước Bình trước Chi nên Chi đến sau An.",
+      "code_snippet": "",
+      "options": [
+        "Không thể suy ra Chi",
+        "Chi",
+        "Chỉ An",
+        "Không ai"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — Ch. 2 Logic; §§2.4–2.7\nhttps://openstax.org/books/contemporary-mathematics/pages/2-introduction",
+      "track": "Logic"
+    },
+    {
+      "topic_tag": "24/12 · Thứ tự",
+      "question": "Task A phải trước B, C phải sau B. Thứ tự nào hợp lệ?",
+      "hint": "Kiểm tra từng cặp.",
+      "answer": "Chỉ A→B→C thỏa cả hai ràng buộc.",
+      "code_snippet": "",
+      "options": [
+        "A, C, B",
+        "C, B, A",
+        "A, B, C",
+        "B, A, C"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — Ch. 2 Logic; §§2.4–2.7\nhttps://openstax.org/books/contemporary-mathematics/pages/2-introduction",
+      "track": "Logic"
+    },
+    {
+      "topic_tag": "24/12 · Thứ tự",
+      "question": "A trước C; B trước C; D sau C. Ai phải đứng cuối trong bốn người?",
+      "hint": "Lập chuỗi thứ tự.",
+      "answer": "A và B đều trước C, C trước D, nên D cuối.",
+      "code_snippet": "",
+      "options": [
+        "D",
+        "B",
+        "A",
+        "C"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — Ch. 2 Logic; §§2.4–2.7\nhttps://openstax.org/books/contemporary-mathematics/pages/2-introduction",
+      "track": "Logic"
+    },
+    {
+      "topic_tag": "24/12 · Quy tắc đếm",
+      "question": "Mật mã 2 ký tự lấy từ A,B,C, được lặp và có thứ tự. Có bao nhiêu mã?",
+      "hint": "Hai vị trí độc lập.",
+      "answer": "Mỗi vị trí có 3 lựa chọn nên 3×3=9.",
+      "code_snippet": "",
+      "options": [
+        "9",
+        "3",
+        "6",
+        "12"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.3 Truth tables\nhttps://openstax.org/books/contemporary-mathematics/pages/2-3-constructing-truth-tables",
+      "track": "Logic"
+    },
+    {
+      "topic_tag": "24/12 · Quy tắc đếm",
+      "question": "Ba chữ số khác nhau từ 1,2,3,4 để tạo mã. Có bao nhiêu mã?",
+      "hint": "Không được lặp.",
+      "answer": "Vị trí đầu 4 cách, kế 3, cuối 2; 4×3×2=24.",
+      "code_snippet": "",
+      "options": [
+        "12",
+        "64",
+        "24",
+        "4"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.3 Truth tables\nhttps://openstax.org/books/contemporary-mathematics/pages/2-3-constructing-truth-tables",
+      "track": "Logic"
+    },
+    {
+      "topic_tag": "24/12 · Bảng chân trị",
+      "question": "Có 4 biến Boolean độc lập. Bảng chân trị đầy đủ có bao nhiêu dòng?",
+      "hint": "Quy tắc nhân.",
+      "answer": "Mỗi biến có 2 trạng thái nên 2^4=16 dòng.",
+      "code_snippet": "",
+      "options": [
+        "8",
+        "24",
+        "4",
+        "16"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.3 Truth tables\nhttps://openstax.org/books/contemporary-mathematics/pages/2-3-constructing-truth-tables",
+      "track": "Logic"
+    },
+    {
+      "topic_tag": "24/12 · Bảng chân trị",
+      "question": "Trong 4 tổ hợp P,Q, có bao nhiêu tổ hợp làm P OR Q đúng?",
+      "hint": "Lập 4 dòng.",
+      "answer": "Chỉ tổ hợp P sai Q sai làm OR sai; ba tổ hợp còn lại đúng.",
+      "code_snippet": "",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.3 Truth tables\nhttps://openstax.org/books/contemporary-mathematics/pages/2-3-constructing-truth-tables",
+      "track": "Logic"
+    },
+    {
+      "topic_tag": "24/12 · Bảng chân trị",
+      "question": "Điều kiện (A OR B) AND NOT C đúng; biết A sai. Suy ra B và C thế nào?",
+      "hint": "Hai vế của AND đều đúng.",
+      "answer": "A sai nên B phải đúng để OR đúng; NOT C đúng nên C sai.",
+      "code_snippet": "",
+      "options": [
+        "B sai, C đúng",
+        "B và C cùng đúng",
+        "B và C cùng sai",
+        "B đúng, C sai"
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.3 Truth tables\nhttps://openstax.org/books/contemporary-mathematics/pages/2-3-constructing-truth-tables",
+      "track": "Logic"
+    },
+    {
+      "topic_tag": "24/12 · Dữ liệu",
+      "question": "Dữ liệu train có nhiều bản sao cùng khách xuất hiện cả test. Bước xử lý tốt nhất?",
+      "hint": "Một thực thể không nên lặp qua split.",
+      "answer": "Tách theo ID thực thể tránh cùng khách xuất hiện ở hai phần, giúp đánh giá đáng tin.",
+      "code_snippet": "",
+      "options": [
+        "Chỉ tăng số epoch train",
+        "Tiếp tục chọn test điểm cao",
+        "Tách theo khách và loại trùng",
+        "Thêm lại bản sao vào test"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Monitoring pipelines: leakage, data slices, real-world metrics\nhttps://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
+      "track": "Tình huống"
+    },
+    {
+      "topic_tag": "24/12 · Dữ liệu",
+      "question": "Dữ liệu giá có giá trị -999 để biểu thị thiếu. Nên làm gì trước huấn luyện?",
+      "hint": "-999 có ý nghĩa đặc biệt.",
+      "answer": "Kiểm tra schema, quy đổi sentinel thành missing và chọn cách impute/loại phù hợp; học quy tắc từ train.",
+      "code_snippet": "",
+      "options": [
+        "Đổi toàn bộ giá bán thành 0",
+        "Nhận diện sentinel và xử lý thiếu",
+        "Xóa nhãn của mọi đơn khác",
+        "Coi -999 là giá thông thường"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Monitoring pipelines: leakage, data slices, real-world metrics\nhttps://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
+      "track": "Tình huống"
+    },
+    {
+      "topic_tag": "24/12 · Dữ liệu",
+      "question": "Feature thu nhập thiếu ở 20% mẫu. Thay bằng median cho mọi split: chọn median từ đâu?",
+      "hint": "Không dùng thống kê test để fit.",
+      "answer": "Fit preprocessing trên train rồi áp dụng nguyên tham số cho validation/test để tránh rò rỉ.",
+      "code_snippet": "",
+      "options": [
+        "Chỉ tập train",
+        "Tập test trước",
+        "Hợp train và test",
+        "Chỉ tập validation"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Transforming data\nhttps://developers.google.com/machine-learning/crash-course/overfitting/transforming-data",
+      "track": "Tình huống"
+    },
+    {
+      "topic_tag": "24/12 · Dữ liệu",
+      "question": "Một cột tuổi nhận giá trị 240. Bước đầu phù hợp nhất?",
+      "hint": "Kiểm tra trước khi sửa.",
+      "answer": "Xác minh có lỗi nhập liệu hay quy ước khác; xử lý theo quy tắc đã kiểm chứng, ghi lại quyết định.",
+      "code_snippet": "",
+      "options": [
+        "Tự sửa mọi tuổi thành 24",
+        "Kiểm tra nguồn và quy tắc hợp lệ",
+        "Xóa tất cả dữ liệu cùng nhóm",
+        "Giữ nguyên rồi công bố kết quả"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Monitoring pipelines: leakage, data slices, real-world metrics\nhttps://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
+      "track": "Tình huống"
+    },
+    {
+      "topic_tag": "24/12 · Dữ liệu",
+      "question": "Ảnh train chủ yếu chụp sáng, thực tế có nhiều ảnh tối. Cần làm gì?",
+      "hint": "So sánh phân phối train với thực tế.",
+      "answer": "Dữ liệu chưa đại diện; thu thập/kiểm thử nhóm ảnh tối phù hợp điều kiện thật.",
+      "code_snippet": "",
+      "options": [
+        "Tăng ngưỡng tới mức cao nhất",
+        "Bổ sung ảnh tối và đánh giá riêng",
+        "Loại toàn bộ ảnh tối khi dùng",
+        "Chỉ tăng điểm trên train sáng"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Overfitting and generalization\nhttps://developers.google.com/machine-learning/crash-course/overfitting/overfitting",
+      "track": "Tình huống"
+    },
+    {
+      "topic_tag": "24/12 · Vận hành",
+      "question": "Độ chính xác sau triển khai giảm dần theo mùa. Bước đầu nên làm gì?",
+      "hint": "Đo trước khi can thiệp.",
+      "answer": "Kiểm tra drift, lỗi pipeline, từng nhóm; xác định nguyên nhân trước khi huấn luyện lại.",
+      "code_snippet": "",
+      "options": [
+        "Xóa log đánh giá cũ ngay",
+        "So sánh dữ liệu và metric theo thời gian",
+        "Luôn tăng ngưỡng dự đoán dương",
+        "Đổi mô hình lớn hơn lập tức"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Monitoring pipelines: leakage, data slices, real-world metrics\nhttps://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
+      "track": "Tình huống"
+    },
+    {
+      "topic_tag": "24/12 · Vận hành",
+      "question": "Feature trong train được tính bằng ngày, production lại tính bằng giờ. Đây là vấn đề gì?",
+      "hint": "Cùng feature nhưng khác cách tính.",
+      "answer": "Feature pipeline không nhất quán giữa huấn luyện và phục vụ; cần đồng bộ định nghĩa và test.",
+      "code_snippet": "",
+      "options": [
+        "Mất cân bằng nhãn",
+        "Training-serving skew",
+        "Tăng precision tự nhiên",
+        "Học không giám sát"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Monitoring pipelines: leakage, data slices, real-world metrics\nhttps://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
+      "track": "Tình huống"
+    },
+    {
+      "topic_tag": "24/12 · Vận hành",
+      "question": "Mô hình mới offline tốt hơn nhưng latency cao gấp 5. Nên quyết định thế nào?",
+      "hint": "Điểm offline không phải toàn bộ KPI.",
+      "answer": "Đánh giá đồng thời hiệu năng mô hình, SLA độ trễ, trải nghiệm; thử nghiệm có kiểm soát.",
+      "code_snippet": "",
+      "options": [
+        "Tắt theo dõi latency khi triển khai",
+        "Đo KPI thực tế và giới hạn latency",
+        "Chọn model mới chỉ vì accuracy",
+        "Chọn model cũ không cần thử"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Monitoring pipelines: leakage, data slices, real-world metrics\nhttps://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
+      "track": "Tình huống"
+    },
+    {
+      "topic_tag": "24/12 · Vận hành",
+      "question": "Chưa có nhãn thật ngay vì khách trả hàng sau 14 ngày. Theo dõi chất lượng thế nào?",
+      "hint": "Prediction không phải ground truth.",
+      "answer": "Giám sát feature và proxy sớm; tính metric chất lượng khi nhãn thật đã đủ độ trễ.",
+      "code_snippet": "",
+      "options": [
+        "Coi mọi đơn là đúng trong 14 ngày",
+        "Theo dõi dữ liệu, đợi nhãn và đối chiếu",
+        "Dùng prediction tự làm nhãn thật",
+        "Chỉ đo số request và bỏ kiểm tra"
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Monitoring pipelines: leakage, data slices, real-world metrics\nhttps://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
+      "track": "Tình huống"
+    },
+    {
+      "topic_tag": "24/12 · KPI",
+      "question": "Đề xuất sản phẩm làm CTR tăng nhưng tỷ lệ mua giảm. Nên làm gì?",
+      "hint": "Click không đồng nghĩa mua.",
+      "answer": "CTR là proxy; kiểm tra mục tiêu kinh doanh thực sự và các guardrail trước khi chọn.",
+      "code_snippet": "",
+      "options": [
+        "Chỉ báo cáo số lượt hiển thị",
+        "Đo cả chuyển đổi và doanh thu",
+        "Tối ưu CTR bất kể doanh thu",
+        "Xóa nhóm người không click"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Monitoring pipelines: leakage, data slices, real-world metrics\nhttps://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
+      "track": "Tình huống"
+    },
+    {
+      "topic_tag": "24/12 · KPI",
+      "question": "AI kiểm lỗi sản xuất, bỏ sót lỗi gây chi phí lớn. Ưu tiên chọn threshold thế nào?",
+      "hint": "FN là bỏ sót lỗi.",
+      "answer": "Dùng recall và chi phí FN/FP để chọn ngưỡng trên validation; cân bằng khả năng vận hành.",
+      "code_snippet": "",
+      "options": [
+        "Chỉ chọn precision bằng 100%",
+        "Chọn ngưỡng cố định bất kể chi phí",
+        "Tối đa accuracy bất chấp FN",
+        "Tăng recall trong giới hạn báo nhầm"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Accuracy, Recall, Precision, F1\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+      "track": "Tình huống"
+    },
+    {
+      "topic_tag": "24/12 · KPI",
+      "question": "Chỉ có thể nhân viên kiểm tra 100 đơn/ngày. Hệ thống cảnh báo 500. Hướng tốt?",
+      "hint": "Phù hợp ngân sách xử lý.",
+      "answer": "Dùng ranking phù hợp năng lực xử lý; đánh giá precision/recall hoặc chi phí tại k=100.",
+      "code_snippet": "",
+      "options": [
+        "Hạ ngưỡng tạo nhiều cảnh báo hơn",
+        "Chọn ngẫu nhiên rồi bỏ metric",
+        "Bỏ qua giới hạn nhân sự và gửi 500",
+        "Xếp theo rủi ro, đo hiệu quả top 100"
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Thresholds and confusion matrix\nhttps://developers.google.com/machine-learning/crash-course/classification/thresholding",
+      "track": "Tình huống"
+    },
+    {
+      "topic_tag": "24/12 · Đạo đức",
+      "question": "Model điểm tổng thể tốt nhưng nhóm khu vực nhỏ sai rất nhiều. Nên làm gì?",
+      "hint": "Tính theo data slice.",
+      "answer": "Metric tổng có thể che khuất nhóm; kiểm tra độ đại diện và chất lượng từng nhóm, cải thiện có kiểm chứng.",
+      "code_snippet": "",
+      "options": [
+        "Chỉ công bố accuracy toàn bộ",
+        "Gán cùng nhãn cho cả nhóm",
+        "Loại nhóm nhỏ khỏi báo cáo",
+        "Đo metric riêng và điều tra sai lệch"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Monitoring pipelines: leakage, data slices, real-world metrics\nhttps://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
+      "track": "Tình huống"
+    },
+    {
+      "topic_tag": "24/12 · Đạo đức",
+      "question": "Cần dữ liệu người dùng để huấn luyện; nhiều cột định danh không phục vụ mục tiêu. Cách tốt?",
+      "hint": "Dữ liệu cần thiết là nguyên tắc chủ đạo.",
+      "answer": "Chỉ giữ thông tin cần thiết, có căn cứ và quyền truy cập phù hợp; giảm rủi ro dữ liệu.",
+      "code_snippet": "",
+      "options": [
+        "Giảm dữ liệu, kiểm soát quyền truy cập",
+        "Dùng email làm nhãn dự đoán",
+        "Thu mọi thông tin vì có thể hữu ích",
+        "Chia sẻ toàn bộ dữ liệu công khai"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Monitoring pipelines: leakage, data slices, real-world metrics\nhttps://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
+      "track": "Tình huống"
+    },
+    {
+      "topic_tag": "24/12 · Vận hành",
+      "question": "Mô hình từ chối khi không đủ tự tin sẽ chuyển người kiểm duyệt. Cần đo thêm gì?",
+      "hint": "Có hai tuyến xử lý.",
+      "answer": "Đo coverage, sai số trên ca tự xử lý, tải và chất lượng người duyệt để đánh giá toàn quy trình.",
+      "code_snippet": "",
+      "options": [
+        "Chỉ độ dài câu hỏi đầu vào",
+        "Chỉ số lượng file dữ liệu train",
+        "Tỷ lệ chuyển người và lỗi còn lại",
+        "Chỉ số lượng tham số của model"
+      ],
+      "correct_index": 2,
+      "difficulty": "advanced",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Monitoring pipelines: leakage, data slices, real-world metrics\nhttps://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
+      "track": "Tình huống"
+    },
+    {
+      "topic_tag": "24/12 · Đánh giá",
+      "question": "Hai mô hình được test trên hai tập có tỷ lệ lớp khác nhau. So sánh accuracy trực tiếp có vấn đề gì?",
+      "hint": "Cần cùng điều kiện.",
+      "answer": "Accuracy phụ thuộc phân bố lớp; so sánh trên cùng tập đại diện, cùng metric và quy trình.",
+      "code_snippet": "",
+      "options": [
+        "Điều kiện đánh giá không đồng nhất",
+        "Hai mô hình chắc chắn bằng nhau",
+        "Accuracy luôn bất biến theo tập",
+        "Chỉ cần tập nhỏ hơn để so sánh"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Accuracy, Recall, Precision, F1\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+      "track": "Tình huống"
+    },
+    {
+      "topic_tag": "24/12 · Thử nghiệm",
+      "question": "Muốn đánh giá chatbot mới so với cũ bằng người dùng thực tế. Thiết kế hợp lý?",
+      "hint": "Giữ điều kiện hai nhóm tương đương.",
+      "answer": "A/B có nhóm so sánh và phân bổ ngẫu nhiên giúp giảm thiên lệch; xác định metric và tiêu chí dừng trước.",
+      "code_snippet": "",
+      "options": [
+        "Chỉ hỏi đội xây model về cảm nhận",
+        "Đổi đồng thời nhiều biến không ghi log",
+        "Cho chatbot mới toàn bộ khách dễ",
+        "Chia ngẫu nhiên, đo KPI và guardrail"
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Monitoring pipelines: leakage, data slices, real-world metrics\nhttps://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
+      "track": "Tình huống"
+    },
+    {
+      "topic_tag": "24/12 · Vận hành",
+      "question": "Model gặp loại danh mục mới chưa có lúc train. Cách xử lý đáng tin nhất?",
+      "hint": "Không tự ánh xạ sang loại không liên quan.",
+      "answer": "Xử lý danh mục chưa biết rõ ràng, theo dõi tần suất và đánh giá nhu cầu cập nhật encoder/model.",
+      "code_snippet": "",
+      "options": [
+        "Có cơ chế unknown và giám sát",
+        "Dùng luôn giá trị nhãn đích thay thế",
+        "Gán ngẫu nhiên một loại cũ",
+        "Bỏ mọi request mới không ghi log"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Working with categorical data\nhttps://developers.google.com/machine-learning/crash-course/categorical-data",
+      "track": "Tình huống"
+    },
+    {
+      "topic_tag": "25/12 · Đề thử · AI",
+      "question": "Muốn dự đoán số phút giao hàng thay vì nhóm nhanh/chậm, bài toán nào phù hợp nhất?",
+      "hint": "",
+      "answer": "Số phút là đại lượng số liên tục, nên dự đoán bằng hồi quy.",
+      "code_snippet": "",
+      "options": [
+        "Phân loại đa lớp",
+        "Phân loại nhị phân",
+        "Phân cụm",
+        "Hồi quy"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google Introduction to ML — Supervised / Unsupervised learning\nhttps://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Đề thử · AI",
+      "question": "Trong 80 dự đoán dương có 60 đúng; tổng số dương thật là 100. Cặp (precision, recall) là?",
+      "hint": "",
+      "answer": "Precision=60/80=75%; recall=60/100=60%.",
+      "code_snippet": "",
+      "options": [
+        "75%, 80%",
+        "75%, 60%",
+        "80%, 60%",
+        "60%, 75%"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Accuracy, Recall, Precision, F1\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Đề thử · AI",
+      "question": "Model trả TP=15, FP=5, FN=10, TN=70. Số mẫu dự đoán sai là?",
+      "hint": "",
+      "answer": "Các lỗi là FP và FN, tổng 5+10=15.",
+      "code_snippet": "",
+      "options": [
+        "25",
+        "20",
+        "15",
+        "30"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Thresholds and confusion matrix\nhttps://developers.google.com/machine-learning/crash-course/classification/thresholding",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Đề thử · AI",
+      "question": "Precision=0,8, recall=0,8. F1 là?",
+      "hint": "",
+      "answer": "Khi precision=recall, F1 bằng cả hai: 0,8.",
+      "code_snippet": "",
+      "options": [
+        "0,64",
+        "0,8",
+        "1,6",
+        "0,4"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Accuracy, Recall, Precision, F1\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Đề thử · AI",
+      "question": "Model 95% train, 55% validation. Thử nghiệm hợp lý để cải thiện generalization?",
+      "hint": "",
+      "answer": "Chênh lệch train-val lớn gợi ý overfit; thử regularization/đơn giản hóa, đánh giá lại trên validation.",
+      "code_snippet": "",
+      "options": [
+        "Giảm độ phức tạp hoặc regularize",
+        "Bỏ validation chỉ giữ điểm train",
+        "Thêm validation vào train để chấm",
+        "Chọn model có train cao nhất"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Overfitting and generalization\nhttps://developers.google.com/machine-learning/crash-course/overfitting/overfitting",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Đề thử · AI",
+      "question": "Score 0,4; 0,5; 0,6; 0,9. Quy tắc dương khi score >0,5. Có bao nhiêu dự đoán dương?",
+      "hint": "",
+      "answer": "Chỉ 0,6 và 0,9 lớn hơn 0,5; dấu > loại giá trị bằng ngưỡng.",
+      "code_snippet": "",
+      "options": [
+        "4",
+        "2",
+        "3",
+        "1"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Thresholds and confusion matrix\nhttps://developers.google.com/machine-learning/crash-course/classification/thresholding",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Đề thử · AI",
+      "question": "Đầu ra dự đoán y, hiện có cột y được thu thập chỉ sau thời điểm quyết định. Nên làm gì với cột đó khi làm feature?",
+      "hint": "",
+      "answer": "Không dùng kết quả tương lai làm đầu vào cho quyết định quá khứ; đó là leakage.",
+      "code_snippet": "",
+      "options": [
+        "Dùng y làm cả feature và nhãn",
+        "Tính trung bình y trên test làm feature",
+        "Dùng luôn để tăng accuracy train",
+        "Loại khỏi feature tại thời điểm dự đoán"
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Monitoring pipelines: leakage, data slices, real-world metrics\nhttps://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Đề thử · AI",
+      "question": "Nếu 990/1000 mẫu thuộc lớp âm, model luôn báo âm có accuracy và recall dương là?",
+      "hint": "",
+      "answer": "990 đúng trên 1000, nhưng không dự đoán dương nào đúng nên recall=0%.",
+      "code_snippet": "",
+      "options": [
+        "99%, 0%",
+        "99%, 100%",
+        "100%, 1%",
+        "1%, 99%"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Accuracy, Recall, Precision, F1\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Đề thử · Python",
+      "question": "Python: kết quả của range sau là gì?",
+      "hint": "",
+      "answer": "range sinh 3,6,9; tổng 18.",
+      "code_snippet": "print(sum(range(3, 10, 3)))",
+      "options": [
+        "9",
+        "18",
+        "21",
+        "12"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4 Control flow, range, functions\nhttps://docs.python.org/3/tutorial/controlflow.html",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Đề thử · Python",
+      "question": "Python: list comprehension lấy số lớn hơn 3 có kết quả gì?",
+      "hint": "",
+      "answer": "Lọc 4 và 7 rồi cộng 1 cho mỗi phần tử.",
+      "code_snippet": "print([x+1 for x in [3, 4, 7] if x > 3])",
+      "options": [
+        "[3, 4, 7]",
+        "[5, 8]",
+        "[4, 7]",
+        "[4, 5, 8]"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5 Data structures\nhttps://docs.python.org/3/tutorial/datastructures.html",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Đề thử · Python",
+      "question": "Python: giá trị đếm sau khi gộp khóa trùng là gì?",
+      "hint": "",
+      "answer": "a=4, b=2, tổng 6.",
+      "code_snippet": "d = {'a': 1, 'b': 2}\nd['a'] = d.get('a', 0) + 3\nprint(sum(d.values()))",
+      "options": [
+        "6",
+        "4",
+        "3",
+        "5"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5 Data structures\nhttps://docs.python.org/3/tutorial/datastructures.html",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Đề thử · Python",
+      "question": "Python: dữ liệu chuỗi được chuyển sang số rồi cộng ra gì?",
+      "hint": "",
+      "answer": "int chuyển cả hai chuỗi sang số nguyên trước phép cộng.",
+      "code_snippet": "print(int('12') + int('8'))",
+      "options": [
+        "12",
+        "8",
+        "20",
+        "128"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §3 Numbers and text\nhttps://docs.python.org/3/tutorial/introduction.html",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Đề thử · Python",
+      "question": "Python: kết quả của vòng lặp lồng nhau sau là gì?",
+      "hint": "",
+      "answer": "Số lượt trong lần i=0,1,2 lần lượt 0,1,2; tổng 3.",
+      "code_snippet": "n = 0\nfor i in range(3):\n    for j in range(i):\n        n += 1\nprint(n)",
+      "options": [
+        "3",
+        "6",
+        "9",
+        "0"
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4 Control flow, range, functions\nhttps://docs.python.org/3/tutorial/controlflow.html",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Đề thử · Python",
+      "question": "Python: lọc dữ liệu thiếu rồi tính tổng ra gì?",
+      "hint": "",
+      "answer": "Giữ 2,0,9, bỏ None; tổng 11.",
+      "code_snippet": "a = [None, 2, 0, 9]\nprint(sum(x for x in a if x is not None))",
+      "options": [
+        "9",
+        "0",
+        "11",
+        "2"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5 Data structures\nhttps://docs.python.org/3/tutorial/datastructures.html",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Đề thử · Python",
+      "question": "Python: số phần tử của hiệu hai tập là gì?",
+      "hint": "",
+      "answer": "A-B còn 1 và 5, hai phần tử.",
+      "code_snippet": "print(len({1,2,5,8} - {2,3,8}))",
+      "options": [
+        "1",
+        "3",
+        "2",
+        "4"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5 Data structures\nhttps://docs.python.org/3/tutorial/datastructures.html",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Đề thử · Toán",
+      "question": "Median của 13, 2, 11, 6, 4 là?",
+      "hint": "",
+      "answer": "Sắp thành 2,4,6,11,13, lấy vị trí giữa.",
+      "code_snippet": "",
+      "options": [
+        "4",
+        "7,2",
+        "11",
+        "6"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §2.5–2.7 Mean, median, spread\nhttps://openstax.org/books/statistics/pages/2-chapter-review",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Đề thử · Toán",
+      "question": "Có 8 đơn giá 100 nghìn và 2 đơn giá 350 nghìn. Giá trung bình một đơn là?",
+      "hint": "",
+      "answer": "(8×100+2×350)/10=150 nghìn.",
+      "code_snippet": "",
+      "options": [
+        "150 nghìn",
+        "225 nghìn",
+        "125 nghìn",
+        "175 nghìn"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §2.5–2.7 Mean, median, spread\nhttps://openstax.org/books/statistics/pages/2-chapter-review",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Đề thử · Toán",
+      "question": "Một hộp 5 bi trắng và 3 bi đen. Rút hai bi không hoàn lại. Xác suất trắng rồi đen?",
+      "hint": "",
+      "answer": "P=5/8×3/7=15/56; thứ tự đã cố định.",
+      "code_snippet": "",
+      "options": [
+        "15/56",
+        "3/8",
+        "5/8",
+        "15/64"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 Probability rules\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Đề thử · Toán",
+      "question": "Xác suất hai sự kiện độc lập xảy ra lần lượt 0,2 và 0,5. P(không sự kiện nào xảy ra)?",
+      "hint": "",
+      "answer": "P(¬A∩¬B)=(1-0,2)(1-0,5)=0,8×0,5=0,4.",
+      "code_snippet": "",
+      "options": [
+        "0,6",
+        "0,7",
+        "0,4",
+        "0,1"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 Probability rules\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Đề thử · Toán",
+      "question": "Trong 60 ảnh thật có 42 ảnh AI đánh dấu đúng; trong 40 ảnh giả có 12 ảnh AI gán nhãn thật. Nếu ảnh thật là dương, precision là?",
+      "hint": "",
+      "answer": "TP=42, FP=12. Precision=42/54=7/9.",
+      "code_snippet": "",
+      "options": [
+        "7/9",
+        "9/10",
+        "7/10",
+        "21/50"
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Accuracy, Recall, Precision, F1\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Đề thử · Toán",
+      "question": "Một nhóm có 20 người. Có 8 học A; 6 học B; 3 học cả hai. Có bao nhiêu không học A cũng không học B?",
+      "hint": "",
+      "answer": "Học ít nhất một =8+6-3=11. Phần bù=20-11=9.",
+      "code_snippet": "",
+      "options": [
+        "3",
+        "9",
+        "11",
+        "6"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.3 Truth tables\nhttps://openstax.org/books/contemporary-mathematics/pages/2-3-constructing-truth-tables",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Đề thử · Logic",
+      "question": "Phủ định của 'Có ít nhất một request thành công' là?",
+      "hint": "",
+      "answer": "Phủ định tồn tại là không tồn tại đối tượng thỏa điều kiện.",
+      "code_snippet": "",
+      "options": [
+        "Ít nhất một request thất bại",
+        "Không request nào thành công",
+        "Chỉ một request thất bại",
+        "Mọi request đều thành công"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — Ch. 2 Logic; §§2.4–2.7\nhttps://openstax.org/books/contemporary-mathematics/pages/2-introduction",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Đề thử · Logic",
+      "question": "Nếu A thì B. Nếu B thì C. Biết C sai, suy ra điều gì?",
+      "hint": "",
+      "answer": "Từ B⇒C và ¬C suy ra ¬B; từ A⇒B và ¬B suy ra ¬A.",
+      "code_snippet": "",
+      "options": [
+        "A sai",
+        "B đúng và A đúng",
+        "A đúng",
+        "A chưa thể suy ra"
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — Ch. 2 Logic; §§2.4–2.7\nhttps://openstax.org/books/contemporary-mathematics/pages/2-introduction",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Đề thử · Logic",
+      "question": "P sai, Q sai, R đúng. (P OR Q) AND R là gì?",
+      "hint": "",
+      "answer": "P OR Q sai; sai AND đúng vẫn sai.",
+      "code_snippet": "",
+      "options": [
+        "Bằng R luôn luôn",
+        "Đúng",
+        "Không xác định",
+        "Sai"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.3 Truth tables\nhttps://openstax.org/books/contemporary-mathematics/pages/2-3-constructing-truth-tables",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Đề thử · Logic",
+      "question": "Hệ thống cần chạy A trước D, B trước C, C trước D. Thứ tự nào hợp lệ?",
+      "hint": "",
+      "answer": "B precedes C, A precedes D, C precedes D trong phương án đúng.",
+      "code_snippet": "",
+      "options": [
+        "D, A, B, C",
+        "C, B, A, D",
+        "B, A, C, D",
+        "A, D, B, C"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — Ch. 2 Logic; §§2.4–2.7\nhttps://openstax.org/books/contemporary-mathematics/pages/2-introduction",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Đề thử · Logic",
+      "question": "Ba người chọn mỗi người một trong hai ca, không có giới hạn số người/ca. Có bao nhiêu cách phân công?",
+      "hint": "",
+      "answer": "2×2×2=8. Mỗi người là một lựa chọn độc lập.",
+      "code_snippet": "",
+      "options": [
+        "3",
+        "8",
+        "6",
+        "9"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.3 Truth tables\nhttps://openstax.org/books/contemporary-mathematics/pages/2-3-constructing-truth-tables",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Đề thử · Tình huống",
+      "question": "AI giảm lỗi trên tập chung nhưng tăng lỗi ở khu vực nông thôn. Hành động trước khi mở rộng?",
+      "hint": "",
+      "answer": "Cần kiểm tra subgroup, mức độ đại diện, loại lỗi và chi phí, rồi đánh giá sau khắc phục.",
+      "code_snippet": "",
+      "options": [
+        "Mở rộng vì metric chung tốt hơn",
+        "Chọn ngưỡng chỉ theo khu vực thành phố",
+        "Đánh giá nhóm và sửa dữ liệu/mô hình",
+        "Ẩn kết quả của khu vực đó đi"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Monitoring pipelines: leakage, data slices, real-world metrics\nhttps://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Đề thử · Tình huống",
+      "question": "Một pipeline dùng min-max từ toàn bộ dữ liệu rồi mới chia train/test. Cách sửa hợp lý?",
+      "hint": "",
+      "answer": "Tham số scaling phải học từ train; validation/test chỉ transform với tham số đó.",
+      "code_snippet": "",
+      "options": [
+        "Không cần chia nếu đã chuẩn hóa",
+        "Fit riêng từ test để đẹp điểm",
+        "Fit từ test rồi áp dụng vào train",
+        "Chia trước, fit scaling từ train"
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Transforming data\nhttps://developers.google.com/machine-learning/crash-course/overfitting/transforming-data",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Đề thử · Tình huống",
+      "question": "Trợ lý AI nội bộ đôi khi trả lời sai, dù câu trả lời trôi chảy. Tiêu chí ưu tiên đánh giá?",
+      "hint": "",
+      "answer": "So sánh với đáp án/tài liệu xác minh, đánh giá lỗi và chuyển người khi không chắc.",
+      "code_snippet": "",
+      "options": [
+        "Độ dài câu trả lời trung bình",
+        "Độ đúng trên câu hỏi đã xác minh",
+        "Mức độ tự tin do AI tự báo",
+        "Số ký tự luôn càng nhiều càng tốt"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Monitoring pipelines: leakage, data slices, real-world metrics\nhttps://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
+      "track": "Đề thử"
+    },
+    {
+      "topic_tag": "25/12 · Đề thử · Tình huống",
+      "question": "Tỷ lệ đơn lỗi tăng từ 1% lên 8% sau đổi nguồn dữ liệu. Bước đầu tốt nhất?",
+      "hint": "",
+      "answer": "Sự thay đổi nguồn có thể gây lệch dữ liệu; kiểm tra pipeline, mẫu lỗi và chất lượng trước cập nhật.",
+      "code_snippet": "",
+      "options": [
+        "Chỉ đổi tên cột nhãn trong báo cáo",
+        "Tăng số epoch ngay lập tức",
+        "Giữ nguyên toàn bộ vì train đã tốt",
+        "Kiểm tra schema và phân phối nguồn mới"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate",
+      "source_excerpt": "Bài tự soạn · Google MLCC — Monitoring pipelines: leakage, data slices, real-world metrics\nhttps://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
+      "track": "Đề thử"
+    }
+  ]
+}

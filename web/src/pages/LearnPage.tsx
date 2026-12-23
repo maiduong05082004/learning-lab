@@ -5,9 +5,11 @@ import { StudyCard } from "../components/StudyCard";
 import { createGradeLock } from "../learn/gradeLock";
 import { goalProgress, summarizeSession, type GoalProgress, type SessionAnswer } from "../learn/sessionSummary";
 import { RATING_KEYS, claimShortcutKey, isFlipKey, isNextKey, optionIndexForKey } from "../learn/shortcuts";
+import { SPRINT_CATEGORY, VinuniSprint, type SprintDay } from "../components/VinuniSprint";
 import type { QuestionItem, StudyAnswerResponse } from "../types";
 
 interface LearnPageProps {
+  initialCategory?: string;
   onStudyProgress: () => void;
   onGoAnalyze: () => void;
   /** Opens Profile → Thư viện câu hỏi; the empty Learn screen offers it before the AI analyzer. */
@@ -16,6 +18,7 @@ interface LearnPageProps {
 
 const CATEGORIES = [
   "All",
+  "AI Thực chiến",
   "SOLID Principles",
   "PHP Basics",
   "Laravel Advanced",
@@ -30,10 +33,14 @@ const CATEGORIES = [
   "Custom Notes",
 ];
 
-export const LearnPage: React.FC<LearnPageProps> = ({ onStudyProgress, onGoAnalyze, onOpenLibrary }) => {
+export const LearnPage: React.FC<LearnPageProps> = ({ initialCategory = "All", onStudyProgress, onGoAnalyze, onOpenLibrary }) => {
   const [studyMode, setStudyMode] = useState<"flashcard" | "quiz">("flashcard");
-  const [queueFilter, setQueueFilter] = useState<"due" | "all">("due");
-  const [category, setCategory] = useState<string>("All");
+  const [queueFilter, setQueueFilter] = useState<"due" | "all" | "weak">(initialCategory === SPRINT_CATEGORY ? "all" : "due");
+  const [category, setCategory] = useState<string>(initialCategory);
+  const [sprintDay, setSprintDay] = useState<SprintDay>("22/12");
+  const isMock = category === SPRINT_CATEGORY && sprintDay === "25/12" && queueFilter === "all";
+  const selectCategory = (cat: string) => { setCategory(cat); if (cat === SPRINT_CATEGORY) { setQueueFilter("all"); if (sprintDay === "25/12") setStudyMode("quiz"); } };
+  const selectSprintDay = (day: SprintDay) => { setSprintDay(day); setQueueFilter("all"); setStudyMode(day === "25/12" ? "quiz" : "flashcard"); };
   const [queue, setQueue] = useState<QuestionItem[]>([]);
   const [dueCount, setDueCount] = useState<number>(0);
   const [isFallback, setIsFallback] = useState<boolean>(false);
@@ -64,7 +71,7 @@ export const LearnPage: React.FC<LearnPageProps> = ({ onStudyProgress, onGoAnaly
     setSubmitError(null);
     setCanSkipCard(false);
     try {
-      const res = await api.getStudyQueue({ mode: queueFilter, category, limit: 10 });
+      const res = await api.getStudyQueue({ mode: queueFilter, category, limit: category === SPRINT_CATEGORY && sprintDay === "25/12" && queueFilter === "all" ? 40 : 10, topic_prefix: category === SPRINT_CATEGORY ? sprintDay + " · " : undefined });
       if (round !== roundRef.current) return;
       setQueue(res.items);
       setDueCount(res.due_count);
@@ -80,7 +87,7 @@ export const LearnPage: React.FC<LearnPageProps> = ({ onStudyProgress, onGoAnaly
     } finally {
       if (round === roundRef.current) setLoading(false);
     }
-  }, [queueFilter, category, gradeLock]);
+  }, [queueFilter, category, sprintDay, gradeLock]);
 
   useEffect(() => {
     void loadQueue();
@@ -101,15 +108,15 @@ export const LearnPage: React.FC<LearnPageProps> = ({ onStudyProgress, onGoAnaly
         question_id: card.id,
         quality,
         selected_option_index: optIdx,
-        mode: queueFilter === "due" ? "due_review" : studyMode,
+        mode: queueFilter === "due" ? "due_review" : isMock ? "quiz" : studyMode,
       });
       // The server counted the answer even if the round has changed since: refresh XP and the due count (review P13 N6).
-      onStudyProgress();
+      if (!isMock) onStudyProgress();
       if (round !== roundRef.current) return;
       graded = true;
       setLastResult(res);
-      setShowAnswer(true);
-      const nextAnswers = [...answers, { question: card, correct: res.is_correct, xp: res.xp_earned }];
+      setShowAnswer(!isMock);
+      const nextAnswers = [...answers, { question: card, correct: res.is_correct, xp: res.xp_earned, selectedIndex: optIdx }];
       setAnswers(nextAnswers);
 
       // Record the session after the last card. Not awaited: the next round must not wait for it to finish.
@@ -119,7 +126,7 @@ export const LearnPage: React.FC<LearnPageProps> = ({ onStudyProgress, onGoAnaly
         const summary = summarizeSession(nextAnswers, 0);
         api
           .completeSession({
-            mode: queueFilter === "due" ? "due_review" : studyMode,
+            mode: queueFilter === "due" ? "due_review" : isMock ? "quiz" : studyMode,
             category,
             total_questions: summary.total,
             correct_count: summary.correct,
@@ -167,6 +174,7 @@ export const LearnPage: React.FC<LearnPageProps> = ({ onStudyProgress, onGoAnaly
     setCanSkipCard(false);
     if (index + 1 >= queue.length) {
       if (lastResult === null) setFinishedAt(Date.now());
+      if (isMock) onStudyProgress();
       setSessionDone(true);
       api
         .getStatsOverview()
@@ -187,13 +195,13 @@ export const LearnPage: React.FC<LearnPageProps> = ({ onStudyProgress, onGoAnaly
     const onKey = (e: KeyboardEvent) => {
       if (!claimShortcutKey(e) || loading || sessionDone || !current) return;
       const answered = lastResult !== null;
-      if (studyMode === "quiz" && !answered) {
+      if ((isMock || studyMode === "quiz") && !answered) {
         const idx = optionIndexForKey(e.key);
         if (idx !== null && idx < current.options.length) {
           e.preventDefault();
           chooseOption(idx);
         }
-      } else if (studyMode === "flashcard" && !showAnswer) {
+      } else if (!isMock && studyMode === "flashcard" && !showAnswer) {
         if (isFlipKey(e.key)) {
           e.preventDefault();
           setShowAnswer(true);
@@ -235,6 +243,7 @@ export const LearnPage: React.FC<LearnPageProps> = ({ onStudyProgress, onGoAnaly
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
+            disabled={isMock}
             onClick={() => setStudyMode("flashcard")}
             className={`px-4 py-2 rounded-full text-sm font-bold transition-all ${
               studyMode === "flashcard"
@@ -260,7 +269,7 @@ export const LearnPage: React.FC<LearnPageProps> = ({ onStudyProgress, onGoAnaly
             onClick={() => setQueueFilter(queueFilter === "due" ? "all" : "due")}
             className="px-4 py-2 rounded-full text-sm font-bold bg-secondary-container text-on-secondary-container"
           >
-            {queueFilter === "due" ? "Ưu tiên đến hạn" : "Ôn tất cả"}
+            {queueFilter === "weak" ? "Đang ôn câu sai" : queueFilter === "due" ? "Ưu tiên đến hạn" : "Ôn tất cả"}
           </button>
         </div>
       </section>
@@ -271,7 +280,7 @@ export const LearnPage: React.FC<LearnPageProps> = ({ onStudyProgress, onGoAnaly
           <button
             key={cat}
             type="button"
-            onClick={() => setCategory(cat)}
+            onClick={() => selectCategory(cat)}
             className={`shrink-0 px-4 py-2 rounded-full text-xs font-bold transition-all ${
               category === cat
                 ? "bg-primary text-white"
@@ -283,6 +292,9 @@ export const LearnPage: React.FC<LearnPageProps> = ({ onStudyProgress, onGoAnaly
         ))}
       </section>
 
+      {category === SPRINT_CATEGORY && <><VinuniSprint day={sprintDay} onSelect={selectSprintDay} />
+        <button type="button" className="rounded-full bg-secondary-container text-on-secondary-container px-4 py-2 text-sm font-bold" onClick={() => { setQueueFilter(queueFilter === "weak" ? "all" : "weak"); setStudyMode("quiz"); }}>{queueFilter === "weak" ? "Quay lại học toàn bộ" : "Ôn câu từng sai trong ngày"}</button></>}
+
       {/* Main Card Area */}
       {loading ? (
         <div className="bg-surface-low dark:bg-slate-800 rounded-3xl p-10 text-center">
@@ -293,7 +305,7 @@ export const LearnPage: React.FC<LearnPageProps> = ({ onStudyProgress, onGoAnaly
       ) : queue.length === 0 ? (
         <div className="bg-surface-low dark:bg-slate-800 rounded-3xl p-10 text-center space-y-4">
           <span className="material-symbols-outlined text-5xl text-primary">auto_stories</span>
-          <h3 className="font-headline font-bold text-xl">Chưa có câu hỏi ở chủ đề này</h3>
+          <h3 className="font-headline font-bold text-xl">{queueFilter === "weak" ? "Chưa có câu từng sai trong ngày" : "Chưa có câu hỏi ở chủ đề này"}</h3>
           <p className="text-sm text-on-surface-variant dark:text-slate-400">
             Thêm một gói câu hỏi có sẵn, hoặc để AI tạo câu hỏi từ ghi chú hay code của bạn.
           </p>
@@ -320,6 +332,7 @@ export const LearnPage: React.FC<LearnPageProps> = ({ onStudyProgress, onGoAnaly
         <SessionSummary
           summary={summarizeSession(answers, (finishedAt - startedAt) / 1000)}
           goal={goal}
+          sprintMock={isMock}
           onRestart={() => void loadQueue()}
           onGoAnalyze={onGoAnalyze}
         />
@@ -332,7 +345,7 @@ export const LearnPage: React.FC<LearnPageProps> = ({ onStudyProgress, onGoAnaly
                 Câu {index + 1} / {queue.length}
                 {isFallback ? " · Luyện tập tự do" : ""}
               </span>
-              <span className="text-primary">+{sessionXp} XP phiên này</span>
+              <span className="text-primary">{isMock ? "Kết quả ở cuối đề" : `+${sessionXp} XP phiên này`}</span>
             </div>
             <div className="h-2.5 bg-surface-highest dark:bg-slate-700 rounded-full overflow-hidden">
               <div
@@ -364,7 +377,8 @@ export const LearnPage: React.FC<LearnPageProps> = ({ onStudyProgress, onGoAnaly
 
           <StudyCard
             question={current}
-            studyMode={studyMode}
+            studyMode={isMock ? "quiz" : studyMode}
+            deferFeedback={isMock}
             showAnswer={showAnswer}
             selectedOpt={selectedOpt}
             lastResult={lastResult}

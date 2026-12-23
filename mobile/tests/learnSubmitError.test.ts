@@ -158,6 +158,7 @@ function loadLearnScreen(mockApi: Record<string, unknown>) {
     "@expo/vector-icons": { Ionicons: "Ionicons" },
     "../api/client": { ApiError: MockApiError, mobileApi: mockApi },
     "../learn/gradeLock": { createGradeLock },
+    "./VinuniSprint": { SPRINT_CATEGORY: "AI Thực chiến", VinuniSprint: Symbol("VinuniSprint") },
     "../learn/haptics": { answerFeedback: () => undefined },
     "../learn/sessionSummary": sessionSummary,
     "../theme/tokens": { CARD_SHADOW: {}, RADII: { full: 999, md: 12, lg: 20 } },

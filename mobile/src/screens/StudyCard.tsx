@@ -1,5 +1,6 @@
-import React from "react";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import React, { useState } from "react";
+import { SPRINT_CATEGORY } from "./VinuniSprint";
+import { Alert, Linking, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { CARD_SHADOW, CraftPalette, RADII } from "../theme/tokens";
@@ -17,6 +18,7 @@ interface StudyCardProps {
   question: QuestionItem;
   mode: "flashcard" | "quiz";
   showAnswer: boolean;
+  deferFeedback?: boolean;
   selectedOpt: number | null;
   lastResult: StudyAnswerResponse | null;
   submitting: boolean;
@@ -34,6 +36,7 @@ export const StudyCard: React.FC<StudyCardProps> = ({
   question,
   mode,
   showAnswer,
+  deferFeedback = false,
   selectedOpt,
   lastResult,
   submitting,
@@ -51,6 +54,9 @@ export const StudyCard: React.FC<StudyCardProps> = ({
     5: { bg: palette.primary, fg: "#fff" },
   };
   const graded = practice || lastResult !== null;
+  const [hintFor, setHintFor] = useState<number | null>(null);
+  const sprint = question.category === SPRINT_CATEGORY;
+  const [sourceLabel, sourceUrl] = (question.source_excerpt || "").split("\n");
 
   const gradientButton = (label: string, onPress: () => void) => (
     <TouchableOpacity onPress={onPress}>
@@ -84,7 +90,12 @@ export const StudyCard: React.FC<StudyCardProps> = ({
         </View>
       )}
 
-      {!!question.hint && (
+      {!!question.hint && sprint && !showAnswer && hintFor !== question.id && (
+        <TouchableOpacity onPress={() => setHintFor(question.id)} accessibilityRole="button">
+          <Text style={{ color: palette.primary, fontWeight: "800", textDecorationLine: "underline" }}>Hiện gợi ý</Text>
+        </TouchableOpacity>
+      )}
+      {!!question.hint && (!sprint || hintFor === question.id) && (
         <View style={[styles.hintBox, { backgroundColor: palette.surfaceLow }]}>
           <Ionicons name="bulb-outline" size={16} color={palette.primary} />
           <Text style={{ color: palette.onSurfaceVariant, fontSize: 13, flex: 1, fontStyle: "italic" }}>
@@ -99,7 +110,7 @@ export const StudyCard: React.FC<StudyCardProps> = ({
             const answered = lastResult !== null;
             let bg = palette.surfaceLow;
             let txt = palette.onSurface;
-            if (answered && idx === question.correct_index) {
+            if (answered && !deferFeedback && idx === question.correct_index) {
               bg = palette.successBg;
               txt = palette.successText;
             } else if (answered && selectedOpt === idx) {
@@ -123,13 +134,27 @@ export const StudyCard: React.FC<StudyCardProps> = ({
         gradientButton("Lật xem đáp án", onFlip)
       ) : null}
 
-      {showAnswer && (
+      {deferFeedback && lastResult && gradientButton(nextLabel, onNext)}
+      {showAnswer && !deferFeedback && (
         <View style={{ gap: 12 }}>
           <View style={[styles.answerBox, { backgroundColor: palette.surfaceContainer }]}>
             <Text style={{ color: palette.primary, fontSize: 11, fontWeight: "800", textTransform: "uppercase" }}>
               Đáp án chuẩn {lastResult && !practice ? `· +${lastResult.xp_earned} XP · Ôn sau ${lastResult.interval_days} ngày` : ""}
             </Text>
             <Text style={{ color: palette.onSurface, fontSize: 14, lineHeight: 20 }}>{question.answer}</Text>
+            {sprint && selectedOpt !== null && (lastResult || practice) && (
+              <Text style={{ color: palette.onSurface, fontSize: 13 }}>Bạn chọn: {question.options[selectedOpt]} · Đáp án: {question.options[question.correct_index]}</Text>
+            )}
+            {sprint && !!sourceLabel && (
+              <View style={{ gap: 6 }}>
+                <Text style={{ color: palette.onSurfaceVariant, fontSize: 12 }}>{sourceLabel}</Text>
+                {!!sourceUrl && /^https:\/\/(developers\.google\.com|docs\.python\.org|openstax\.org)\//.test(sourceUrl) && (
+                  <TouchableOpacity accessibilityRole="link" onPress={() => void Linking.openURL(sourceUrl).catch(() => Alert.alert("Không mở được nguồn", sourceUrl))}>
+                    <Text style={{ color: palette.primary, textDecorationLine: "underline", fontWeight: "800" }}>Mở đúng mục tài liệu</Text>
+                  </TouchableOpacity>
+                )}
+              </View>
+            )}
           </View>
 
           {graded ? (

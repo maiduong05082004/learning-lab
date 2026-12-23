@@ -140,6 +140,8 @@ export interface ContentPack {
   category: string;
   question_count: number;
   installed_count: number;
+  study_plan?: { day: string; name: string; goal: string; minutes: number; question_count: number; reviewed_count: number }[];
+  references?: { title: string; note: string; url: string }[];
 }
 
 export interface PackInstallResponse {

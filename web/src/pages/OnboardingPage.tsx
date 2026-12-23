@@ -115,7 +115,7 @@ export const OnboardingPage: React.FC<{
                 Chào {user.username}! Bạn muốn học gì?
               </h1>
               <p className="text-sm text-on-surface-variant dark:text-slate-400 mt-2">
-                Chọn một hoặc nhiều chủ đề. Mỗi chủ đề là một gói 12 câu hỏi được thêm vào Vault để học ngay. Bạn có thể
+                Chọn một hoặc nhiều chủ đề. Các gói có số câu riêng và sẽ được thêm vào Vault để học ngay. Bạn có thể
                 thêm gói khác sau trong Profile → Thư viện câu hỏi.
               </p>
               {user.is_guest && onSignIn && (
@@ -140,7 +140,7 @@ export const OnboardingPage: React.FC<{
               </p>
             )}
             <div className="grid gap-3 sm:grid-cols-2">
-              {packs?.map((pack) => {
+              {packs?.slice().sort((a, b) => Number(b.id === "vinuni-ai-sprint") - Number(a.id === "vinuni-ai-sprint")).map((pack) => {
                 const on = selected.includes(pack.id);
                 return (
                   <button
@@ -159,7 +159,7 @@ export const OnboardingPage: React.FC<{
                   >
                     <span className="material-symbols-outlined text-primary mt-0.5">{PACK_ICONS[pack.id] ?? "library_books"}</span>
                     <span className="flex-1 min-w-0">
-                      <span className="block font-headline font-extrabold">{pack.title}</span>
+                      <span className="block font-headline font-extrabold">{pack.title} · {pack.question_count} câu</span>
                       <span className="block text-xs text-on-surface-variant dark:text-slate-400 mt-1">{pack.description}</span>
                     </span>
                     <span className={`material-symbols-outlined ${on ? "text-primary material-symbols-filled" : "text-outline-variant"}`}>

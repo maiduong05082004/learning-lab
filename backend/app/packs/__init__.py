@@ -27,9 +27,11 @@ class PackQuestion(BaseModel):
     options: list[str] = Field(min_length=4, max_length=4)
     correct_index: int = Field(ge=0, le=3)
     difficulty: Literal["beginner", "intermediate", "advanced"]
+    track: str | None = Field(default=None, max_length=60)
     starter_order: int | None = Field(default=None, ge=1)
+    source_excerpt: str = Field(default="", max_length=1000)
 
-    @field_validator("topic_tag", "question", "hint", "answer", "code_snippet")
+    @field_validator("topic_tag", "question", "hint", "answer", "code_snippet", "source_excerpt")
     @classmethod
     def _no_outer_whitespace(cls, value: str) -> str:
         # Installed cards are matched to pack cards by exact question text; the Vault stores stripped text.
@@ -45,6 +47,23 @@ class PackQuestion(BaseModel):
         return value
 
 
+class PackStudyDay(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    day: str = Field(pattern=r"^\d{2}/\d{2}$")
+    name: str = Field(min_length=2, max_length=80)
+    goal: str = Field(min_length=2, max_length=300)
+    minutes: int = Field(ge=1, le=180)
+
+
+class PackReference(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    title: str = Field(min_length=2, max_length=120)
+    note: str = Field(min_length=2, max_length=350)
+    url: str = Field(pattern=r"^https://[^\s]+$", max_length=500)
+
+
 class ContentPack(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -53,13 +72,21 @@ class ContentPack(BaseModel):
     description: str = Field(min_length=2, max_length=300)
     category: str = Field(min_length=2, max_length=80)
     order: int = Field(ge=1, description="Position in the library, easiest topic first")
-    questions: list[PackQuestion] = Field(min_length=1, max_length=50)
+    questions: list[PackQuestion] = Field(min_length=1, max_length=200)
+    study_plan: list[PackStudyDay] = Field(default_factory=list, max_length=10)
+    references: list[PackReference] = Field(default_factory=list, max_length=10)
 
     @model_validator(mode="after")
     def _unique_questions(self) -> "ContentPack":
         texts = [q.question for q in self.questions]
         if len(set(texts)) != len(texts):
             raise ValueError(f"gói {self.id} có câu hỏi trùng nhau")
+        if self.study_plan:
+            days = [d.day for d in self.study_plan]
+            if len(days) != len(set(days)) or any(not any(q.topic_tag.startswith(day + " · ") for q in self.questions) for day in days):
+                raise ValueError("Lộ trình phải có ngày duy nhất và ít nhất một câu cho mỗi ngày")
+            if any(not any(q.topic_tag.startswith(day + " · ") for day in days) for q in self.questions):
+                raise ValueError("Mỗi câu trong gói lộ trình phải thuộc một ngày đã khai báo")
         return self
 
 
@@ -83,7 +110,11 @@ def load_packs(directory: Path = PACK_DIR) -> dict[str, ContentPack]:
 
 def card_fields(pack: ContentPack, question: PackQuestion) -> dict[str, Any]:
     """The Vault fields of one pack card (everything except bookkeeping such as ``starter_order``)."""
-    return {"category": pack.category, **question.model_dump(exclude={"starter_order"})}
+    fields = {"category": pack.category, **question.model_dump(exclude={"starter_order", "track"})}
+    # Preserve the legacy starter layout when no source is supplied.
+    if not question.source_excerpt:
+        fields.pop("source_excerpt", None)
+    return fields
 
 
 def starter_questions(packs: dict[str, ContentPack]) -> list[dict[str, Any]]:

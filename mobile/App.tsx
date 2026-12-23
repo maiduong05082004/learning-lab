@@ -57,6 +57,7 @@ function LearningLabApp() {
   const [user, setUser] = useState<UserProfile | null>(null);
   const [dueCount, setDueCount] = useState(0);
   const [activeTab, setActiveTab] = useState<TabKey>("learn");
+  const [learnCategory, setLearnCategory] = useState("All");
   const [subView, setSubView] = useState<ProfileSubView>("main");
   const [darkMode, setDarkMode] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -160,6 +161,7 @@ function LearningLabApp() {
       reminderPromptedRef.current = false;
       setUser(null);
       setDueCount(0);
+      setLearnCategory("All");
       setActiveTab("learn");
       setSubView("main");
       setSignedOut(true);
@@ -249,6 +251,7 @@ function LearningLabApp() {
           user={user}
           onDone={(saved, reminder) => {
             setUser(saved);
+            setLearnCategory(saved.preferred_topics?.includes("AI Thực chiến") ? "AI Thực chiến" : "All");
             setActiveTab("learn");
             setSubView("main");
             if (reminder?.enabled) {
@@ -285,6 +288,7 @@ function LearningLabApp() {
       <View style={{ flex: 1 }}>
         {activeTab === "learn" && (
           <LearnScreen
+            initialCategory={learnCategory}
             palette={palette}
             onStudyProgress={() => {
               void refreshProfile();
@@ -304,7 +308,7 @@ function LearningLabApp() {
           <StatsScreen
             palette={palette}
             user={user}
-            onStartDueReview={() => setActiveTab("learn")}
+            onStartDueReview={() => { setLearnCategory("All"); setActiveTab("learn"); }}
           />
         )}
         {activeTab === "profile" && (
@@ -334,7 +338,8 @@ function LearningLabApp() {
                 palette={palette}
                 onBack={() => setSubView("main")}
                 onVaultChanged={() => void refreshProfile()}
-                onGoLearn={() => {
+                onGoLearn={(category) => {
+                  setLearnCategory(category);
                   setSubView("main");
                   setActiveTab("learn");
                 }}

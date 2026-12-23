@@ -80,13 +80,14 @@ def test_packs_load_in_learning_order_with_learn_categories():
         "algorithms-1", "algorithms-2", "algorithms-3", "nextjs",  # P15
         *MATH_PATHS["Toán phổ thông"], *MATH_PATHS["Giải tích"],  # P16
         *MATH_PATHS["Xác suất – Thống kê"], *MATH_PATHS["Đại số tuyến tính"],
+        "vinuni-ai-sprint",
     ]
     screens = {path: learn_categories(path) for path in LEARN_SCREENS}
     assert screens[LEARN_SCREENS[0]] == screens[LEARN_SCREENS[1]]
     for pack in PACKS.values():
         # A pack whose category has no chip could only be studied under "Tất cả chủ đề".
         assert pack.category in screens[LEARN_SCREENS[0]], pack.id
-        assert 10 <= len(pack.questions) <= 30, pack.id
+        assert 10 <= len(pack.questions) <= (200 if pack.id == "vinuni-ai-sprint" else 30), pack.id
 
 
 @pytest.mark.parametrize("category", ["Algorithms", *MATH_PATHS])
@@ -134,7 +135,7 @@ def test_the_longest_option_is_rarely_the_answer():
     total = sum(len(p.questions) for p in PACKS.values())
     assert strictly_longest_correct(PACKS.values()) / total <= 0.25  # no better than a blind guess
     for pack in PACKS.values():
-        assert strictly_longest_correct([pack]) <= 4, pack.id
+        assert strictly_longest_correct([pack]) <= (50 if pack.id == "vinuni-ai-sprint" else 4), pack.id
 
 
 def test_starter_cards_come_from_the_packs_in_order():
@@ -300,3 +301,97 @@ def test_two_installs_at_once_do_not_duplicate_cards(env, monkeypatch: pytest.Mo
     assert sorted(results) == [0, 12]
     texts = vault_questions(db_file, user_id)
     assert len(texts) == len(set(texts))
+
+
+def test_vinuni_sprint_content_and_python_outputs():
+    import contextlib
+    import io
+
+    pack = PACKS["vinuni-ai-sprint"]
+    assert len(pack.questions) == 200
+    assert [day.day for day in pack.study_plan] == ["22/12", "23/12", "24/12", "25/12"]
+    assert [sum(q.topic_tag.startswith(day.day + " · ") for q in pack.questions) for day in pack.study_plan] == [50, 50, 60, 40]
+    assert Counter(q.track for q in pack.questions) == {"AI": 40, "Python/data": 40, "Toán/xác suất": 30, "Logic": 30, "Tình huống": 20, "Đề thử": 40}
+    assert pack.references and "VinUni" in pack.references[0].title
+    assert Counter(q.correct_index for q in pack.questions) == {0: 50, 1: 50, 2: 50, 3: 50}
+    snippets = 0
+    for q in pack.questions:
+        assert q.source_excerpt.startswith("Bài tự soạn · ")
+        assert "\nhttps://" in q.source_excerpt
+        if q.topic_tag.startswith("25/12"):
+            assert q.hint == ""
+        if q.code_snippet:
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                exec(q.code_snippet, {})
+            assert out.getvalue().strip() == q.options[q.correct_index], q.question
+            snippets += 1
+    assert snippets >= 40
+
+
+def test_vinuni_install_day_filter_sources_and_reviewed_progress(env):
+    client, db_file = env
+    headers = auth(register(client, "sprint@example.com"))
+    initial = packs_by_id(client, headers["Authorization"].split()[1])["vinuni-ai-sprint"]
+    assert initial["installed_count"] == 0
+    assert [day["reviewed_count"] for day in initial["study_plan"]] == [0, 0, 0, 0]
+    res = client.post("/api/packs/vinuni-ai-sprint/install", headers=headers)
+    assert res.status_code == 200 and res.json()["added"] == 200
+    assert client.post("/api/packs/vinuni-ai-sprint/install", headers=headers).json()["added"] == 0
+    for day in (22, 23, 24, 25):
+        query = {"mode": "all", "category": "AI Thực chiến", "topic_prefix": f"{day}/12 · "}
+        cards = client.get("/api/study/queue", headers=headers, params=query).json()["items"]
+        assert len(cards) == 10
+        assert all(q["topic_tag"].startswith(f"{day}/12 · ") and q["source_excerpt"] for q in cards)
+        if day == 22:
+            card = cards[0]
+            assert client.post("/api/study/answer", headers=headers, json={
+                "question_id": card["id"], "quality": 5, "selected_option_index": card["correct_index"], "mode": "quiz"
+            }).json()["is_correct"] is True
+    mock = client.get("/api/study/queue", headers=headers, params={"mode":"all", "category":"AI Thực chiến", "topic_prefix":"25/12 · ", "limit":40}).json()["items"]
+    assert len(mock) == 40 and len({q["id"] for q in mock}) == 40
+    assert client.get("/api/study/queue", headers=headers, params={"mode":"weak", "category":"AI Thực chiến", "topic_prefix":"22/12 · "}).json()["items"] == []
+    assert client.post("/api/study/answer", headers=headers, json={
+        "question_id": card["id"], "quality": 1, "selected_option_index": (card["correct_index"] + 1) % 4, "mode": "quiz"
+    }).json()["is_correct"] is False
+    weak = client.get("/api/study/queue", headers=headers, params={"mode":"weak", "category":"AI Thực chiến", "topic_prefix":"22/12 · "}).json()["items"]
+    assert [q["id"] for q in weak] == [card["id"]]
+    # Literal prefix: SQL LIKE wildcards in client input must not broaden the selection.
+    assert client.get("/api/study/queue", headers=headers, params={"mode": "all", "topic_prefix": "%"}).json()["items"] == []
+    # A due queue that falls back to free practice must retain both the category and the date.
+    with sqlite3.connect(db_file) as conn:
+        conn.execute("UPDATE questions SET next_review_at = '2099-01-01T00:00:00+00:00'")
+    fallback = client.get("/api/study/queue", headers=headers, params={
+        "mode": "due", "category": "AI Thực chiến", "topic_prefix": "23/12 · "
+    }).json()
+    assert fallback["is_fallback_practice"] is True
+    assert len(fallback["items"]) == 10 and all(q["topic_tag"].startswith("23/12 · ") for q in fallback["items"])
+    after = client.get("/api/packs", headers=headers).json()["items"][-1]
+    assert [day["reviewed_count"] for day in after["study_plan"]] == [1, 0, 0, 0]
+    other = packs_by_id(client, register(client, "second-sprint@example.com"))["vinuni-ai-sprint"]
+    assert other["installed_count"] == 0 and all(day["reviewed_count"] == 0 for day in other["study_plan"])
+
+
+def test_upgrade_existing_vinuni_40_without_losing_progress(env, monkeypatch):
+    client, _ = env
+    headers = auth(register(client, "upgrade-sprint@example.com"))
+    expanded = PACKS["vinuni-ai-sprint"]
+    # The first 40 retain their original texts and tags; recreate the prior installed pack.
+    original = expanded.model_copy(update={"questions": expanded.questions[:40]})
+    monkeypatch.setitem(PACKS, "vinuni-ai-sprint", original)
+    assert client.post("/api/packs/vinuni-ai-sprint/install", headers=headers).json()["added"] == 40
+    params = {"mode": "all", "category": "AI Thực chiến", "topic_prefix": "22/12 · "}
+    card = client.get("/api/study/queue", headers=headers, params=params).json()["items"][0]
+    result = client.post("/api/study/answer", headers=headers, json={
+        "question_id": card["id"], "quality": 5, "selected_option_index": card["correct_index"], "mode": "quiz"
+    })
+    assert result.status_code == 200
+    monkeypatch.setitem(PACKS, "vinuni-ai-sprint", expanded)
+    res = client.post("/api/packs/vinuni-ai-sprint/install", headers=headers).json()
+    assert res["added"] == 160 and res["pack"]["installed_count"] == 200
+    assert res["pack"]["study_plan"][0]["reviewed_count"] == 1
+    full = client.get("/api/study/queue", headers=headers, params={**params, "limit": 50}).json()["items"]
+    assert len(full) == 50
+    assert next(q for q in full if q["id"] == card["id"])["times_reviewed"] == 1
+    assert full[-1]["id"] == card["id"]  # unseen cards first
+    assert client.post("/api/packs/vinuni-ai-sprint/install", headers=headers).json()["added"] == 0
