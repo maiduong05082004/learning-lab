@@ -33,7 +33,7 @@
   "references": [
     {
       "title": "VinUni — thông tin tuyển sinh chính thức",
-      "note": "Mục III.2 Vòng 2, dòng 143–145 của bản đọc 22/12/2026. Phạm vi gồm logic, lập trình/dữ liệu cơ bản và tình huống. Chưa có điểm đạt, số câu hay thời lượng chính thức của Khóa VI trong phần công bố này.",
+      "note": "Mục III.2 Vòng 2. Phạm vi gồm logic, lập trình/dữ liệu cơ bản và tình huống. Chưa có điểm đạt, số câu hay thời lượng chính thức của Khóa VI trong phần công bố này.",
       "url": "https://vinuni.edu.vn/vi/thong-tin-tuyen-sinh-chuong-trinh-dao-tao-nhan-tai-ai-thuc-chien-khoa-co-ban/#:~:text=V%C3%B2ng%202"
     },
     {
@@ -48,12 +48,12 @@
     },
     {
       "title": "OpenStax Statistics",
-      "note": "§3.3: luật nhân, luật cộng, ví dụ không hoàn lại. Xem dòng 25–46 trong bản đọc 22/12/2026.",
+      "note": "§3.3: luật nhân, luật cộng, ví dụ không hoàn lại.",
       "url": "https://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability"
     },
     {
       "title": "OpenStax Contemporary Mathematics",
-      "note": "§2.5, Example 2.23 và Your Turn 2.23: đảo, phủ định, phản đảo; dòng 94–128 bản đọc 22/12/2026.",
+      "note": "§2.5, Example 2.23 và Your Turn 2.23: đảo, phủ định, phản đảo.",
       "url": "https://openstax.org/books/contemporary-mathematics/pages/2-5-equivalent-statements"
     },
     {
@@ -102,8 +102,8 @@
     },
     {
       "topic_tag": "22/12 · Ma trận nhầm lẫn",
-      "question": "AI đánh dấu một đơn bình thường là gian lận. Tình huống này thuộc loại nào?",
-      "hint": "Lớp dương là đơn gian lận.",
+      "question": "Lớp dương là đơn gian lận. AI đánh dấu một đơn bình thường là gian lận. Tình huống này thuộc loại nào?",
+      "hint": "So sánh dự đoán với nhãn thật.",
       "answer": "FP (False Positive), vì AI dự đoán dương trong khi nhãn thật là âm. FN là trường hợp ngược lại: đơn gian lận bị bỏ qua.",
       "code_snippet": "",
       "options": [
@@ -182,7 +182,7 @@
       ],
       "correct_index": 0,
       "difficulty": "beginner",
-      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Accuracy; dòng 47–56 bản đọc ngày 22/12/2026\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=Accuracy",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Accuracy\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=Accuracy",
       "track": "AI"
     },
     {
@@ -199,12 +199,12 @@
       ],
       "correct_index": 3,
       "difficulty": "intermediate",
-      "source_excerpt": "Bài tự soạn · Google ML Crash Course — F1 score; dòng 107–114 bản đọc ngày 22/12/2026\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=F1%20score",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — F1 score\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=F1%20score",
       "track": "AI"
     },
     {
       "topic_tag": "22/12 · Mất cân bằng",
-      "question": "100 đơn gồm 99 đơn thường và 1 đơn gian lận. AI luôn dự đoán “thường”. Nhận xét đúng là gì?",
+      "question": "100 đơn gồm 99 đơn thường và 1 đơn gian lận (lớp dương: đơn gian lận). AI luôn dự đoán “thường”. Nhận xét đúng là gì?",
       "hint": "Accuracy cao không đảm bảo bắt được đơn hiếm.",
       "answer": "Accuracy=99%, Recall lớp gian lận=0% (TP=0, FN=1). Precision chưa xác định theo công thức vì không dự đoán dương nào. Đây là lý do cần nhìn nhiều chỉ số.",
       "code_snippet": "",
@@ -216,13 +216,13 @@
       ],
       "correct_index": 1,
       "difficulty": "intermediate",
-      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Accuracy; dòng 47–56 bản đọc ngày 22/12/2026\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=Accuracy",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Accuracy\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=Accuracy",
       "track": "AI"
     },
     {
       "topic_tag": "22/12 · Chọn metric",
-      "question": "Một hệ thống lọc thư: bỏ sót thư spam bị xem là lỗi nghiêm trọng hơn báo nhầm. Nên ưu tiên chỉ số nào?",
-      "hint": "Bỏ sót là FN; cần tăng tỷ lệ phát hiện dương thật.",
+      "question": "Hệ thống phát hiện đơn gian lận (lớp dương): bỏ sót đơn gian lận bị xem là lỗi nghiêm trọng hơn báo nhầm. Nên ưu tiên chỉ số nào?",
+      "hint": "Bỏ sót là FN; chỉ số nào có FN ở mẫu số?",
       "answer": "Ưu tiên Recall, vì Recall đo mức độ phát hiện các trường hợp dương thật. Vẫn giám sát Precision để không gây quá nhiều FP.",
       "code_snippet": "",
       "options": [
@@ -233,7 +233,7 @@
       ],
       "correct_index": 0,
       "difficulty": "beginner",
-      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Guidance; dòng 100–106 bản đọc ngày 22/12/2026\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=Metric%20%20%20Guidance",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Guidance\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=Metric%20%20%20Guidance",
       "track": "AI"
     },
     {
@@ -267,7 +267,7 @@
       ],
       "correct_index": 3,
       "difficulty": "beginner",
-      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.1 if Statements; dòng 5–22 bản đọc ngày 22/12/2026\nhttps://docs.python.org/3/tutorial/controlflow.html#if-statements",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.1 if Statements\nhttps://docs.python.org/3/tutorial/controlflow.html#if-statements",
       "track": "Python/data"
     },
     {
@@ -284,7 +284,7 @@
       ],
       "correct_index": 1,
       "difficulty": "beginner",
-      "source_excerpt": "Bài tự soạn · Python Tutorial — §5.1 More on Lists; dòng 5–42 bản đọc ngày 22/12/2026\nhttps://docs.python.org/3/tutorial/datastructures.html#more-on-lists",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5.1 More on Lists\nhttps://docs.python.org/3/tutorial/datastructures.html#more-on-lists",
       "track": "Python/data"
     },
     {
@@ -301,7 +301,7 @@
       ],
       "correct_index": 2,
       "difficulty": "beginner",
-      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.2 for Statements; dòng 25–35 bản đọc ngày 22/12/2026\nhttps://docs.python.org/3/tutorial/controlflow.html#for-statements",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.2 for Statements\nhttps://docs.python.org/3/tutorial/controlflow.html#for-statements",
       "track": "Python/data"
     },
     {
@@ -318,7 +318,7 @@
       ],
       "correct_index": 0,
       "difficulty": "beginner",
-      "source_excerpt": "Bài tự soạn · Python Tutorial — §5.5 Dictionaries; dòng 359–362 và ví dụ tiếp theo\nhttps://docs.python.org/3/tutorial/datastructures.html#dictionaries",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5.5 Dictionaries\nhttps://docs.python.org/3/tutorial/datastructures.html#dictionaries",
       "track": "Python/data"
     },
     {
@@ -335,7 +335,7 @@
       ],
       "correct_index": 1,
       "difficulty": "beginner",
-      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.2 for Statements; dòng 25–35 bản đọc ngày 22/12/2026\nhttps://docs.python.org/3/tutorial/controlflow.html#for-statements",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.2 for Statements\nhttps://docs.python.org/3/tutorial/controlflow.html#for-statements",
       "track": "Python/data"
     },
     {
@@ -352,14 +352,14 @@
       ],
       "correct_index": 3,
       "difficulty": "beginner",
-      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.1 if Statements; dòng 5–22 bản đọc ngày 22/12/2026\nhttps://docs.python.org/3/tutorial/controlflow.html#if-statements",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.1 if Statements\nhttps://docs.python.org/3/tutorial/controlflow.html#if-statements",
       "track": "Python/data"
     },
     {
       "topic_tag": "23/12 · Lọc đơn hàng",
       "question": "Tổng tiền từ những đơn đã thanh toán là bao nhiêu?",
       "hint": "Chỉ cộng nếu status đúng với điều kiện if.",
-      "answer": "Chỉ đơn paid có giá 120 và 80 được cộng: 200. Đơn pending giá 300 bị bỏ qua. Tương tự WHERE status=paid và SUM(price).",
+      "answer": "Chỉ đơn paid có giá 120 và 80 được cộng: 200. Đơn pending giá 300 bị bỏ qua. Tương tự WHERE status = 'paid' và SUM(price).",
       "code_snippet": "orders = [(\"paid\", 120), (\"pending\", 300), (\"paid\", 80)]\ntotal = 0\nfor status, price in orders:\n    if status == \"paid\":\n        total += price\nprint(total)",
       "options": [
         "500",
@@ -369,7 +369,7 @@
       ],
       "correct_index": 2,
       "difficulty": "beginner",
-      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.1 if Statements; dòng 5–22 bản đọc ngày 22/12/2026\nhttps://docs.python.org/3/tutorial/controlflow.html#if-statements",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.1 if Statements\nhttps://docs.python.org/3/tutorial/controlflow.html#if-statements",
       "track": "Python/data"
     },
     {
@@ -386,12 +386,12 @@
       ],
       "correct_index": 1,
       "difficulty": "intermediate",
-      "source_excerpt": "Bài tự soạn · Python Tutorial — §5.5 Dictionaries; dòng 359–362 và ví dụ tiếp theo\nhttps://docs.python.org/3/tutorial/datastructures.html#dictionaries",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5.5 Dictionaries\nhttps://docs.python.org/3/tutorial/datastructures.html#dictionaries",
       "track": "Python/data"
     },
     {
       "topic_tag": "23/12 · Hàm",
-      "question": "Đoạn code sau trả về gì?",
+      "question": "Đoạn code sau in ra gì?",
       "hint": "return trả giá trị về nơi gọi.",
       "answer": "add(3,4) trả về 7; print in 7. Hàm giúp tách việc tính toán để tái sử dụng và kiểm thử.",
       "code_snippet": "def add(a, b):\n    return a + b\nprint(add(3, 4))",
@@ -420,7 +420,7 @@
       ],
       "correct_index": 0,
       "difficulty": "intermediate",
-      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.2 for Statements; dòng 25–35 bản đọc ngày 22/12/2026\nhttps://docs.python.org/3/tutorial/controlflow.html#for-statements",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.2 for Statements\nhttps://docs.python.org/3/tutorial/controlflow.html#for-statements",
       "track": "Python/data"
     },
     {
@@ -437,7 +437,7 @@
       ],
       "correct_index": 1,
       "difficulty": "beginner",
-      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 The Multiplication Rule; dòng 25–35 bản đọc ngày 22/12/2026\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability#:~:text=The%20Multiplication%20Rule",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.1 Terminology (equally likely)\nhttps://openstax.org/books/statistics/pages/3-1-terminology",
       "track": "Toán/xác suất"
     },
     {
@@ -454,7 +454,7 @@
       ],
       "correct_index": 2,
       "difficulty": "intermediate",
-      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 The Multiplication Rule; dòng 25–35 bản đọc ngày 22/12/2026\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability#:~:text=The%20Multiplication%20Rule",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 The Multiplication Rule\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability#:~:text=The%20Multiplication%20Rule",
       "track": "Toán/xác suất"
     },
     {
@@ -471,7 +471,7 @@
       ],
       "correct_index": 0,
       "difficulty": "intermediate",
-      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 The Multiplication Rule; dòng 25–35 bản đọc ngày 22/12/2026\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability#:~:text=The%20Multiplication%20Rule",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 The Multiplication Rule\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability#:~:text=The%20Multiplication%20Rule",
       "track": "Toán/xác suất"
     },
     {
@@ -488,7 +488,7 @@
       ],
       "correct_index": 3,
       "difficulty": "intermediate",
-      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 The Multiplication Rule; dòng 25–35 bản đọc ngày 22/12/2026\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability#:~:text=The%20Multiplication%20Rule",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 The Multiplication Rule\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability#:~:text=The%20Multiplication%20Rule",
       "track": "Toán/xác suất"
     },
     {
@@ -505,7 +505,7 @@
       ],
       "correct_index": 0,
       "difficulty": "beginner",
-      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 The Addition Rule; dòng 36–46 bản đọc ngày 22/12/2026\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability#:~:text=The%20Addition%20Rule",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 The Addition Rule\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability#:~:text=The%20Addition%20Rule",
       "track": "Toán/xác suất"
     },
     {
@@ -522,7 +522,7 @@
       ],
       "correct_index": 3,
       "difficulty": "beginner",
-      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.5 Example 2.23; dòng 94–108 bản đọc ngày 22/12/2026\nhttps://openstax.org/books/contemporary-mathematics/pages/2-5-equivalent-statements#:~:text=Example%202.23",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.5 Example 2.23\nhttps://openstax.org/books/contemporary-mathematics/pages/2-5-equivalent-statements#:~:text=Example%202.23",
       "track": "Logic"
     },
     {
@@ -539,7 +539,7 @@
       ],
       "correct_index": 1,
       "difficulty": "beginner",
-      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.5 Example 2.23; dòng 94–108 bản đọc ngày 22/12/2026\nhttps://openstax.org/books/contemporary-mathematics/pages/2-5-equivalent-statements#:~:text=Example%202.23",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.5 Example 2.23\nhttps://openstax.org/books/contemporary-mathematics/pages/2-5-equivalent-statements#:~:text=Example%202.23",
       "track": "Logic"
     },
     {
@@ -573,7 +573,7 @@
       ],
       "correct_index": 3,
       "difficulty": "intermediate",
-      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Datasets: Dividing the original dataset; tình huống hiệu năng thực tế kém, dòng 125–128 bản đọc 22/12/2026\nhttps://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets#:~:text=Determine%20how%20the%20original%20dataset",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Datasets: Dividing the original dataset; tình huống hiệu năng thực tế kém\nhttps://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets#:~:text=Determine%20how%20the%20original%20dataset",
       "track": "Tình huống"
     },
     {
@@ -624,7 +624,7 @@
       ],
       "correct_index": 0,
       "difficulty": "intermediate",
-      "source_excerpt": "Bài tự soạn · Google ML Crash Course — F1 score; dòng 107–114 bản đọc ngày 22/12/2026\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=F1%20score",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — F1 score\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=F1%20score",
       "track": "Đề thử"
     },
     {
@@ -641,7 +641,7 @@
       ],
       "correct_index": 1,
       "difficulty": "beginner",
-      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.2 for Statements; dòng 25–35 bản đọc ngày 22/12/2026\nhttps://docs.python.org/3/tutorial/controlflow.html#for-statements",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.2 for Statements\nhttps://docs.python.org/3/tutorial/controlflow.html#for-statements",
       "track": "Đề thử"
     },
     {
@@ -658,7 +658,7 @@
       ],
       "correct_index": 3,
       "difficulty": "beginner",
-      "source_excerpt": "Bài tự soạn · Python Tutorial — §5.5 Dictionaries; dòng 359–362 và ví dụ tiếp theo\nhttps://docs.python.org/3/tutorial/datastructures.html#dictionaries",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §5.5 Dictionaries\nhttps://docs.python.org/3/tutorial/datastructures.html#dictionaries",
       "track": "Đề thử"
     },
     {
@@ -675,7 +675,7 @@
       ],
       "correct_index": 2,
       "difficulty": "beginner",
-      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.1 if Statements; dòng 5–22 bản đọc ngày 22/12/2026\nhttps://docs.python.org/3/tutorial/controlflow.html#if-statements",
+      "source_excerpt": "Bài tự soạn · Python Tutorial — §4.1 if Statements\nhttps://docs.python.org/3/tutorial/controlflow.html#if-statements",
       "track": "Đề thử"
     },
     {
@@ -692,7 +692,7 @@
       ],
       "correct_index": 1,
       "difficulty": "intermediate",
-      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 The Multiplication Rule; dòng 25–35 bản đọc ngày 22/12/2026\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability#:~:text=The%20Multiplication%20Rule",
+      "source_excerpt": "Bài tự soạn · OpenStax Statistics — §3.3 The Multiplication Rule\nhttps://openstax.org/books/statistics/pages/3-3-two-basic-rules-of-probability#:~:text=The%20Multiplication%20Rule",
       "track": "Đề thử"
     },
     {
@@ -709,7 +709,7 @@
       ],
       "correct_index": 0,
       "difficulty": "intermediate",
-      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.5 Example 2.23; dòng 94–108 bản đọc ngày 22/12/2026\nhttps://openstax.org/books/contemporary-mathematics/pages/2-5-equivalent-statements#:~:text=Example%202.23",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.5 Example 2.23\nhttps://openstax.org/books/contemporary-mathematics/pages/2-5-equivalent-statements#:~:text=Example%202.23",
       "track": "Đề thử"
     },
     {
@@ -731,7 +731,7 @@
     },
     {
       "topic_tag": "25/12 · Thi thử · Sản phẩm",
-      "question": "Sai sót báo nhầm đơn bình thường gây mất khách nhiều hơn bỏ sót. Nên kiểm soát chỉ số nào để dự đoán dương đáng tin hơn?",
+      "question": "Hệ thống phát hiện đơn gian lận (lớp dương). Báo nhầm đơn bình thường gây mất khách nhiều hơn bỏ sót. Nên kiểm soát chỉ số nào để dự đoán dương đáng tin hơn?",
       "hint": "",
       "answer": "Precision phản ánh số dự đoán dương đúng trong tổng dự đoán dương. Nếu FP tốn kém, cũng theo dõi FPR và cân bằng Recall theo tác động kinh doanh.",
       "code_snippet": "",
@@ -743,7 +743,7 @@
       ],
       "correct_index": 0,
       "difficulty": "intermediate",
-      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Guidance; dòng 100–106 bản đọc ngày 22/12/2026\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=Metric%20%20%20Guidance",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Guidance\nhttps://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall#:~:text=Metric%20%20%20Guidance",
       "track": "Đề thử"
     },
     {
@@ -760,7 +760,7 @@
       ],
       "correct_index": 2,
       "difficulty": "intermediate",
-      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Datasets: Dividing the original dataset; tình huống hiệu năng thực tế kém, dòng 125–128 bản đọc 22/12/2026\nhttps://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets#:~:text=Determine%20how%20the%20original%20dataset",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Datasets: Dividing the original dataset; tình huống hiệu năng thực tế kém\nhttps://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets#:~:text=Determine%20how%20the%20original%20dataset",
       "track": "Đề thử"
     },
     {
@@ -828,7 +828,7 @@
       ],
       "correct_index": 2,
       "difficulty": "beginner",
-      "source_excerpt": "Bài tự soạn · Google Introduction to ML — Supervised / Unsupervised learning\nhttps://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+      "source_excerpt": "Bài tự soạn · Google Introduction to ML — Supervised learning: feature, label, inference\nhttps://developers.google.com/machine-learning/intro-to-ml/supervised",
       "track": "AI"
     },
     {
@@ -845,7 +845,7 @@
       ],
       "correct_index": 0,
       "difficulty": "beginner",
-      "source_excerpt": "Bài tự soạn · Google Introduction to ML — Supervised / Unsupervised learning\nhttps://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+      "source_excerpt": "Bài tự soạn · Google Introduction to ML — Supervised learning: feature, label, inference\nhttps://developers.google.com/machine-learning/intro-to-ml/supervised",
       "track": "AI"
     },
     {
@@ -879,13 +879,13 @@
       ],
       "correct_index": 3,
       "difficulty": "beginner",
-      "source_excerpt": "Bài tự soạn · Google Introduction to ML — Supervised / Unsupervised learning\nhttps://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+      "source_excerpt": "Bài tự soạn · Google Introduction to ML — Supervised learning: feature, label, inference\nhttps://developers.google.com/machine-learning/intro-to-ml/supervised",
       "track": "AI"
     },
     {
       "topic_tag": "22/12 · Ma trận nhầm lẫn",
       "question": "AI dự đoán không lỗi và sản phẩm thực sự không lỗi, nếu lỗi là lớp dương. Đây là gì?",
-      "hint": "Cả hai đều âm.",
+      "hint": "Xác định lớp dương, rồi so dự đoán với nhãn thật.",
       "answer": "True Negative là dự đoán âm đúng.",
       "code_snippet": "",
       "options": [
@@ -986,7 +986,7 @@
     },
     {
       "topic_tag": "22/12 · Chỉ số",
-      "question": "Bộ lọc chặn nhầm nhiều thư hợp lệ. Muốn số thư bị chặn thực sự là spam cao hơn, ưu tiên chỉ số gì?",
+      "question": "Bộ lọc chặn nhầm nhiều thư hợp lệ. Muốn tỷ lệ thư thực sự là spam trong số thư bị chặn cao hơn, ưu tiên chỉ số gì?",
       "hint": "Nhìn các thư bị chặn.",
       "answer": "Precision đo chất lượng của các dự đoán dương; tăng nó giúp giảm tỷ trọng báo nhầm.",
       "code_snippet": "",
@@ -1117,7 +1117,7 @@
       ],
       "correct_index": 3,
       "difficulty": "beginner",
-      "source_excerpt": "Bài tự soạn · Google MLCC — Overfitting and generalization\nhttps://developers.google.com/machine-learning/crash-course/overfitting/overfitting",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Datasets: Dividing the original dataset\nhttps://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets",
       "track": "AI"
     },
     {
@@ -1134,7 +1134,7 @@
       ],
       "correct_index": 0,
       "difficulty": "intermediate",
-      "source_excerpt": "Bài tự soạn · Google MLCC — Overfitting and generalization\nhttps://developers.google.com/machine-learning/crash-course/overfitting/overfitting",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Datasets: Dividing the original dataset\nhttps://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets",
       "track": "AI"
     },
     {
@@ -1151,7 +1151,7 @@
       ],
       "correct_index": 3,
       "difficulty": "beginner",
-      "source_excerpt": "Bài tự soạn · Google MLCC — Overfitting and generalization\nhttps://developers.google.com/machine-learning/crash-course/overfitting/overfitting",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Datasets: Dividing the original dataset\nhttps://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets",
       "track": "AI"
     },
     {
@@ -1185,7 +1185,7 @@
       ],
       "correct_index": 2,
       "difficulty": "intermediate",
-      "source_excerpt": "Bài tự soạn · Google MLCC — Transforming data\nhttps://developers.google.com/machine-learning/crash-course/overfitting/transforming-data",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Numerical data: Normalization\nhttps://developers.google.com/machine-learning/crash-course/numerical-data/normalization",
       "track": "AI"
     },
     {
@@ -1207,9 +1207,9 @@
     },
     {
       "topic_tag": "22/12 · Rò rỉ dữ liệu",
-      "question": "Dự đoán đơn có bị trả lại trước khi giao, nhưng dùng ngày hoàn tiền làm feature. Sai ở đâu?",
+      "question": "Trước khi giao hàng, mô hình dự đoán đơn có bị trả lại không, nhưng lại dùng ngày hoàn tiền làm feature. Sai ở đâu?",
       "hint": "Feature có sẵn khi dự đoán không?",
-      "answer": "Ngày hoàn tiền chưa tồn tại tại thời điểm dự đoán; dùng nó làm đánh giá ảo cao.",
+      "answer": "Ngày hoàn tiền chưa tồn tại tại thời điểm dự đoán; dùng nó khiến kết quả đánh giá cao ảo.",
       "code_snippet": "",
       "options": [
         "Ngưỡng phân loại quá thấp",
@@ -1243,7 +1243,7 @@
       "topic_tag": "22/12 · Chỉ số",
       "question": "Một model luôn dự đoán âm, trong dữ liệu có 15 dương và 85 âm. Recall lớp dương là?",
       "hint": "Không hề bắt được dương thật.",
-      "answer": "TP=0, FN=15 nên recall=0%; accuracy có thể cao 85%.",
+      "answer": "TP=0, FN=15 nên recall=0%; accuracy vẫn là 85%.",
       "code_snippet": "",
       "options": [
         "15%",
@@ -1309,7 +1309,7 @@
     },
     {
       "topic_tag": "22/12 · Chuỗi",
-      "question": "Python: đoạn cắt từ chỉ số 1 đến trước 4 trả về gì?",
+      "question": "Python: 'abcdEF'[1:4] trả về gì?",
       "hint": "Điểm dừng không được lấy.",
       "answer": "Slice lấy 1, 2, 3 và loại chỉ số 4.",
       "code_snippet": "print('abcdEF'[1:4])",
@@ -1377,7 +1377,7 @@
     },
     {
       "topic_tag": "22/12 · Boolean",
-      "question": "Python: biểu thức kết hợp and/or sau có giá trị gì?",
+      "question": "Python: biểu thức and sau có giá trị gì?",
       "hint": "Tính từng vế.",
       "answer": "Vế đầu đúng nhưng vế sau sai; and cần cả hai đúng.",
       "code_snippet": "print(3 < 5 and 8 == 7)",
@@ -1695,7 +1695,7 @@
       ],
       "correct_index": 1,
       "difficulty": "beginner",
-      "source_excerpt": "Bài tự soạn · Python Tutorial — §3 Numbers and text\nhttps://docs.python.org/3/tutorial/introduction.html",
+      "source_excerpt": "Bài tự soạn · Python Library Reference — str.split\nhttps://docs.python.org/3/library/stdtypes.html#str.split",
       "track": "Python/data"
     },
     {
@@ -1734,7 +1734,7 @@
     },
     {
       "topic_tag": "23/12 · Dữ liệu",
-      "question": "Python: lọc đơn hoàn thành có phần trăm nào?",
+      "question": "Python: tỷ lệ phần trăm đơn 'ok' là bao nhiêu?",
       "hint": "Đếm ok và chia tổng.",
       "answer": "3 trên 4 đơn là 75%.",
       "code_snippet": "orders = ['ok','fail','ok','ok']\nprint(100 * orders.count('ok') // len(orders))",
@@ -2120,7 +2120,7 @@
       ],
       "correct_index": 2,
       "difficulty": "beginner",
-      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.3 Truth tables\nhttps://openstax.org/books/contemporary-mathematics/pages/2-3-constructing-truth-tables",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §7.1 The Multiplication Rule for Counting\nhttps://openstax.org/books/contemporary-mathematics/pages/7-1-the-multiplication-rule-for-counting",
       "track": "Toán/xác suất"
     },
     {
@@ -2154,7 +2154,7 @@
       ],
       "correct_index": 0,
       "difficulty": "intermediate",
-      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.3 Truth tables\nhttps://openstax.org/books/contemporary-mathematics/pages/2-3-constructing-truth-tables",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §7.3 Combinations\nhttps://openstax.org/books/contemporary-mathematics/pages/7-3-combinations",
       "track": "Toán/xác suất"
     },
     {
@@ -2307,14 +2307,14 @@
       ],
       "correct_index": 2,
       "difficulty": "intermediate",
-      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — Ch. 2 Logic; §§2.4–2.7\nhttps://openstax.org/books/contemporary-mathematics/pages/2-introduction",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.1 Statements and Quantifiers\nhttps://openstax.org/books/contemporary-mathematics/pages/2-1-statements-and-quantifiers",
       "track": "Logic"
     },
     {
       "topic_tag": "24/12 · Phủ định",
       "question": "Phủ định của 'Có ít nhất một lỗi' là gì?",
-      "hint": "Đổi tồn tại thành không có.",
-      "answer": "Phủ định tồn tại một lỗi là toàn bộ không lỗi.",
+      "hint": "Phủ định của 'tồn tại' là gì?",
+      "answer": "Phủ định của 'có ít nhất một lỗi' là 'không có lỗi nào'.",
       "code_snippet": "",
       "options": [
         "Mọi bản ghi đều có lỗi",
@@ -2324,7 +2324,7 @@
       ],
       "correct_index": 1,
       "difficulty": "beginner",
-      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — Ch. 2 Logic; §§2.4–2.7\nhttps://openstax.org/books/contemporary-mathematics/pages/2-introduction",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.1 Statements and Quantifiers\nhttps://openstax.org/books/contemporary-mathematics/pages/2-1-statements-and-quantifiers",
       "track": "Logic"
     },
     {
@@ -2494,7 +2494,7 @@
       ],
       "correct_index": 1,
       "difficulty": "intermediate",
-      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.3 Truth tables\nhttps://openstax.org/books/contemporary-mathematics/pages/2-3-constructing-truth-tables",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §1.4 Set Operations with Two Sets\nhttps://openstax.org/books/contemporary-mathematics/pages/1-4-set-operations-with-two-sets",
       "track": "Logic"
     },
     {
@@ -2511,7 +2511,7 @@
       ],
       "correct_index": 3,
       "difficulty": "intermediate",
-      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.3 Truth tables\nhttps://openstax.org/books/contemporary-mathematics/pages/2-3-constructing-truth-tables",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §1.4 Set Operations with Two Sets\nhttps://openstax.org/books/contemporary-mathematics/pages/1-4-set-operations-with-two-sets",
       "track": "Logic"
     },
     {
@@ -2528,20 +2528,20 @@
       ],
       "correct_index": 3,
       "difficulty": "intermediate",
-      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.3 Truth tables\nhttps://openstax.org/books/contemporary-mathematics/pages/2-3-constructing-truth-tables",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §1.4 Set Operations with Two Sets\nhttps://openstax.org/books/contemporary-mathematics/pages/1-4-set-operations-with-two-sets",
       "track": "Logic"
     },
     {
       "topic_tag": "24/12 · Thứ tự",
-      "question": "An đến trước Bình, Bình đến trước Chi. Ai nhất thiết đến sau An?",
+      "question": "An đến trước Bình, Bình đến trước Chi. Có chắc chắn Chi đến sau An không?",
       "hint": "Dùng tính bắc cầu.",
-      "answer": "An trước Bình trước Chi nên Chi đến sau An.",
+      "answer": "Có. An trước Bình và Bình trước Chi, nên theo tính bắc cầu Chi đến sau An.",
       "code_snippet": "",
       "options": [
-        "Không thể suy ra Chi",
-        "Chi",
-        "Chỉ An",
-        "Không ai"
+        "Không, thiếu thông tin",
+        "Có, Chi đến sau An",
+        "Không, Chi đến trước An",
+        "Chỉ khi Bình đến đúng giờ"
       ],
       "correct_index": 1,
       "difficulty": "beginner",
@@ -2596,12 +2596,12 @@
       ],
       "correct_index": 0,
       "difficulty": "beginner",
-      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.3 Truth tables\nhttps://openstax.org/books/contemporary-mathematics/pages/2-3-constructing-truth-tables",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §7.1 The Multiplication Rule for Counting\nhttps://openstax.org/books/contemporary-mathematics/pages/7-1-the-multiplication-rule-for-counting",
       "track": "Logic"
     },
     {
       "topic_tag": "24/12 · Quy tắc đếm",
-      "question": "Ba chữ số khác nhau từ 1,2,3,4 để tạo mã. Có bao nhiêu mã?",
+      "question": "Lập mã gồm 3 chữ số khác nhau lấy từ 1, 2, 3, 4; đổi thứ tự là mã khác (ví dụ 123 khác 321). Có bao nhiêu mã?",
       "hint": "Không được lặp.",
       "answer": "Vị trí đầu 4 cách, kế 3, cuối 2; 4×3×2=24.",
       "code_snippet": "",
@@ -2613,7 +2613,7 @@
       ],
       "correct_index": 2,
       "difficulty": "intermediate",
-      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.3 Truth tables\nhttps://openstax.org/books/contemporary-mathematics/pages/2-3-constructing-truth-tables",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §7.2 Permutations\nhttps://openstax.org/books/contemporary-mathematics/pages/7-2-permutations",
       "track": "Logic"
     },
     {
@@ -2681,14 +2681,14 @@
       ],
       "correct_index": 2,
       "difficulty": "intermediate",
-      "source_excerpt": "Bài tự soạn · Google MLCC — Monitoring pipelines: leakage, data slices, real-world metrics\nhttps://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring",
+      "source_excerpt": "Bài tự soạn · Google ML Crash Course — Datasets: Dividing the original dataset (duplicates)\nhttps://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets",
       "track": "Tình huống"
     },
     {
       "topic_tag": "24/12 · Dữ liệu",
       "question": "Dữ liệu giá có giá trị -999 để biểu thị thiếu. Nên làm gì trước huấn luyện?",
       "hint": "-999 có ý nghĩa đặc biệt.",
-      "answer": "Kiểm tra schema, quy đổi sentinel thành missing và chọn cách impute/loại phù hợp; học quy tắc từ train.",
+      "answer": "Kiểm tra cấu trúc dữ liệu (schema), đổi giá trị đánh dấu (sentinel) -999 thành giá trị thiếu, rồi chọn cách điền khuyết (impute) hoặc loại cho phù hợp; học quy tắc từ tập train.",
       "code_snippet": "",
       "options": [
         "Đổi toàn bộ giá bán thành 0",
@@ -2754,7 +2754,7 @@
     },
     {
       "topic_tag": "24/12 · Vận hành",
-      "question": "Độ chính xác sau triển khai giảm dần theo mùa. Bước đầu nên làm gì?",
+      "question": "Accuracy (tỷ lệ dự đoán đúng) sau triển khai giảm dần theo mùa. Bước đầu nên làm gì?",
       "hint": "Đo trước khi can thiệp.",
       "answer": "Kiểm tra drift, lỗi pipeline, từng nhóm; xác định nguyên nhân trước khi huấn luyện lại.",
       "code_snippet": "",
@@ -2806,7 +2806,7 @@
     {
       "topic_tag": "24/12 · Vận hành",
       "question": "Chưa có nhãn thật ngay vì khách trả hàng sau 14 ngày. Theo dõi chất lượng thế nào?",
-      "hint": "Prediction không phải ground truth.",
+      "hint": "Dự đoán của mô hình không phải nhãn thật (ground truth).",
       "answer": "Giám sát feature và proxy sớm; tính metric chất lượng khi nhãn thật đã đủ độ trễ.",
       "code_snippet": "",
       "options": [
@@ -2856,7 +2856,7 @@
     },
     {
       "topic_tag": "24/12 · KPI",
-      "question": "Chỉ có thể nhân viên kiểm tra 100 đơn/ngày. Hệ thống cảnh báo 500. Hướng tốt?",
+      "question": "Nhân viên chỉ kiểm tra được 100 đơn/ngày, nhưng hệ thống cảnh báo 500 đơn. Hướng tốt?",
       "hint": "Phù hợp ngân sách xử lý.",
       "answer": "Dùng ranking phù hợp năng lực xử lý; đánh giá precision/recall hoặc chi phí tại k=100.",
       "code_snippet": "",
@@ -2891,7 +2891,7 @@
     {
       "topic_tag": "24/12 · Đạo đức",
       "question": "Cần dữ liệu người dùng để huấn luyện; nhiều cột định danh không phục vụ mục tiêu. Cách tốt?",
-      "hint": "Dữ liệu cần thiết là nguyên tắc chủ đạo.",
+      "hint": "Dữ liệu nào thật sự cần cho mục tiêu?",
       "answer": "Chỉ giữ thông tin cần thiết, có căn cứ và quyền truy cập phù hợp; giảm rủi ro dữ liệu.",
       "code_snippet": "",
       "options": [
@@ -2909,7 +2909,7 @@
       "topic_tag": "24/12 · Vận hành",
       "question": "Mô hình từ chối khi không đủ tự tin sẽ chuyển người kiểm duyệt. Cần đo thêm gì?",
       "hint": "Có hai tuyến xử lý.",
-      "answer": "Đo coverage, sai số trên ca tự xử lý, tải và chất lượng người duyệt để đánh giá toàn quy trình.",
+      "answer": "Đo độ bao phủ (coverage: tỷ lệ ca máy tự xử lý), sai số trên các ca tự xử lý, tải và chất lượng người duyệt để đánh giá cả quy trình.",
       "code_snippet": "",
       "options": [
         "Chỉ độ dài câu hỏi đầu vào",
@@ -3043,9 +3043,9 @@
     },
     {
       "topic_tag": "25/12 · Đề thử · AI",
-      "question": "Model 95% train, 55% validation. Thử nghiệm hợp lý để cải thiện generalization?",
+      "question": "Model 95% train, 55% validation. Thử nghiệm hợp lý để mô hình tổng quát tốt hơn (generalization)?",
       "hint": "",
-      "answer": "Chênh lệch train-val lớn gợi ý overfit; thử regularization/đơn giản hóa, đánh giá lại trên validation.",
+      "answer": "Chênh lệch train–validation lớn gợi ý overfitting; thử regularization (phạt độ phức tạp) hoặc đơn giản hóa mô hình, rồi đánh giá lại trên validation.",
       "code_snippet": "",
       "options": [
         "Giảm độ phức tạp hoặc regularize",
@@ -3077,13 +3077,13 @@
     },
     {
       "topic_tag": "25/12 · Đề thử · AI",
-      "question": "Đầu ra dự đoán y, hiện có cột y được thu thập chỉ sau thời điểm quyết định. Nên làm gì với cột đó khi làm feature?",
+      "question": "Mô hình dự đoán đơn có bị giao trễ hay không (y). Dữ liệu có cột 'thời điểm giao thực tế', chỉ được ghi nhận sau khi đơn đã giao. Nên làm gì với cột này khi chọn feature?",
       "hint": "",
-      "answer": "Không dùng kết quả tương lai làm đầu vào cho quyết định quá khứ; đó là leakage.",
+      "answer": "Thời điểm giao thực tế chỉ có sau khi biết kết quả, nên dùng nó làm feature là rò rỉ thông tin tương lai (leakage). Loại cột này khỏi feature tại thời điểm dự đoán.",
       "code_snippet": "",
       "options": [
-        "Dùng y làm cả feature và nhãn",
-        "Tính trung bình y trên test làm feature",
+        "Dùng cột này làm feature chính",
+        "Tính trung bình cột này trên test làm feature",
         "Dùng luôn để tăng accuracy train",
         "Loại khỏi feature tại thời điểm dự đoán"
       ],
@@ -3111,7 +3111,7 @@
     },
     {
       "topic_tag": "25/12 · Đề thử · Python",
-      "question": "Python: kết quả của range sau là gì?",
+      "question": "Python: đoạn code sau in ra tổng bao nhiêu?",
       "hint": "",
       "answer": "range sinh 3,6,9; tổng 18.",
       "code_snippet": "print(sum(range(3, 10, 3)))",
@@ -3145,7 +3145,7 @@
     },
     {
       "topic_tag": "25/12 · Đề thử · Python",
-      "question": "Python: giá trị đếm sau khi gộp khóa trùng là gì?",
+      "question": "Python: tổng các giá trị sau khi cộng thêm 3 vào khóa 'a' là gì?",
       "hint": "",
       "answer": "a=4, b=2, tổng 6.",
       "code_snippet": "d = {'a': 1, 'b': 2}\nd['a'] = d.get('a', 0) + 3\nprint(sum(d.values()))",
@@ -3327,7 +3327,7 @@
       ],
       "correct_index": 1,
       "difficulty": "intermediate",
-      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.3 Truth tables\nhttps://openstax.org/books/contemporary-mathematics/pages/2-3-constructing-truth-tables",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §1.4 Set Operations with Two Sets\nhttps://openstax.org/books/contemporary-mathematics/pages/1-4-set-operations-with-two-sets",
       "track": "Đề thử"
     },
     {
@@ -3344,7 +3344,7 @@
       ],
       "correct_index": 1,
       "difficulty": "intermediate",
-      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — Ch. 2 Logic; §§2.4–2.7\nhttps://openstax.org/books/contemporary-mathematics/pages/2-introduction",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.1 Statements and Quantifiers\nhttps://openstax.org/books/contemporary-mathematics/pages/2-1-statements-and-quantifiers",
       "track": "Đề thử"
     },
     {
@@ -3385,7 +3385,7 @@
       "topic_tag": "25/12 · Đề thử · Logic",
       "question": "Hệ thống cần chạy A trước D, B trước C, C trước D. Thứ tự nào hợp lệ?",
       "hint": "",
-      "answer": "B precedes C, A precedes D, C precedes D trong phương án đúng.",
+      "answer": "Trong B, A, C, D: B trước C, C trước D, A trước D. Các phương án khác đều vi phạm ít nhất một ràng buộc.",
       "code_snippet": "",
       "options": [
         "D, A, B, C",
@@ -3412,14 +3412,14 @@
       ],
       "correct_index": 1,
       "difficulty": "beginner",
-      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §2.3 Truth tables\nhttps://openstax.org/books/contemporary-mathematics/pages/2-3-constructing-truth-tables",
+      "source_excerpt": "Bài tự soạn · OpenStax Contemporary Mathematics — §7.1 The Multiplication Rule for Counting\nhttps://openstax.org/books/contemporary-mathematics/pages/7-1-the-multiplication-rule-for-counting",
       "track": "Đề thử"
     },
     {
       "topic_tag": "25/12 · Đề thử · Tình huống",
       "question": "AI giảm lỗi trên tập chung nhưng tăng lỗi ở khu vực nông thôn. Hành động trước khi mở rộng?",
       "hint": "",
-      "answer": "Cần kiểm tra subgroup, mức độ đại diện, loại lỗi và chi phí, rồi đánh giá sau khắc phục.",
+      "answer": "Cần kiểm tra từng nhóm (subgroup), mức độ đại diện, loại lỗi và chi phí, rồi đánh giá lại sau khi khắc phục.",
       "code_snippet": "",
       "options": [
         "Mở rộng vì metric chung tốt hơn",
