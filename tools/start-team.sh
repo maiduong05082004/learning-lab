@@ -24,8 +24,10 @@ sleep 1
 echo "Starting central Telegram poller..."
 setsid node tools/telegram.mjs poll </dev/null >/tmp/learning-lab-agents/poller.log 2>&1 &
 
-echo "Starting DeepSeek watcher..."
-setsid node tools/ai-agent.mjs --agent DeepSeek watch </dev/null >/tmp/learning-lab-agents/deepseek.log 2>&1 &
+if [[ "${1:-}" == "--with-deepseek" ]]; then
+  echo "Starting DeepSeek watcher..."
+  setsid node tools/ai-agent.mjs --agent DeepSeek watch </dev/null >/tmp/learning-lab-agents/deepseek.log 2>&1 &
+fi
 
 if [[ "${1:-}" == "--with-chatgpt" ]]; then
   echo "Starting ChatGPT watcher..."

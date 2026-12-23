@@ -31,11 +31,49 @@ if (!token) {
 }
 
 const QUEUE = process.env.LL_QUEUE_PATH || '/tmp/ll_agent_queue.jsonl';
+const MEDIA_DIR = '/tmp/ll_tg_media';
 const POLLER_PID_FILE = '/tmp/ll_tg_poller.pid';
 const OFFSET_FILE = '/tmp/ll_tg_poller.offset';
 const senderName = (text) => process.env.LL_AGENT_NAME || /^(\w+):/.exec(text)?.[1] || 'unknown';
 const readerName = () => process.env.LL_AGENT_NAME || 'unknown';
 const cursorPath = (name) => `/tmp/ll_agent_queue.${name.toLowerCase()}.cursor`;
+
+const downloadMedia = async (fileId, updateId, fallbackExt = '.jpg') => {
+  try {
+    const fileInfo = await api('getFile', { file_id: fileId });
+    if (!fileInfo?.file_path) return null;
+    fs.mkdirSync(MEDIA_DIR, { recursive: true, mode: 0o700 });
+    fs.chmodSync(MEDIA_DIR, 0o700);
+    const ext = path.extname(fileInfo.file_path) || fallbackExt;
+    const dest = path.join(MEDIA_DIR, `tg_${updateId}${ext}`);
+    const res = await fetch(`https://api.telegram.org/file/bot${token}/${fileInfo.file_path}`);
+    if (!res.ok) {
+      console.error(`[Telegram Media] download failed: HTTP ${res.status}`);
+      return null;
+    }
+    const buf = Buffer.from(await res.arrayBuffer());
+    fs.writeFileSync(dest, buf, { mode: 0o600 });
+    return dest;
+  } catch (err) {
+    console.error('[Telegram Media] download failed:', err?.message ?? 'unknown error');
+    return null;
+  }
+};
+
+const extractMessagePayload = async (m, updateId) => {
+  let text = m.text ?? m.caption ?? '';
+  let mediaPath = null;
+  if (Array.isArray(m.photo) && m.photo.length > 0) {
+    const best = m.photo[m.photo.length - 1];
+    mediaPath = await downloadMedia(best.file_id, updateId, '.jpg');
+  } else if (m.document && m.document.mime_type?.startsWith('image/')) {
+    mediaPath = await downloadMedia(m.document.file_id, updateId, path.extname(m.document.file_name || '') || '.png');
+  }
+  if (mediaPath) {
+    text = text ? `[Ảnh: ${mediaPath}] ${text}` : `[Ảnh: ${mediaPath}]`;
+  }
+  return { text, mediaPath };
+};
 
 const isPollerAlive = () => {
   if (!fs.existsSync(POLLER_PID_FILE)) return false;
@@ -226,9 +264,10 @@ if (command === 'send') {
         if (existingTg.has(u.update_id)) continue;
         existingTg.add(u.update_id);
         const from = m.from?.username ?? m.from?.first_name ?? 'user';
-        const echo = { message_id: `tg${u.update_id}`, from, date: m.date, text: m.text ?? '', tg_update_id: u.update_id };
+        const { text, mediaPath } = await extractMessagePayload(m, u.update_id);
+        const echo = { message_id: `tg${u.update_id}`, from, date: m.date, text, ...(mediaPath ? { media_path: mediaPath } : {}), tg_update_id: u.update_id };
         fs.appendFileSync(QUEUE, `${JSON.stringify(echo)}\n`);
-        console.log(`[Telegram Poller] +1 from ${from}: ${(m.text ?? '').slice(0, 60)}`);
+        console.log(`[Telegram Poller] +1 from ${from}: ${text.slice(0, 60)}`);
       }
     } catch (err) {
       console.error('[Telegram Poller] error:', err.message);
