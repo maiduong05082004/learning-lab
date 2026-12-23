@@ -1,0 +1,294 @@
+{
+  "id": "linear-algebra-3",
+  "title": "Đại số tuyến tính 3 · Trực giao, bình phương tối thiểu, SVD",
+  "description": "Phần 3/3 lộ trình Đại số tuyến tính, mức đại học: tích vô hướng, Gram–Schmidt và QR, bình phương tối thiểu, ma trận đối xứng và định lý phổ, SVD, nén ảnh và PCA.",
+  "category": "Đại số tuyến tính",
+  "order": 23,
+  "questions": [
+    {
+      "topic_tag": "Tích vô hướng và góc",
+      "question": "Góc giữa hai vectơ u = (1; 1; 0) và v = (0; 1; 1) trong ℝ³ là bao nhiêu?",
+      "hint": "cos của góc bằng tích vô hướng chia cho tích hai độ dài.",
+      "answer": "u·v = 0 + 1 + 0 = 1 và |u| = |v| = √2, nên cos θ = 1/(√2·√2) = 1/2 và θ = 60°. Phương án 45° là quên một thừa số √2 ở mẫu: 1/√2 là cos 45°. Góc 90° chỉ xảy ra khi tích vô hướng bằng 0.",
+      "code_snippet": "",
+      "options": [
+        "45°",
+        "60°",
+        "30°",
+        "90°"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Phép chiếu",
+      "question": "Chiếu vuông góc vectơ b = (2; 4; 6) lên đường thẳng qua gốc theo hướng a = (1; 1; 1). Hình chiếu p là gì?",
+      "hint": "Hệ số của phép chiếu là a·b chia cho a·a; sau đó kiểm tra b − p có vuông góc với a không.",
+      "answer": "a·b = 2 + 4 + 6 = 12 và a·a = 3, nên p = (12/3)·a = (4; 4; 4). Kiểm tra: b − p = (−2; 0; 2) có tích vô hướng với a bằng 0, đúng là phần vuông góc. (12; 12; 12) là quên chia cho a·a; (4√3; 4√3; 4√3) là chia cho |a| thay vì |a|²; còn (−2; 0; 2) là phần vuông góc chứ không phải hình chiếu.",
+      "code_snippet": "",
+      "options": [
+        "(4; 4; 4)",
+        "(12; 12; 12)",
+        "(−2; 0; 2)",
+        "(4√3; 4√3; 4√3)"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Cơ sở trực chuẩn",
+      "question": "q₁ = (3/5; 4/5) và q₂ = (−4/5; 3/5) là một cơ sở trực chuẩn của ℝ². Tìm c₁, c₂ sao cho x = (5; 10) = c₁q₁ + c₂q₂.",
+      "hint": "Với cơ sở trực chuẩn không cần giải hệ: mỗi tọa độ là một tích vô hướng.",
+      "answer": "c₁ = q₁·x = 3 + 8 = 11 và c₂ = q₂·x = −4 + 6 = 2. Thử lại: 11·(3/5; 4/5) + 2·(−4/5; 3/5) = (25/5; 50/5) = (5; 10). Phương án c₁ = 5, c₂ = 10 là giữ nguyên tọa độ theo cơ sở chuẩn (1; 0), (0; 1).",
+      "code_snippet": "",
+      "options": [
+        "c₁ = 5; c₂ = 10",
+        "c₁ = 2; c₂ = 11",
+        "c₁ = 11; c₂ = 2",
+        "c₁ = 11/5; c₂ = 2/5"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Gram–Schmidt",
+      "question": "Áp dụng Gram–Schmidt cho a₁ = (1; 1; 0) và a₂ = (1; 0; 1). Sau khi bỏ phần chiếu của a₂ lên a₁ (chưa chia cho độ dài), ta được vectơ v₂ nào?",
+      "hint": "Trừ khỏi a₂ đúng phần chiếu của nó lên a₁, với hệ số a₁·a₂ chia cho a₁·a₁; rồi kiểm tra v₂·a₁ = 0.",
+      "answer": "a₁·a₂ = 1 và a₁·a₁ = 2, nên v₂ = a₂ − (1/2)·a₁ = (1/2; −1/2; 1). Kiểm tra: v₂·a₁ = 1/2 − 1/2 + 0 = 0. Phương án (0; −1; 1) là trừ cả a₁, quên chia cho a₁·a₁ = 2; vectơ này có tích vô hướng với a₁ bằng −1, không vuông góc.",
+      "code_snippet": "",
+      "options": [
+        "(0; −1; 1)",
+        "(1/2; 1; −1/2)",
+        "(−1; −2; 1)",
+        "(1/2; −1/2; 1)"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Ma trận trực giao",
+      "question": "Q là ma trận vuông n × n có các cột trực chuẩn (đôi một vuông góc, độ dài 1). Phát biểu nào đúng?",
+      "hint": "Tính QᵀQ: phần tử ở hàng i, cột j là tích vô hướng của cột i với cột j của Q.",
+      "answer": "QᵀQ có phần tử (i, j) là qᵢ·qⱼ, bằng 1 khi i = j và 0 khi i ≠ j, nên QᵀQ = I; Q vuông nên Q⁻¹ = Qᵀ. Hơn nữa |Qx|² = xᵀQᵀQx = |x|², nên Q giữ nguyên độ dài. det Q có thể bằng −1, ví dụ phép lật qua một trục, nên phương án det Q luôn bằng 1 sai. Q vuông nên từ QᵀQ = I suy ra QQᵀ = I, tức các hàng cũng trực chuẩn; chỉ khi Q có nhiều hàng hơn cột thì các hàng mới không nhất thiết trực chuẩn.",
+      "code_snippet": "",
+      "options": [
+        "Q⁻¹ = Qᵀ và Q giữ nguyên độ dài mọi vectơ",
+        "Q⁻¹ = Q, vì cột trực chuẩn làm Q đối xứng",
+        "det Q luôn bằng 1, vì các cột có độ dài 1",
+        "Các hàng của Q không nhất thiết trực chuẩn"
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Phân tích QR",
+      "question": "A có các cột độc lập tuyến tính a₁, a₂, a₃. Gram–Schmidt cho các cột trực chuẩn q₁, q₂, q₃ và A = QR. Vì sao R là ma trận tam giác trên?",
+      "hint": "Ở bước thứ k, Gram–Schmidt chỉ dùng aₖ và các vectơ q đã dựng trước đó.",
+      "answer": "Theo cách dựng, mỗi aₖ là tổ hợp của q₁, …, qₖ, không cần các q đứng sau. Cột k của R chứa các hệ số đó, nên mọi phần tử nằm dưới đường chéo bằng 0: R tam giác trên. R nói chung không chéo, vì a₂ thường còn có thành phần theo q₁.",
+      "code_snippet": "",
+      "options": [
+        "Mỗi qₖ chỉ là tổ hợp của aₖ, …, a₃",
+        "Mỗi aₖ chỉ là tổ hợp của q₁, …, qₖ",
+        "Vì Q trực giao nên R = QᵀA luôn là ma trận chéo",
+        "Vì R = QA, mà Q đã là ma trận tam giác trên"
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Bình phương tối thiểu",
+      "question": "Hệ Ax = b có nhiều phương trình hơn ẩn và không có nghiệm đúng. Vì sao nghiệm bình phương tối thiểu x̂ thỏa AᵀAx̂ = Aᵀb?",
+      "hint": "Ax̂ là điểm của không gian cột gần b nhất. Đoạn nối b với điểm gần nhất đó nằm theo hướng nào so với không gian cột?",
+      "answer": "Ax̂ là hình chiếu của b lên không gian cột của A, nên phần dư b − Ax̂ vuông góc với mọi cột của A, tức Aᵀ(b − Ax̂) = 0, chính là AᵀAx̂ = Aᵀb. Phần dư không bằng 0 vì hệ vô nghiệm; x̂ chỉ làm |Ax − b| nhỏ nhất. Nhân hai vế với Aᵀ không biến x̂ thành nghiệm đúng của Ax = b.",
+      "code_snippet": "",
+      "options": [
+        "Vì phần dư b − Ax̂ bằng 0 tại nghiệm tốt nhất",
+        "Vì nhân Aᵀ vào hai vế cho nghiệm đúng của Ax = b",
+        "Vì phần dư b − Ax̂ vuông góc với mọi cột của A",
+        "Vì phần dư b − Ax̂ cùng phương với vectơ b"
+      ],
+      "correct_index": 2,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Bình phương tối thiểu",
+      "question": "Tìm đường thẳng y = c + mx gần nhất, theo bình phương tối thiểu, với bốn điểm trong bảng ở dưới.",
+      "hint": "Lập AᵀA và Aᵀb với A có một cột toàn số 1 và một cột là các giá trị x, rồi giải hệ hai ẩn c, m.",
+      "answer": "AᵀA có hàng (4; 6) và (6; 14), Aᵀb = (12; 23). Giải 4c + 6m = 12 và 6c + 14m = 23 được m = 1 và c = 1,5, nên y = 1,5 + x; phần dư là −0,5; 0,5; 0,5; −0,5. Đường y = 1 + x nối điểm đầu với điểm cuối, nhưng tổng bình phương phần dư của nó là 2, lớn hơn mức 1 của y = 1,5 + x.",
+      "code_snippet": "x | 0  1  2  3\ny | 1  3  4  4",
+      "options": [
+        "y = 1 + x",
+        "y = 1 + 1,5x",
+        "y = 2 + 0,75x",
+        "y = 1,5 + x"
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Phần dư",
+      "question": "Khớp đường thẳng y = c + mx (có hệ số tự do c) bằng bình phương tối thiểu. Tổng các phần dư yᵢ − (c + mxᵢ) bằng bao nhiêu, và vì sao?",
+      "hint": "Ma trận A có một cột toàn số 1. Phương trình chuẩn nói gì về quan hệ giữa phần dư và từng cột của A?",
+      "answer": "Phương trình chuẩn nói phần dư vuông góc với mọi cột của A; tích vô hướng với cột toàn số 1 chính là tổng các phần dư, nên tổng bằng 0. Đường thẳng không cần đi qua điểm nào của dữ liệu. Nếu bỏ hệ số tự do (ép đường đi qua gốc) thì A không còn cột toàn số 1 và tổng phần dư nói chung khác 0.",
+      "code_snippet": "",
+      "options": [
+        "Bằng 0, vì phần dư vuông góc với cột toàn số 1 của A",
+        "Bằng 0, vì đường thẳng đi qua mọi điểm dữ liệu",
+        "Luôn dương, vì phương pháp lấy bình phương phần dư",
+        "Tùy dữ liệu, có hệ số tự do cũng không chắc bằng 0"
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Bình phương tối thiểu",
+      "question": "A có cỡ m × n với m > n. Khi nào bài toán bình phương tối thiểu Ax ≈ b có đúng một nghiệm x̂, với mọi b?",
+      "hint": "Xét khi nào AᵀA khả nghịch: nếu AᵀAx = 0 thì |Ax|² = xᵀAᵀAx bằng bao nhiêu?",
+      "answer": "x̂ duy nhất khi AᵀA khả nghịch, và điều này xảy ra đúng khi các cột của A độc lập tuyến tính: nếu AᵀAx = 0 thì |Ax|² = xᵀAᵀAx = 0, nên Ax = 0, và cột độc lập buộc x = 0. Chỉ có m > n là chưa đủ, ví dụ A có hai cột giống hệt nhau. Điều kiện b nằm trong không gian cột chỉ nói hệ có nghiệm đúng, không nói nghiệm duy nhất. Còn các hàng thì không thể độc lập: m > n vectơ hàng trong ℝⁿ không bao giờ độc lập tuyến tính.",
+      "code_snippet": "",
+      "options": [
+        "Với mọi A như vậy, vì số hàng lớn hơn số cột",
+        "Khi các cột của A độc lập tuyến tính",
+        "Khi b nằm trong không gian cột của A",
+        "Khi các hàng của A độc lập tuyến tính"
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Định lý phổ",
+      "question": "A là ma trận đối xứng thực cỡ n × n (A = Aᵀ). Phát biểu nào luôn đúng?",
+      "hint": "Nhớ lại định lý phổ; với mỗi phương án, thử tìm một ma trận đối xứng đơn giản làm nó sai.",
+      "answer": "Định lý phổ: A đối xứng thực có mọi trị riêng thực và có một cơ sở trực chuẩn gồm các vectơ riêng, nên A = QΛQᵀ. Trị riêng không nhất thiết dương: ma trận chéo với −1 và 0 trên đường chéo vẫn đối xứng; nó có trị riêng 0 nên cũng không khả nghịch. Vectơ riêng ứng với hai trị riêng khác nhau luôn vuông góc, không chỉ là có thể.",
+      "code_snippet": "",
+      "options": [
+        "Mọi trị riêng của A đều là số dương",
+        "A luôn khả nghịch vì A bằng chuyển vị của nó",
+        "Hai vectơ riêng ứng với hai trị riêng khác nhau có thể không vuông góc",
+        "Có một cơ sở trực chuẩn gồm các vectơ riêng của A"
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Xác định dương",
+      "question": "Ma trận đối xứng A ở dưới có xác định dương không, tức xᵀAx > 0 với mọi x ≠ 0?",
+      "hint": "Tính hai trị riêng của A; vết và định thức giúp tính nhanh.",
+      "answer": "det A = 4 − 4 = 0 và vết bằng 5, nên trị riêng là 0 và 5. Với x = (x₁; x₂), xᵀAx = 4x₁² + 4x₁x₂ + x₂² = (2x₁ + x₂)², bằng 0 tại x = (1; −2) ≠ 0, nên A không xác định dương (chỉ nửa xác định dương: xᵀAx ≥ 0 với mọi x). Mọi phần tử dương, hay đường chéo dương, đều không đủ để kết luận.",
+      "code_snippet": "A = [ 4  2 ]\n    [ 2  1 ]",
+      "options": [
+        "Có, vì mọi phần tử của A đều dương",
+        "Có, vì hai số trên đường chéo đều dương",
+        "Không, vì xᵀAx = 0 tại x = (1; −2)",
+        "Không, vì A có một trị riêng âm"
+      ],
+      "correct_index": 2,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Ma trận Hesse",
+      "question": "Tại một điểm dừng của hàm f(x, y) có đạo hàm riêng cấp hai liên tục, ma trận Hesse là H ở dưới. Kết luận nào đúng?",
+      "hint": "Xét dấu các trị riêng của H: cùng dương, cùng âm hay trái dấu?",
+      "answer": "det(H − λI) = (1 − λ)² − 4 = 0 cho λ = 3 hoặc λ = −1. Hai trị riêng trái dấu nên f tăng theo một hướng và giảm theo một hướng khác: đó là điểm yên ngựa. Đường chéo dương chưa đủ để kết luận cực tiểu: phép thử bằng ma trận Hesse cần mọi trị riêng dương, và đó là điều kiện đủ, không phải điều kiện cần. det H = −3 < 0 cũng là dấu hiệu của điểm yên ngựa, không phải cực đại.",
+      "code_snippet": "H = [ 1  2 ]\n    [ 2  1 ]",
+      "options": [
+        "Điểm yên ngựa, vì H có hai trị riêng trái dấu",
+        "Cực tiểu địa phương, vì mọi phần tử của H dương",
+        "Cực đại địa phương, vì định thức của H âm",
+        "Chưa kết luận được, vì H không phải ma trận chéo"
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Định lý phổ",
+      "question": "A là ma trận đối xứng thực 2 × 2 có hai trị riêng 5 và 2. Một vectơ riêng ứng với 5 là (1; 2). Vectơ nào là vectơ riêng ứng với 2?",
+      "hint": "Với ma trận đối xứng, vectơ riêng ứng với hai trị riêng khác nhau có quan hệ gì về góc?",
+      "answer": "A đối xứng nên vectơ riêng ứng với 2 vuông góc với (1; 2); trong ℝ² đó là các bội khác 0 của (2; −1). Kiểm tra: (2; −1)·(1; 2) = 2 − 2 = 0. Các vectơ (2; 1) và (−1; 2) không vuông góc với (1; 2) nên không thể ứng với trị riêng 2; còn (1; 2) đã ứng với trị riêng 5.",
+      "code_snippet": "",
+      "options": [
+        "(2; 1)",
+        "(2; −1)",
+        "(−1; 2)",
+        "(1; 2)"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "SVD",
+      "question": "Phát biểu nào đúng về phân tích giá trị kỳ dị (SVD) A = UΣVᵀ của một ma trận thực A?",
+      "hint": "SVD khác chéo hóa ở chỗ nó dùng hai ma trận trực giao khác nhau là U và V.",
+      "answer": "Mọi ma trận thực, kể cả không vuông hay không khả nghịch, đều có SVD: U và V trực giao, Σ chỉ có các số σ₁ ≥ σ₂ ≥ … ≥ 0 trên đường chéo. Giá trị kỳ dị không bao giờ âm; việc lật hướng nằm trong U hoặc V. Chéo hóa thì khác: không phải ma trận vuông nào cũng chéo hóa được (ĐS 9), nhưng ma trận nào cũng có SVD.",
+      "code_snippet": "",
+      "options": [
+        "Chỉ ma trận vuông và khả nghịch mới có SVD",
+        "Giá trị kỳ dị mang dấu âm khi A lật ngược hướng",
+        "SVD chỉ tồn tại khi A chéo hóa được",
+        "Mọi ma trận thực, kể cả không vuông, đều có SVD"
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Giá trị kỳ dị",
+      "question": "Tìm các giá trị kỳ dị của ma trận A ở dưới.",
+      "hint": "Giá trị kỳ dị là căn bậc hai của các trị riêng của AᵀA. Tính AᵀA trước.",
+      "answer": "AᵀA có hàng (25; 0) và (0; 0), trị riêng là 25 và 0, nên giá trị kỳ dị là √25 = 5 và 0. Thấy trực tiếp: A biến (1; 0) thành (3; 4), có độ dài 5, và biến (0; 1) thành 0. Phương án “3 và 0” là trị riêng của A (số trên đường chéo của ma trận tam giác), không phải giá trị kỳ dị.",
+      "code_snippet": "A = [ 3  0 ]\n    [ 4  0 ]",
+      "options": [
+        "3 và 0",
+        "3 và 4",
+        "5 và 0",
+        "25 và 0"
+      ],
+      "correct_index": 2,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Nén ảnh bằng SVD",
+      "question": "Một ảnh xám 800 × 600 điểm được lưu dạng ma trận. Giữ 20 giá trị kỳ dị lớn nhất, mỗi giá trị kèm một cột của U và một cột của V. Cần lưu bao nhiêu số?",
+      "hint": "Mỗi thành phần σᵢuᵢvᵢᵀ cần σᵢ, vectơ uᵢ dài bằng số hàng và vectơ vᵢ dài bằng số cột.",
+      "answer": "Mỗi thành phần cần 1 + 800 + 600 = 1.401 số, 20 thành phần cần 20·1.401 = 28.020 số, so với 800·600 = 480.000 số của ảnh gốc, tức khoảng 6%. Phương án 9.600.000 là nhân 20 với cả ma trận 800 × 600, như thể mỗi thành phần phải lưu một ma trận đầy đủ.",
+      "code_snippet": "",
+      "options": [
+        "28.020",
+        "480.000",
+        "9.600.000",
+        "12.000"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Xấp xỉ hạng thấp",
+      "question": "Ma trận A có các giá trị kỳ dị 9; 3; 0,5, với u₁, u₂, u₃ và v₁, v₂, v₃ là các cột tương ứng của U và V trong SVD. Khoảng cách giữa hai ma trận đo bằng chuẩn Frobenius (căn của tổng bình phương các phần tử của hiệu). Phát biểu nào đúng?",
+      "hint": "Định lý Eckart–Young nói nên giữ những thành phần σᵢuᵢvᵢᵀ nào.",
+      "answer": "Theo Eckart–Young, giữ hai giá trị kỳ dị lớn nhất cho A₂ = 9u₁v₁ᵀ + 3u₂v₂ᵀ, là ma trận hạng 2 gần A nhất theo chuẩn Frobenius. A có hạng 3 vì có ba giá trị kỳ dị khác 0; σ₃ = 0,5 nhỏ nhưng không bằng 0, nên A₂ không bằng đúng A. Giữ 3 và 0,5 là bỏ đi phần mang nhiều thông tin nhất.",
+      "code_snippet": "",
+      "options": [
+        "A có hạng 2, vì giá trị kỳ dị 0,5 nhỏ hơn 1",
+        "9u₁v₁ᵀ + 3u₂v₂ᵀ là ma trận hạng 2 gần A nhất",
+        "Xấp xỉ hạng 2 tốt nhất giữ hai giá trị 3 và 0,5",
+        "9u₁v₁ᵀ + 3u₂v₂ᵀ bằng đúng A, vì 0,5 không đáng kể"
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "PCA",
+      "question": "Trong PCA, trước khi làm SVD trên ma trận dữ liệu (mỗi hàng một quan sát), ta trừ đi trung bình của từng cột. Vì sao?",
+      "hint": "PCA tìm hướng dữ liệu biến động nhiều nhất quanh tâm của nó. Nếu không trừ trung bình, hướng mạnh nhất thường chỉ về đâu?",
+      "answer": "Sau khi trừ trung bình, các hướng của SVD mô tả độ biến động quanh tâm dữ liệu, tức là phương sai. Nếu không trừ, với đám dữ liệu nằm xa gốc, hướng mạnh nhất thường chỉ từ gốc tới tâm đám, phản ánh vị trí trung bình chứ không phải độ biến động. Trừ trung bình không làm ma trận thành vuông, cũng không biến dữ liệu thành phân phối chuẩn.",
+      "code_snippet": "",
+      "options": [
+        "Để ma trận dữ liệu thành vuông, đủ điều kiện làm SVD",
+        "Để dữ liệu có phân phối chuẩn trước khi phân tích",
+        "Để mọi giá trị kỳ dị đều bằng 1, dễ so sánh hơn",
+        "Để các hướng tìm được đo độ biến động quanh tâm dữ liệu"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    }
+  ]
+}

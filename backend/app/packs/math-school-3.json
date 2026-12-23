@@ -1,0 +1,309 @@
+{
+  "id": "math-school-3",
+  "title": "Toán phổ thông 3 · Hàm số, logarit, đạo hàm, xác suất",
+  "description": "Phần 5/5 lộ trình Toán phổ thông, chặng 5 (lớp 10–12): mệnh đề, hàm số, lượng giác, mũ và logarit, cấp số, giới hạn, đạo hàm, tích phân, tổ hợp, xác suất có điều kiện, phương sai, vectơ.",
+  "category": "Toán phổ thông",
+  "order": 15,
+  "questions": [
+    {
+      "topic_tag": "Mệnh đề và tập hợp",
+      "question": "Phủ định của mệnh đề “Mọi học sinh lớp 10A đều biết bơi” là mệnh đề nào?",
+      "hint": "Phủ định đúng khi và chỉ khi mệnh đề gốc sai. Mệnh đề gốc sai trong trường hợp nào?",
+      "answer": "“Mọi học sinh đều biết bơi” sai ngay khi có một bạn không biết bơi, nên phủ định là “có ít nhất một học sinh lớp 10A không biết bơi”. “Mọi học sinh đều không biết bơi” quá mạnh: nếu lớp có 30 bạn biết bơi và 1 bạn không biết, mệnh đề gốc sai mà câu này cũng sai, nên nó không phải phủ định. Phủ định của “mọi… đều…” là “có ít nhất một… không…”.",
+      "code_snippet": "",
+      "options": [
+        "Mọi học sinh lớp 10A đều không biết bơi",
+        "Có ít nhất một học sinh lớp 10A không biết bơi",
+        "Có ít nhất một học sinh lớp 10A biết bơi",
+        "Đa số học sinh lớp 10A không biết bơi"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Mệnh đề và tập hợp",
+      "question": "Với số tự nhiên n, “n chia hết cho 6” là điều kiện gì để “n chia hết cho 3”?",
+      "hint": "Xét hai chiều: chia hết cho 6 có kéo theo chia hết cho 3 không? Chiều ngược lại thì sao? Với mỗi chiều, thử tìm một phản ví dụ.",
+      "answer": "Nếu n chia hết cho 6 thì n chia hết cho 3 (vì 6 = 2 · 3), nên đó là điều kiện đủ. Nhưng chia hết cho 3 không đòi phải chia hết cho 6: n = 9 chia hết cho 3 mà không chia hết cho 6, nên đó không phải điều kiện cần. Chọn “điều kiện cần” là đảo chiều của mệnh đề “nếu… thì…”.",
+      "code_snippet": "",
+      "options": [
+        "Điều kiện cần, nhưng không phải điều kiện đủ",
+        "Điều kiện cần và đủ",
+        "Không là điều kiện cần, cũng không là điều kiện đủ",
+        "Điều kiện đủ, nhưng không phải điều kiện cần"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Hàm số và đồ thị",
+      "question": "Ném một quả bóng thẳng lên từ mặt đất, độ cao của bóng sau t giây là h(t) = −5t² + 30t (mét). Bóng lên cao nhất bao nhiêu mét?",
+      "hint": "Đồ thị là parabol quay xuống. Tìm thời điểm ở đỉnh t = −b/(2a) trước, rồi mới tính độ cao.",
+      "answer": "Đỉnh parabol tại t = −30/(2 · (−5)) = 3 giây, và h(3) = −45 + 90 = 45 m. Đáp án “3 m” lấy nhầm thời điểm bóng ở đỉnh (3 giây) làm độ cao. 135 m là tính sai dấu, cho −5 · 3² thành +45.",
+      "code_snippet": "",
+      "options": [
+        "45 m",
+        "3 m",
+        "90 m",
+        "135 m"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Hàm số và đồ thị",
+      "question": "Tập xác định của hàm số y = √(x − 2) + 1/(x − 5) là gì?",
+      "hint": "Liệt kê mọi điều kiện để từng phần của biểu thức có nghĩa, rồi gộp lại.",
+      "answer": "Cần x − 2 ≥ 0 (căn bậc hai của số âm không xác định) và x − 5 ≠ 0 (không chia cho 0). Gộp lại: x ≥ 2 và x ≠ 5. “x > 2” bỏ mất x = 2, trong khi tại x = 2 vẫn tính được √0 = 0 và 1/(−3); “x ≥ 2” quên rằng mẫu số bằng 0 tại x = 5.",
+      "code_snippet": "",
+      "options": [
+        "x > 2 và x ≠ 5",
+        "x ≥ 2",
+        "x ≥ 2 và x ≠ 5",
+        "x ≠ 2 và x ≠ 5"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Lượng giác",
+      "question": "Góc 135° bằng bao nhiêu radian?",
+      "hint": "π rad = 180°. Góc 135° bằng mấy phần của 180°?",
+      "answer": "135/180 = 3/4, nên 135° = 3π/4 rad. Đáp án 4π/3 là đảo ngược tỉ số, ứng với 240°. 3π/2 là 270°, còn 2π/3 là 120°.",
+      "code_snippet": "",
+      "options": [
+        "4π/3",
+        "3π/4",
+        "3π/2",
+        "2π/3"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Lượng giác",
+      "question": "Biết sin α = 3/5 và α là góc nhọn (0 < α < π/2). Giá trị của cos α là bao nhiêu?",
+      "hint": "Dùng sin²α + cos²α = 1, rồi xét dấu của cos α khi α là góc nhọn.",
+      "answer": "cos²α = 1 − 9/25 = 16/25, nên cos α = 4/5 hoặc −4/5. α là góc nhọn nên cos α > 0, chọn 4/5. Đáp án 2/5 là lấy 1 − 3/5, quên rằng công thức nói về bình phương; 16/25 là cos²α, chưa lấy căn.",
+      "code_snippet": "",
+      "options": [
+        "4/5",
+        "−4/5",
+        "2/5",
+        "16/25"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Mũ và logarit",
+      "question": "Với x > 0 và y > 0 (log là logarit cơ số 10), đẳng thức nào luôn đúng?",
+      "hint": "Thử từng đẳng thức với những số cụ thể, ví dụ x = 10, y = 100.",
+      "answer": "log(xy) = log x + log y với mọi x, y > 0: logarit biến tích thành tổng. Thử x = y = 10: log 100 = 2 = 1 + 1. Đẳng thức với log(x + y) sai: log 20 ≈ 1,3 chứ không bằng 2. Còn log(x²) = 2 log x, không phải (log x)².",
+      "code_snippet": "",
+      "options": [
+        "log(x + y) = log x + log y",
+        "log(x/y) = log x / log y",
+        "log(x²) = (log x)²",
+        "log(xy) = log x + log y"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Mũ và logarit",
+      "question": "Gửi tiết kiệm với lãi suất 8% mỗi năm, lãi nhập gốc. Sau khoảng bao nhiêu năm thì số tiền tăng gấp đôi? Cho ln 2 ≈ 0,693 và ln 1,08 ≈ 0,077.",
+      "hint": "Sau n năm số tiền là gốc × 1,08ⁿ. Giải 1,08ⁿ = 2 bằng cách lấy logarit hai vế.",
+      "answer": "Cần 1,08ⁿ = 2, nên n = ln 2 / ln 1,08 ≈ 0,693 / 0,077 = 9 năm. Đáp án 12,5 năm là tính như lãi đơn (mỗi năm chỉ thêm 8% của gốc ban đầu, 100 : 8 = 12,5); lãi nhập gốc thì lãi năm sau còn tính trên cả tiền lãi trước, nên gấp đôi sớm hơn.",
+      "code_snippet": "",
+      "options": [
+        "Khoảng 12,5 năm",
+        "Khoảng 25 năm",
+        "Khoảng 9 năm",
+        "Khoảng 2 năm"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Dãy số, cấp số",
+      "question": "Xếp gạch thành 15 hàng: hàng trên cùng có 3 viên, mỗi hàng bên dưới nhiều hơn hàng ngay trên nó 2 viên. Tổng cộng có bao nhiêu viên gạch?",
+      "hint": "Số viên mỗi hàng là một cấp số cộng. Tìm số viên ở hàng thứ 15 trước, rồi dùng Sₙ = n(u₁ + uₙ)/2.",
+      "answer": "Từ hàng 1 tới hàng 15 có 14 bước tăng, nên hàng cuối có u₁₅ = 3 + 14 · 2 = 31 viên. Tổng S₁₅ = 15 · (3 + 31)/2 = 255 viên. Đáp án 270 là đếm 15 bước tăng thay vì 14, nên hàng cuối thành 33; 510 là quên chia 2.",
+      "code_snippet": "",
+      "options": [
+        "255 viên",
+        "270 viên",
+        "465 viên",
+        "510 viên"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Dãy số, cấp số",
+      "question": "Tính tổng vô hạn 6 + 2 + 2/3 + 2/9 + …, trong đó mỗi số hạng bằng 1/3 số hạng đứng trước nó.",
+      "hint": "Cấp số nhân có công bội q với |q| < 1 thì tổng vô hạn bằng u₁/(1 − q).",
+      "answer": "Đây là cấp số nhân u₁ = 6, q = 1/3; vì |q| < 1 nên tổng hữu hạn: S = 6/(1 − 1/3) = 6 : (2/3) = 9. Có vô hạn số hạng không có nghĩa là tổng vô cùng lớn, vì các số hạng nhỏ đi rất nhanh. 4,5 là dùng nhầm 1 + q ở mẫu; 18 là chia cho q thay vì cho 1 − q.",
+      "code_snippet": "",
+      "options": [
+        "18",
+        "9",
+        "4,5",
+        "∞"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Giới hạn",
+      "question": "Hàm số f(x) = (x² − 25)/(x − 5) không xác định tại x = 5. Giới hạn của f(x) khi x → 5 bằng bao nhiêu?",
+      "hint": "Với x ≠ 5, rút gọn phân thức bằng hằng đẳng thức a² − b². Giới hạn chỉ xét x tiến gần 5, không cần x bằng 5.",
+      "answer": "Với x ≠ 5: (x² − 25)/(x − 5) = (x − 5)(x + 5)/(x − 5) = x + 5. Khi x tiến tới 5 thì x + 5 tiến tới 10, nên giới hạn bằng 10. Giới hạn nói về chỗ f(x) tiến tới khi x tới gần 5, không phụ thuộc vào việc f(5) có xác định hay không, nên “không tồn tại” là sai.",
+      "code_snippet": "",
+      "options": [
+        "0",
+        "5",
+        "10",
+        "Không tồn tại"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Đạo hàm",
+      "question": "Hàm số f(x) = x³ − 3x² + 3x có f'(1) = 0. Kết luận nào đúng về điểm x = 1?",
+      "hint": "Tính f'(x), rồi xét dấu của f' ở hai bên x = 1.",
+      "answer": "f'(x) = 3x² − 6x + 3 = 3(x − 1)², luôn ≥ 0, nên f' không đổi dấu khi đi qua x = 1 và hàm luôn đồng biến. Vì vậy x = 1 không phải cực trị dù f'(1) = 0: đạo hàm bằng 0 mới là điều kiện cần, chưa đủ. So f(1) với một điểm f(2) cũng chưa đủ: f(0) = 0 còn nhỏ hơn f(1) = 1.",
+      "code_snippet": "",
+      "options": [
+        "Là điểm cực đại, vì f'(1) = 0",
+        "Là điểm cực tiểu, vì f'(1) = 0",
+        "Là điểm cực tiểu, vì f(1) = 1 nhỏ hơn giá trị f(2) = 2",
+        "Không phải cực trị, vì f' không đổi dấu qua x = 1"
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Đạo hàm",
+      "question": "Tấm bìa hình vuông cạnh 30 cm. Cắt ở bốn góc bốn hình vuông bằng nhau cạnh x (cm) rồi gập thành hộp không nắp, thể tích V(x) = x(30 − 2x)² với 0 < x < 15. Hộp có thể tích lớn nhất khi x bằng bao nhiêu?",
+      "hint": "Tính V'(x), viết thành tích hai nhân tử, tìm nghiệm trong khoảng 0 < x < 15 rồi xét dấu V'.",
+      "answer": "V'(x) = (30 − 2x)² − 4x(30 − 2x) = (30 − 2x)(30 − 6x), bằng 0 khi x = 15 hoặc x = 5. Chỉ x = 5 nằm trong khoảng 0 < x < 15, và V' đổi dấu từ dương sang âm tại đó, nên thể tích lớn nhất là V(5) = 5 · 20² = 2.000 cm³. x = 15 cũng làm V' = 0 nhưng nằm ngoài khoảng: khi đó đáy hộp có cạnh 0.",
+      "code_snippet": "",
+      "options": [
+        "x = 15 cm",
+        "x = 5 cm",
+        "x = 10 cm",
+        "x = 7,5 cm"
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Tích phân",
+      "question": "Một xe đang chạy thì hãm phanh, vận tốc sau t giây là v(t) = 10 − 2t (m/s), và xe dừng hẳn sau 5 giây. Từ lúc hãm phanh đến lúc dừng, xe đi được bao nhiêu mét?",
+      "hint": "Quãng đường là tích phân của vận tốc theo thời gian trên đoạn [0; 5].",
+      "answer": "Quãng đường bằng tích phân của (10 − 2t) từ 0 đến 5, tức [10t − t²] từ 0 đến 5 = 50 − 25 = 25 m. Đáp án 50 m là nhân vận tốc ban đầu 10 m/s với 5 giây, coi như xe không chậm lại. 0 m là v(5), vận tốc lúc dừng, không phải quãng đường.",
+      "code_snippet": "",
+      "options": [
+        "25 m",
+        "50 m",
+        "0 m",
+        "40 m"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Tổ hợp",
+      "question": "Câu lạc bộ có 7 người. Chọn 3 người giữ ba chức chủ nhiệm, thư ký và thủ quỹ, mỗi người một chức. Có bao nhiêu cách chọn?",
+      "hint": "Đổi chức của hai người trong nhóm được chọn có tạo ra một cách khác không? Nếu có thì thứ tự quan trọng.",
+      "answer": "Thứ tự quan trọng (ai giữ chức nào), nên dùng chỉnh hợp: A₇³ = 7 · 6 · 5 = 210 cách. Đáp án 35 = C₇³ chỉ chọn nhóm 3 người mà chưa phân chức; mỗi nhóm có 3! = 6 cách phân chức, và 35 · 6 = 210. 343 = 7³ cho phép một người giữ nhiều chức.",
+      "code_snippet": "",
+      "options": [
+        "35 cách",
+        "343 cách",
+        "21 cách",
+        "210 cách"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Tổ hợp",
+      "question": "Một nhóm có 5 nam và 4 nữ. Chọn một tổ 3 người gồm đúng 2 nam và 1 nữ. Có bao nhiêu cách chọn?",
+      "hint": "Chọn nam và chọn nữ là hai bước liên tiếp. Trong tổ, các thành viên không phân biệt thứ tự.",
+      "answer": "Chọn 2 nam trong 5: C₅² = 10 cách; chọn 1 nữ trong 4: 4 cách. Hai bước liên tiếp nên nhân: 10 · 4 = 40 cách. 84 = C₉³ là chọn 3 người bất kỳ, không bảo đảm đúng 2 nam 1 nữ; 14 là cộng 10 + 4 thay vì nhân; 80 là dùng A₅² = 20, tính cả thứ tự của hai bạn nam.",
+      "code_snippet": "",
+      "options": [
+        "84 cách",
+        "14 cách",
+        "80 cách",
+        "40 cách"
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Xác suất có điều kiện",
+      "question": "Bảng ở dưới thống kê 100 học sinh theo việc học thêm và kết quả thi. Chọn ngẫu nhiên một bạn trong 100 bạn. Biết bạn đó có học thêm, xác suất bạn đó thi đậu là bao nhiêu?",
+      "hint": "Thông tin “đã biết” thu hẹp nhóm người đang xét. Nhóm đó là nhóm nào?",
+      "answer": "Chỉ xét 40 bạn có học thêm, trong đó 30 bạn đậu: P(đậu | học thêm) = 30/40 = 3/4. Đáp án 3/5 = 30/50 là P(học thêm | đậu), đảo chiều điều kiện. 3/10 = 30/100 là xác suất vừa học thêm vừa đậu, chưa dùng thông tin đã biết.",
+      "code_snippet": "Nhóm                Đậu  Trượt   Tổng\nCó học thêm          30     10     40\nKhông học thêm       20     40     60\nTổng                 50     50    100",
+      "options": [
+        "3/4",
+        "3/5",
+        "3/10",
+        "1/2"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Xác suất có điều kiện",
+      "question": "Có hai hộp bi. Hộp I có 2 bi đỏ và 1 bi xanh; hộp II có 1 bi đỏ và 5 bi xanh. Tung đồng xu để chọn một hộp (mỗi hộp có xác suất 1/2), rồi lấy ngẫu nhiên một viên từ hộp đó thì được bi đỏ. Xác suất viên bi đó lấy từ hộp I là bao nhiêu?",
+      "hint": "Tính xác suất “chọn hộp I và lấy được bi đỏ” và “chọn hộp II và lấy được bi đỏ”, rồi xem phần của hộp I chiếm bao nhiêu trong tổng.",
+      "answer": "Chọn hộp I và lấy được bi đỏ: 1/2 · 2/3 = 1/3. Chọn hộp II và lấy được bi đỏ: 1/2 · 1/6 = 1/12. Theo công thức Bayes, P(hộp I | đỏ) = (1/3) / (1/3 + 1/12) = (4/12) / (5/12) = 4/5. Đáp án 2/3 là P(đỏ | hộp I), đảo chiều điều kiện; 1/2 là xác suất chọn hộp I trước khi biết viên bi màu đỏ, còn 5/12 là xác suất lấy được bi đỏ.",
+      "code_snippet": "",
+      "options": [
+        "2/3",
+        "4/5",
+        "1/2",
+        "5/12"
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Phương sai, độ lệch chuẩn",
+      "question": "Cho số liệu 2; 4; 6; 8. Tính phương sai tổng thể: lấy tổng bình phương các độ lệch chia cho số giá trị n = 4.",
+      "hint": "Tìm số trung bình, rồi tính bình phương khoảng cách từ từng giá trị tới số trung bình.",
+      "answer": "Trung bình (2 + 4 + 6 + 8)/4 = 5. Các độ lệch là −3; −1; 1; 3, bình phương là 9; 1; 1; 9, tổng 20, chia 4 được phương sai 5. √5 là độ lệch chuẩn, căn bậc hai của phương sai. 0 là cộng các độ lệch mà không bình phương, nên độ lệch âm và dương triệt tiêu nhau. Phương sai mẫu thì chia cho n − 1 = 3, được 20/3; phần này học ở TK 10 của lộ trình Xác suất – Thống kê.",
+      "code_snippet": "",
+      "options": [
+        "√5",
+        "20",
+        "5",
+        "0"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Vectơ và tọa độ",
+      "question": "Cho hai vectơ a = (2; −3) và b = (6; m). Với giá trị nào của m thì vectơ a vuông góc với vectơ b?",
+      "hint": "Hai vectơ vuông góc khi tích vô hướng x₁x₂ + y₁y₂ bằng 0.",
+      "answer": "Tích vô hướng a · b = 2 · 6 + (−3) · m = 12 − 3m. Vuông góc khi 12 − 3m = 0, tức m = 4; kiểm tra: (2; −3) · (6; 4) = 12 − 12 = 0. m = −9 là điều kiện để hai vectơ cùng phương (b = 3a), không phải vuông góc.",
+      "code_snippet": "",
+      "options": [
+        "m = −4",
+        "m = −9",
+        "m = 4",
+        "m = 9"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    }
+  ]
+}

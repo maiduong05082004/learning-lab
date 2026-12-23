@@ -1,0 +1,294 @@
+{
+  "id": "linear-algebra-2",
+  "title": "Đại số tuyến tính 2 · Không gian vectơ và trị riêng",
+  "description": "Phần 2/3 lộ trình Đại số tuyến tính, mức đại học: độc lập tuyến tính, cơ sở và số chiều, hạng và bốn không gian con, ánh xạ tuyến tính và đổi cơ sở, trị riêng và chéo hóa.",
+  "category": "Đại số tuyến tính",
+  "order": 22,
+  "questions": [
+    {
+      "topic_tag": "Độc lập tuyến tính",
+      "question": "Ba vectơ u = (1; 2; 0), v = (0; 1; −1), w = (2; 5; −1) trong ℝ³ có độc lập tuyến tính không?",
+      "hint": "Thử xem w có viết được thành a·u + b·v không; thành phần thứ nhất cho ngay a.",
+      "answer": "Thành phần đầu cho a = 2, thành phần cuối cho −b = −1 nên b = 1; kiểm tra thành phần giữa: 2·2 + 1 = 5, khớp. Vậy w = 2u + v, ba vectơ phụ thuộc tuyến tính. Không có hai vectơ nào cùng phương chưa đủ để kết luận độc lập: một vectơ vẫn có thể là tổ hợp của hai vectơ kia.",
+      "code_snippet": "",
+      "options": [
+        "Không, vì w = u + 2v",
+        "Không, vì w = 2u + v",
+        "Có, vì không có hai vectơ nào cùng phương",
+        "Có, vì ba vectơ trong ℝ³ luôn độc lập"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Không gian con",
+      "question": "Tập nào dưới đây là một không gian con của ℝ² (đóng với phép cộng và phép nhân với số)?",
+      "hint": "Kiểm tra ba điều: có chứa vectơ 0 không, cộng hai phần tử có còn trong tập không, nhân với một số bất kỳ có còn trong tập không.",
+      "answer": "Đường thẳng y = 3x đi qua gốc, và (a; 3a) + (b; 3b) = (a + b; 3(a + b)) vẫn nằm trên nó, nhân với số cũng vậy. Đường y = 3x + 1 không chứa (0; 0). Góc phần tư x ≥ 0, y ≥ 0 không đóng với phép nhân với −1. Hợp hai trục không đóng với phép cộng: (1; 0) + (0; 1) = (1; 1) nằm ngoài.",
+      "code_snippet": "",
+      "options": [
+        "Đường thẳng y = 3x",
+        "Đường thẳng y = 3x + 1",
+        "Góc phần tư x ≥ 0 và y ≥ 0",
+        "Hợp của hai trục Ox và Oy"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Cơ sở và tọa độ",
+      "question": "Trong không gian các đa thức bậc không quá 2, với cơ sở {1; x; x²}, đa thức p(x) = (x + 2)² − 5x có tọa độ là gì?",
+      "hint": "Khai triển rồi gom hệ số theo 1, x, x², đúng thứ tự của cơ sở.",
+      "answer": "p(x) = x² + 4x + 4 − 5x = 4 − x + x², nên tọa độ theo (1; x; x²) là (4; −1; 1). Phương án (1; −1; 4) viết hệ số theo thứ tự x², x, 1, ngược với thứ tự của cơ sở đã cho. Phương án (4; −5; 1) là khai triển sai (x + 2)² thành x² + 4, mất hạng tử 4x.",
+      "code_snippet": "",
+      "options": [
+        "(1; −1; 4)",
+        "(4; −5; 1)",
+        "(4; 4; 1)",
+        "(4; −1; 1)"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Cơ sở và số chiều",
+      "question": "Cho bốn vectơ bất kỳ trong ℝ³. Phát biểu nào luôn đúng?",
+      "hint": "ℝ³ có số chiều 3: một bộ vectơ độc lập trong ℝ³ có nhiều nhất mấy vectơ?",
+      "answer": "ℝ³ có số chiều 3, nên mọi bộ độc lập tuyến tính trong ℝ³ có nhiều nhất 3 vectơ; bốn vectơ thì luôn có vectơ thừa, tức là phụ thuộc tuyến tính. Bốn vectơ không thể là một cơ sở, vì mọi cơ sở của ℝ³ có đúng 3 vectơ. Chúng cũng không chắc sinh ra ℝ³: bốn vectơ cùng nằm trên một mặt phẳng thì không.",
+      "code_snippet": "",
+      "options": [
+        "Chúng tạo thành một cơ sở của ℝ³",
+        "Chúng luôn sinh ra toàn bộ ℝ³",
+        "Chúng phụ thuộc tuyến tính",
+        "Chúng độc lập nếu không có hai vectơ nào cùng phương"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Cơ sở và số chiều",
+      "question": "Các ma trận đối xứng 2 × 2, có dạng ở dưới với a, b, c là số thực, lập thành một không gian vectơ. Số chiều của không gian này là bao nhiêu?",
+      "hint": "Ma trận được xác định bởi mấy số tự do? Viết nó thành tổ hợp của vài ma trận cố định.",
+      "answer": "Mỗi ma trận như vậy bằng a·E₁ + b·E₂ + c·E₃, với E₁ có số 1 ở góc trên trái, E₂ có số 1 ở hai vị trí ngoài đường chéo, E₃ có số 1 ở góc dưới phải, còn lại là 0. Ba ma trận này độc lập và sinh ra cả không gian, nên số chiều là 3. Đáp án “4” là số chiều của không gian các ma trận 2 × 2; ở đây hai phần tử ngoài đường chéo buộc phải bằng nhau nên mất một bậc tự do.",
+      "code_snippet": "[ a  b ]\n[ b  c ]",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "1"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Định lý hạng",
+      "question": "Ma trận A cỡ 5 × 7 (5 hàng, 7 cột) có hạng 3. Số chiều của ker A và của ker Aᵀ lần lượt là bao nhiêu?",
+      "hint": "Áp dụng định lý hạng cho A và cho Aᵀ, chú ý mỗi lần n là số cột của ma trận đang xét; A và Aᵀ có cùng hạng.",
+      "answer": "ker A nằm trong ℝ⁷ và dim ker A = 7 − 3 = 4. Aᵀ cỡ 7 × 5, cùng hạng 3, nên dim ker Aᵀ = 5 − 3 = 2. Phương án 2 và 4 là đổi chỗ số hàng với số cột: định lý hạng trừ hạng khỏi số cột của chính ma trận đang xét.",
+      "code_snippet": "",
+      "options": [
+        "4 và 2",
+        "2 và 4",
+        "4 và 4",
+        "2 và 2"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Hạng",
+      "question": "Hạng của ma trận A ở dưới và số chiều của không gian nghiệm của Ax = 0 là gì?",
+      "hint": "Khử Gauss rồi đếm số hàng khác 0, hoặc xem hàng 3 có liên hệ gì với hai hàng trên.",
+      "answer": "Hàng 3 bằng hàng 1 cộng hàng 2, còn hai hàng đầu không cùng phương, nên hạng bằng 2. Theo định lý hạng, không gian nghiệm có số chiều 3 − 2 = 1, sinh bởi (1; −1; 1). Chọn hạng 3 là chưa nhận ra hàng 3 = hàng 1 + hàng 2 (det A = 0). Chọn 'không gian nghiệm 2 chiều' là lấy số chiều nghiệm bằng hạng, thay vì số cột trừ hạng.",
+      "code_snippet": "A = [ 1  2   1 ]\n    [ 2  1  −1 ]\n    [ 3  3   0 ]",
+      "options": [
+        "Hạng 3; chỉ có nghiệm x = 0",
+        "Hạng 2; không gian nghiệm 2 chiều",
+        "Hạng 2; không gian nghiệm 1 chiều",
+        "Hạng 1; không gian nghiệm 2 chiều"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Không gian cột",
+      "question": "Với ma trận A ở dưới, hệ Ax = b có nghiệm với vectơ b nào?",
+      "hint": "Ax là tổ hợp tuyến tính các cột của A. Hai cột của A có cùng phương không?",
+      "answer": "Ax = x₁·(1; 2) + x₂·(3; 6) = (x₁ + 3x₂)·(1; 2), nên Ax = b chỉ có nghiệm khi b cùng phương với cột (1; 2). Trong bốn vectơ chỉ có (3; 6) = 3·(1; 2). (1; 3) và (2; 6) là hai hàng của A: không gian hàng khác không gian cột, và chỉ không gian cột quyết định Ax = b có nghiệm hay không.",
+      "code_snippet": "A = [ 1  3 ]\n    [ 2  6 ]",
+      "options": [
+        "b = (1; 3)",
+        "b = (2; 6)",
+        "b = (6; 3)",
+        "b = (3; 6)"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Bốn không gian con",
+      "question": "Ma trận A có 3 hàng và 5 cột. Không gian cột của A và không gian nghiệm ker A lần lượt nằm trong không gian nào?",
+      "hint": "Mỗi cột của A có bao nhiêu thành phần? Vectơ x trong Ax = 0 phải có bao nhiêu thành phần để nhân được với A?",
+      "answer": "Mỗi cột có 3 thành phần nên không gian cột nằm trong ℝ³. Để Ax xác định thì x phải có 5 thành phần, nên ker A nằm trong ℝ⁵. Tương tự, không gian hàng nằm trong ℝ⁵ và ker Aᵀ nằm trong ℝ³; nhầm hai cặp này là lỗi hay gặp.",
+      "code_snippet": "",
+      "options": [
+        "ℝ⁵ và ℝ³",
+        "ℝ³ và ℝ⁵",
+        "Cùng nằm trong ℝ³",
+        "Cùng nằm trong ℝ⁵"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Ánh xạ tuyến tính",
+      "question": "Ánh xạ nào dưới đây từ ℝ² vào ℝ² là ánh xạ tuyến tính?",
+      "hint": "Ánh xạ tuyến tính phải biến vectơ 0 thành vectơ 0 và giữ T(2u) = 2T(u); thử hai điều này với từng ánh xạ.",
+      "answer": "T(x; y) = (2x − y; 3y) là tuyến tính: mỗi thành phần là tổ hợp bậc nhất của x, y, không có hằng số; cột 1 của ma trận là (2; 0), cột 2 là (−1; 3). T(x; y) = (x + 1; 2y) biến (0; 0) thành (1; 0) nên không tuyến tính (có phần tịnh tiến). Hai ánh xạ còn lại chứa x² hoặc xy, nên nói chung T(2u) ≠ 2T(u).",
+      "code_snippet": "",
+      "options": [
+        "T(x; y) = (x + 1; 2y)",
+        "T(x; y) = (x²; y)",
+        "T(x; y) = (2x − y; 3y)",
+        "T(x; y) = (xy; x − 2y)"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Ma trận của ánh xạ",
+      "question": "T: ℝ² → ℝ² là ánh xạ tuyến tính với T(1; 0) = (2; 1) và T(0; 1) = (−1; 3). Tính T(3; 2).",
+      "hint": "Viết (3; 2) theo hai vectơ (1; 0), (0; 1), rồi dùng tính tuyến tính. Ảnh của các vectơ cơ sở là các cột của ma trận.",
+      "answer": "(3; 2) = 3·(1; 0) + 2·(0; 1), nên T(3; 2) = 3·(2; 1) + 2·(−1; 3) = (4; 9). Ma trận của T có cột 1 là (2; 1), cột 2 là (−1; 3). Phương án (8; 3) đặt nhầm (2; 1) và (−1; 3) thành hàng thay vì cột.",
+      "code_snippet": "",
+      "options": [
+        "(4; 9)",
+        "(8; 3)",
+        "(8; 9)",
+        "(6; 6)"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Phép quay",
+      "question": "Quay điểm (3; 1) một góc 90° ngược chiều kim đồng hồ quanh gốc tọa độ. Ảnh là điểm nào?",
+      "hint": "Ma trận quay góc θ có cột 1 là (cos θ; sin θ) và cột 2 là (−sin θ; cos θ); thay θ = 90°.",
+      "answer": "Với θ = 90° thì cos θ = 0 và sin θ = 1, nên ma trận quay biến (x; y) thành (−y; x), và (3; 1) thành (−1; 3). Kiểm tra: (3; 1)·(−1; 3) = 0 nên hai vectơ vuông góc, và độ dài không đổi. (1; −3) là quay 90° theo chiều kim đồng hồ.",
+      "code_snippet": "",
+      "options": [
+        "(1; −3)",
+        "(−3; −1)",
+        "(1; 3)",
+        "(−1; 3)"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Đổi cơ sở",
+      "question": "Các cột của P là các vectơ của cơ sở mới. Vì sao ma trận của phép biến đổi A trong cơ sở mới là P⁻¹AP?",
+      "hint": "Một vectơ có tọa độ c trong cơ sở mới. Pc cho ta tọa độ của nó trong cơ sở cũ hay cơ sở mới?",
+      "answer": "Vectơ có tọa độ c trong cơ sở mới là Pc trong cơ sở cũ; áp dụng A được APc (vẫn là tọa độ cũ), rồi nhân P⁻¹ để đổi về tọa độ mới: P⁻¹APc. Đọc từ phải sang trái: P làm trước, P⁻¹ làm sau cùng. Sách thường gọi P là “ma trận chuyển từ cơ sở cũ sang cơ sở mới”; tên đó nói về cơ sở, còn tọa độ đổi theo chiều ngược lại: [x]cũ = P·[x]mới. Vì vậy phương án “P đổi tọa độ cũ sang mới” đã hiểu ngược vai trò của P.",
+      "code_snippet": "",
+      "options": [
+        "P đổi tọa độ cũ sang mới, A biến đổi, rồi P⁻¹ đổi về tọa độ cũ",
+        "Vì P⁻¹AP = A với mọi P khả nghịch, chỉ là cách viết khác",
+        "P đổi tọa độ mới sang cũ, A biến đổi, rồi P⁻¹ đổi về tọa độ mới",
+        "Vì phải nhân hai phía cho cân, thứ tự P và P⁻¹ không quan trọng"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Đổi cơ sở",
+      "question": "Với ma trận A và cơ sở mới b₁, b₂ ở dưới, đặt P là ma trận có hai cột b₁, b₂. Ma trận P⁻¹AP là ma trận chéo. Hai số trên đường chéo của nó, từ trên xuống, là gì?",
+      "hint": "Tính Ab₁ và Ab₂ rồi so với chính b₁, b₂. Cột j của P⁻¹AP là tọa độ của Abⱼ trong cơ sở mới.",
+      "answer": "Ab₁ = (−1 + 3; −6 + 8) = (2; 2) = 2b₁ và Ab₂ = (−1 + 6; −6 + 16) = (5; 10) = 5b₂. Trong cơ sở mới, A chỉ kéo giãn b₁ gấp 2 và b₂ gấp 5, nên đường chéo là 2 rồi 5. Phương án −1 và 8 là đường chéo của A trong cơ sở cũ: đổi cơ sở làm đổi ma trận.",
+      "code_snippet": "A = [ −1  3 ]     b₁ = [ 1 ]     b₂ = [ 1 ]\n    [ −6  8 ]          [ 1 ]          [ 2 ]",
+      "options": [
+        "5 và 2",
+        "2 và 5",
+        "−1 và 8",
+        "2 và 10"
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Vectơ riêng",
+      "question": "Với ma trận A ở dưới, vectơ nào là vectơ riêng của A?",
+      "hint": "Nhân A với từng vectơ, xem kết quả có phải một bội của chính vectơ đó không. Nhớ điều kiện v ≠ 0.",
+      "answer": "A·(2; 1) = (8 − 2; 2 + 1) = (6; 3) = 3·(2; 1), nên (2; 1) là vectơ riêng ứng với trị riêng 3. Vectơ 0 bị loại theo định nghĩa: A·0 = λ·0 với mọi λ, nên nếu cho phép thì số nào cũng thành trị riêng. A·(1; 2) = (0; 3) và A·(1; −1) = (6; 0) không cùng phương với vectơ ban đầu.",
+      "code_snippet": "A = [ 4  −2 ]\n    [ 1   1 ]",
+      "options": [
+        "(2; 1)",
+        "(1; 2)",
+        "(1; −1)",
+        "(0; 0)"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Trị riêng",
+      "question": "Tìm các trị riêng của ma trận A ở dưới.",
+      "hint": "Giải det(A − λI) = 0; với ma trận 2 × 2 đó là một phương trình bậc hai theo λ.",
+      "answer": "det(A − λI) = (1 − λ)(2 − λ) − 6 = λ² − 3λ − 4 = (λ − 4)(λ + 1), nên λ = 4 hoặc λ = −1. Kiểm tra: tổng 4 + (−1) = 3 bằng tổng đường chéo 1 + 2, tích 4·(−1) = −4 bằng det A = 2 − 6. Phương án “1 và 2” là đọc số trên đường chéo, cách này chỉ đúng với ma trận tam giác.",
+      "code_snippet": "A = [ 1  2 ]\n    [ 3  2 ]",
+      "options": [
+        "−4 và 1",
+        "1 và 2",
+        "3 và −2",
+        "4 và −1"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Chéo hóa",
+      "question": "Biết A = PDP⁻¹, với D là ma trận chéo. Cách tính A¹⁰ nào đúng?",
+      "hint": "Viết A² = (PDP⁻¹)(PDP⁻¹) và xem cặp P⁻¹P ở giữa biến thành gì.",
+      "answer": "A² = PD(P⁻¹P)DP⁻¹ = PD²P⁻¹, và cứ thế A¹⁰ = PD¹⁰P⁻¹. D chéo nên D¹⁰ chỉ cần nâng từng số trên đường chéo lên lũy thừa 10. Tách thành P¹⁰D¹⁰(P⁻¹)¹⁰ là sai, vì nhân ma trận không giao hoán nên lũy thừa của một tích không tách thành tích các lũy thừa.",
+      "code_snippet": "",
+      "options": [
+        "A¹⁰ = P¹⁰D¹⁰(P⁻¹)¹⁰, tách lũy thừa cho từng thừa số",
+        "A¹⁰ = P(10D)P⁻¹, nhân đường chéo của D với 10",
+        "A¹⁰ = PD¹⁰P⁻¹, nâng từng số trên đường chéo của D",
+        "A¹⁰ = D¹⁰, vì A và D là cùng một ma trận"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Chéo hóa",
+      "question": "Xét ma trận A ở dưới. Phát biểu nào đúng?",
+      "hint": "Tìm trị riêng từ det(A − λI) = 0, rồi tìm mọi vectơ riêng ứng với nó: có đủ hai hướng độc lập không?",
+      "answer": "det(A − λI) = (3 − λ)², nên A chỉ có trị riêng 3 (nghiệm kép). A − 3I có hàng (0; 1) và (0; 0), nên vectơ riêng phải có thành phần thứ hai bằng 0: chỉ một hướng (1; 0). Không đủ hai vectơ riêng độc lập nên A không chéo hóa được. Nếu chéo hóa được với D có đường chéo 3 và 3 thì A = P(3I)P⁻¹ = 3I, mâu thuẫn.",
+      "code_snippet": "A = [ 3  1 ]\n    [ 0  3 ]",
+      "options": [
+        "A tam giác nên chéo hóa được, D có đường chéo 3 và 3",
+        "A chỉ có một hướng riêng, nên không chéo hóa được",
+        "A có hai trị riêng 3 và 1, nên chéo hóa được",
+        "A không có trị riêng thực nào"
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Ứng dụng trị riêng",
+      "question": "Dãy a₀ = 1; a₁ = 1 và aₙ₊₁ = aₙ + 2aₙ₋₁ (n ≥ 1) viết được thành (aₙ₊₁; aₙ) = A·(aₙ; aₙ₋₁) với A ở dưới. Tỉ số aₙ₊₁/aₙ tiến tới đâu khi n → ∞?",
+      "hint": "Về lâu dài, phần ứng với trị riêng có trị tuyệt đối lớn nhất lấn át phần còn lại.",
+      "answer": "det(A − λI) = λ² − λ − 2 = (λ − 2)(λ + 1), trị riêng là 2 và −1. Từ a₀, a₁ tính được aₙ = (2/3)·2ⁿ + (1/3)·(−1)ⁿ; hệ số của 2ⁿ khác 0 nên phần 2ⁿ lấn át và aₙ₊₁/aₙ → 2. Các số hạng đầu 1; 1; 3; 5; 11; 21; 43 cho tỉ số đã gần 2. Tỉ lệ vàng 1,618 là của dãy Fibonacci, có ma trận khác.",
+      "code_snippet": "A = [ 1  2 ]\n    [ 1  0 ]",
+      "options": [
+        "−1",
+        "(1 + √5)/2 ≈ 1,618",
+        "3",
+        "2"
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced"
+    }
+  ]
+}

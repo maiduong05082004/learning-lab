@@ -1,0 +1,309 @@
+{
+  "id": "probability-statistics-1",
+  "title": "Xác suất – Thống kê 1 · Xác suất",
+  "description": "Phần 1/2 lộ trình Xác suất – Thống kê, mức đại học, phần xác suất: tiên đề, đếm, xác suất có điều kiện và Bayes, độc lập, kỳ vọng và phương sai, các phân phối rời rạc và liên tục, hiệp phương sai, luật số lớn và định lý giới hạn trung tâm.",
+  "category": "Xác suất – Thống kê",
+  "order": 19,
+  "questions": [
+    {
+      "topic_tag": "Tiên đề xác suất",
+      "question": "Cho P(A) = 0,6; P(B) = 0,5 và P(A ∪ B) = 0,7. Tính P(A ∩ B).",
+      "hint": "Cộng P(A) với P(B) thì phần chung của A và B bị tính mấy lần?",
+      "answer": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B), nên P(A ∩ B) = 0,6 + 0,5 − 0,7 = 0,4. 0,3 = 0,6·0,5 là công thức tích, chỉ đúng khi A và B độc lập; đề không cho điều đó, và thật ra 0,4 ≠ 0,3 cho thấy A, B không độc lập. 1,1 là quên trừ phần giao, lại lớn hơn 1 nên không thể là xác suất.",
+      "code_snippet": "",
+      "options": [
+        "0,4",
+        "0,3",
+        "1,1",
+        "0,2"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Tiên đề xác suất",
+      "question": "X có phân phối đều trên [0; 1]: mỗi điểm có xác suất 0, nhưng P(0 ≤ X ≤ 1) = 1, dù đoạn [0; 1] là hợp của các điểm của nó. Vì sao điều này không mâu thuẫn với tiên đề cộng tính?",
+      "hint": "Đọc kỹ tiên đề thứ ba: được cộng xác suất của những họ biến cố nào?",
+      "answer": "Tiên đề 3 cho phép cộng xác suất của một dãy hữu hạn hoặc vô hạn đếm được biến cố đôi một xung khắc. Các điểm của [0; 1] đôi một xung khắc, nhưng số điểm không đếm được, nên không có quy tắc nào cho phép cộng chúng lại. Tiên đề không dừng ở hữu hạn: nó áp dụng cho cả dãy vô hạn đếm được, chẳng hạn tập các số hữu tỉ trong [0; 1] có xác suất 0.",
+      "code_snippet": "",
+      "options": [
+        "Các biến cố {x} không xung khắc với nhau, nên không cộng được",
+        "Xác suất của mỗi điểm thật ra là một số dương rất nhỏ",
+        "Tiên đề chỉ cộng dãy đếm được, mà [0; 1] có không đếm được điểm",
+        "Tiên đề cộng tính chỉ dùng được khi số biến cố là hữu hạn mà thôi"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Đếm và biến cố đối",
+      "question": "Gieo 4 con xúc xắc cân đối. Xác suất có ít nhất hai con ra cùng một mặt là bao nhiêu?",
+      "hint": "Hỏi 'ít nhất hai con trùng' thì tính biến cố đối trước, giống bài toán ngày sinh.",
+      "answer": "Biến cố đối 'bốn mặt khác nhau' có xác suất 6·5·4·3/6⁴ = 360/1296 = 5/18, nên xác suất cần tìm là 1 − 5/18 = 13/18 ≈ 0,72. 5/18 là quên lấy phần bù. Con số 1 (chắc chắn) đến từ việc cộng 6 cặp, mỗi cặp trùng với xác suất 1/6: các biến cố 'cặp này trùng' không xung khắc nên không được cộng thẳng.",
+      "code_snippet": "",
+      "options": [
+        "5/18",
+        "13/18",
+        "1",
+        "91/216"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Đếm và biến cố đối",
+      "question": "Hộp có 5 bi đỏ và 3 bi xanh, lấy ngẫu nhiên cùng lúc 3 bi. Một bạn tính xác suất được đúng 2 bi đỏ như ở dưới. Lời giải sai ở đâu, và đáp số đúng là gì?",
+      "hint": "Biến cố 'đúng 2 đỏ' xảy ra theo những thứ tự rút nào? Kiểm tra lại bằng cách đếm tổ hợp.",
+      "answer": "'Đúng 2 đỏ' gồm ba thứ tự: đỏ đỏ xanh, đỏ xanh đỏ, xanh đỏ đỏ; mỗi thứ tự có cùng xác suất 5/28, nên đáp số là 3·5/28 = 15/28. Đếm bằng tổ hợp cũng ra vậy: C₅²·C₃¹/C₈³ = 10·3/56 = 15/28. Bi lấy cùng lúc nên không hoàn lại; 225/512 là công thức nhị thức, chỉ đúng khi rút có hoàn lại.",
+      "code_snippet": "P(đúng 2 đỏ) = P(đỏ, đỏ, xanh)\n             = (5/8)·(4/7)·(3/6)\n             = 5/28",
+      "options": [
+        "Phải coi như rút có hoàn lại từng bi, được 225/512",
+        "Mẫu số phải là 8·8·8, được 5·4·3/512 = 15/128",
+        "Lời giải đúng, xác suất cần tìm là 5/28",
+        "Chỉ tính một thứ tự rút; phải nhân 3, được 15/28"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Bayes",
+      "question": "Máy A làm 60% sản phẩm của một xưởng, tỉ lệ lỗi 2%. Máy B làm 40% còn lại, tỉ lệ lỗi 5%. Lấy ngẫu nhiên một sản phẩm thì thấy nó lỗi. Xác suất sản phẩm đó do máy B làm là bao nhiêu?",
+      "hint": "Cần P(B | lỗi), không phải P(lỗi | B). Tính P(lỗi) bằng công thức xác suất toàn phần trước.",
+      "answer": "Xác suất toàn phần: P(lỗi) = 0,6·0,02 + 0,4·0,05 = 0,012 + 0,020 = 0,032. Bayes: P(B | lỗi) = 0,020/0,032 = 0,625. 0,05 là P(lỗi | B), nhầm chiều điều kiện. 0,4 là xác suất trước khi biết sản phẩm lỗi, chưa cập nhật theo bằng chứng.",
+      "code_snippet": "",
+      "options": [
+        "0,05",
+        "0,4",
+        "0,032",
+        "0,625"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Bayes",
+      "question": "Trò Monty Hall với luật khác: bạn chọn một trong ba cửa, người dẫn KHÔNG biết ô tô ở đâu và mở ngẫu nhiên một trong hai cửa còn lại; lần này cửa mở ra tình cờ có dê. Nếu bạn đổi sang cửa đóng còn lại, xác suất thắng là bao nhiêu?",
+      "hint": "Liệt kê ba vị trí của ô tô, tính xác suất cửa được mở có dê trong từng trường hợp, rồi dùng Bayes.",
+      "answer": "Giả sử bạn chọn cửa 1. Ô tô ở cửa 1 (xác suất 1/3): cửa mở chắc chắn có dê. Ô tô ở cửa 2 hoặc cửa 3 (mỗi trường hợp 1/3): cửa mở có dê với xác suất 1/2. Vậy P(thấy dê) = 1/3 + 1/6 + 1/6 = 2/3 và P(ô tô ở cửa 1 | thấy dê) = (1/3)/(2/3) = 1/2, nên đổi hay giữ đều thắng với xác suất 1/2. Kết quả 2/3 chỉ đúng khi người dẫn biết ô tô ở đâu và luôn cố ý mở cửa có dê.",
+      "code_snippet": "",
+      "options": [
+        "1/2",
+        "2/3",
+        "1/3",
+        "3/4"
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Độc lập",
+      "question": "A và B xung khắc (không thể cùng xảy ra), P(A) = 0,3 và P(B) = 0,4. Phát biểu nào đúng?",
+      "hint": "So sánh P(A ∩ B) của hai biến cố xung khắc với tích P(A)·P(B).",
+      "answer": "Xung khắc nghĩa là P(A ∩ B) = 0, còn độc lập đòi P(A ∩ B) = P(A)·P(B) = 0,12. Vì 0 ≠ 0,12 nên A, B không độc lập: biết B xảy ra thì chắc chắn A không xảy ra, tức P(A | B) = 0. Với hai biến cố xung khắc thì P(A ∪ B) = 0,3 + 0,4 = 0,7, không trừ đi 0,12.",
+      "code_snippet": "",
+      "options": [
+        "Độc lập, vì A và B không liên quan nhau",
+        "Không độc lập, vì P(A ∩ B) = 0 ≠ 0,12",
+        "P(A ∪ B) = 0,3 + 0,4 − 0,3·0,4 = 0,58",
+        "P(A | B) = P(A) = 0,3"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Độc lập",
+      "question": "Tung hai đồng xu cân đối, độc lập. A: đồng thứ nhất ngửa; B: đồng thứ hai ngửa; C: hai đồng ra cùng một mặt. Phát biểu nào đúng?",
+      "hint": "Kiểm tra định nghĩa độc lập cho từng cặp, rồi cho cả bộ ba bằng cách so sánh với tích ba xác suất.",
+      "answer": "P(A) = P(B) = P(C) = 1/2. A ∩ C là 'hai đồng cùng ngửa', xác suất 1/4 = P(A)·P(C); tương tự với cặp B, C và cặp A, B, nên ba cặp đều độc lập. Nhưng A ∩ B ∩ C cũng là 'hai đồng cùng ngửa', xác suất 1/4, khác P(A)·P(B)·P(C) = 1/8: biết A và B thì biết chắc C. 'C được tính từ A' không làm mất độc lập: chỉ biết A thì C vẫn có xác suất 1/2.",
+      "code_snippet": "",
+      "options": [
+        "A và C không độc lập, vì C được xác định từ kết quả của A",
+        "Đôi một độc lập, nên ba biến cố cũng độc lập",
+        "Đôi một độc lập, nhưng P(A ∩ B ∩ C) = 1/4 ≠ 1/8",
+        "Không cặp nào độc lập, vì C phụ thuộc A và B"
+      ],
+      "correct_index": 2,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Kỳ vọng",
+      "question": "Bỏ ngẫu nhiên 10 lá thư vào 10 phong bì đã ghi địa chỉ, mỗi phong bì một lá. Kỳ vọng số thư vào đúng phong bì là bao nhiêu?",
+      "hint": "Viết số thư đúng thành tổng của các biến chỉ báo, mỗi lá thư một biến.",
+      "answer": "Gọi Xᵢ = 1 nếu thư thứ i vào đúng phong bì, ngược lại Xᵢ = 0; P(Xᵢ = 1) = 1/10. Số thư đúng là X₁ + … + X₁₀, và kỳ vọng cộng được kể cả khi các Xᵢ phụ thuộc nhau, nên kỳ vọng bằng 10·(1/10) = 1. 1/10 là xác suất cho một lá thư, không phải kỳ vọng của tổng. 1/e ≈ 0,37 là xấp xỉ xác suất không lá nào đúng, một câu hỏi khác.",
+      "code_snippet": "",
+      "options": [
+        "1",
+        "1/10",
+        "1/e ≈ 0,37",
+        "5"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Phương sai",
+      "question": "Biến ngẫu nhiên X có E[X] = 2 và Var(X) = 3. Đặt Y = 5 − 2X. Tính E[Y] và Var(Y).",
+      "hint": "Cộng một hằng số không làm dữ liệu tản ra thêm; nhân với a thì độ lệch chuẩn nhân với |a|.",
+      "answer": "Kỳ vọng tuyến tính: E[Y] = 5 − 2·2 = 1. Cộng hằng số không làm đổi phương sai; nhân X với −2 thì phương sai nhân với (−2)²: Var(Y) = (−2)²·3 = 12. −6 là nhân với −2 thay vì (−2)², trong khi phương sai không bao giờ âm. 17 là cộng thêm hằng số 5 vào phương sai.",
+      "code_snippet": "",
+      "options": [
+        "E[Y] = 1 và Var(Y) = −6",
+        "E[Y] = 1 và Var(Y) = 17",
+        "E[Y] = 9 và Var(Y) = 12",
+        "E[Y] = 1 và Var(Y) = 12"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Phân phối nhị thức",
+      "question": "Bài trắc nghiệm 5 câu, mỗi câu 4 phương án và chỉ một phương án đúng. Đoán ngẫu nhiên, độc lập từng câu. Xác suất trả lời đúng chính xác 2 câu là bao nhiêu?",
+      "hint": "Đếm số cách chọn 2 câu đúng trong 5, rồi nhân với xác suất của một thứ tự cụ thể.",
+      "answer": "Số câu đúng X ~ B(5; 1/4), nên P(X = 2) = C₅²·(1/4)²·(3/4)³ = 10·(1/16)·(27/64) = 270/1024 = 135/512 ≈ 0,26. 27/1024 là xác suất của một thứ tự cụ thể (ví dụ đúng hai câu đầu, sai ba câu sau), còn thiếu nhân C₅² = 10. 1/16 là quên rằng ba câu còn lại phải sai.",
+      "code_snippet": "",
+      "options": [
+        "27/1024",
+        "1/16",
+        "135/512",
+        "2/5"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Phân phối Poisson",
+      "question": "Một tổng đài nhận trung bình 2 cuộc gọi mỗi phút, số cuộc gọi theo phân phối Poisson. Xác suất trong một phút có ít nhất một cuộc gọi là bao nhiêu? (e⁻² ≈ 0,135)",
+      "hint": "'Ít nhất một' thì đi qua biến cố đối 'không có cuộc gọi nào'.",
+      "answer": "P(X = 0) = e⁻²·2⁰/0! = e⁻² ≈ 0,135, nên P(X ≥ 1) = 1 − 0,135 = 0,865. 0,135 là xác suất không có cuộc gọi nào, quên lấy phần bù. 0,27 = 2·e⁻² là xác suất có đúng một cuộc gọi, không phải 'ít nhất một'.",
+      "code_snippet": "",
+      "options": [
+        "≈ 0,135",
+        "≈ 0,865",
+        "≈ 0,27",
+        "≈ 0,73"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Hàm mật độ",
+      "question": "X có phân phối đều trên [0; 0,5]: hàm mật độ f(x) = 2 trên đoạn đó và bằng 0 ở ngoài. Phát biểu nào đúng?",
+      "hint": "Xác suất của biến liên tục là diện tích dưới hàm mật độ. Tính tổng diện tích trước.",
+      "answer": "Hàm mật độ chỉ cần không âm và có tổng diện tích bằng 1; ở đây 2·0,5 = 1. Giá trị của mật độ không phải là xác suất: xác suất là diện tích, ví dụ P(0 ≤ X ≤ 0,1) = 2·0,1 = 0,2, còn P(X = 0,25) = 0 vì diện tích tại một điểm bằng 0. Vì thế mật độ lớn hơn 1 là bình thường khi miền giá trị hẹp hơn 1.",
+      "code_snippet": "",
+      "options": [
+        "f hợp lệ dù lớn hơn 1, vì diện tích dưới f bằng 1",
+        "f không hợp lệ, vì mật độ là xác suất nên phải ≤ 1",
+        "P(X = 0,25) = 2",
+        "P(0 ≤ X ≤ 0,1) = 0,1"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Phân phối mũ",
+      "question": "Tuổi thọ của một loại bóng đèn có phân phối mũ, trung bình 1000 giờ. Một bóng đã sáng được 500 giờ. Xác suất nó sáng thêm ít nhất 1000 giờ nữa là bao nhiêu? (e^(−0,5) ≈ 0,61; e^(−1) ≈ 0,37; e^(−1,5) ≈ 0,22)",
+      "hint": "Dùng P(X > s + t | X > s) với P(X > x) = e^(−x/1000).",
+      "answer": "Phân phối mũ không nhớ: P(X > 1500 | X > 500) = e^(−1,5)/e^(−0,5) = e^(−1) ≈ 0,37, đúng bằng P(X > 1000) của một bóng mới. 0,22 = P(X > 1500) là quên điều kiện 'đã sáng 500 giờ'. 0,61 = P(X > 500) là xác suất sống tới thời điểm hiện tại, điều đã xảy ra rồi.",
+      "code_snippet": "",
+      "options": [
+        "≈ 0,22",
+        "≈ 0,61",
+        "≈ 0,37",
+        "≈ 0,5"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Phân phối chuẩn",
+      "question": "Điểm một kỳ thi có phân phối gần chuẩn N(65; 10²). Khoảng bao nhiêu phần trăm thí sinh đạt trên 85 điểm?",
+      "hint": "85 cách trung bình mấy độ lệch chuẩn? Dùng quy tắc 68–95–99,7 và tính đối xứng.",
+      "answer": "85 = 65 + 2·10, tức cao hơn trung bình 2σ. Khoảng 95% nằm trong μ ± 2σ, nên 5% còn lại chia đều cho hai đuôi: khoảng 2,5% trên 85 điểm. Tra bảng chuẩn thì được khoảng 2,3%, vì 95% thật ra ứng với ±1,96σ. 5% là quên chia đôi cho hai đuôi, còn 97,5% là tỉ lệ dưới 85 điểm, ngược chiều câu hỏi. 16% là đuôi trên của mốc μ + σ = 75, tức lệch một σ chứ không phải hai.",
+      "code_snippet": "",
+      "options": [
+        "Khoảng 5%",
+        "Khoảng 97,5%",
+        "Khoảng 16%",
+        "Khoảng 2,5%"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Tương quan",
+      "question": "X nhận các giá trị −2; −1; 1; 2 với xác suất bằng nhau, và Y = X². Phát biểu nào đúng?",
+      "hint": "Tính Cov(X, Y) = E[XY] − E[X]·E[Y], với XY = X³.",
+      "answer": "E[X] = 0 và E[X³] = (−8 − 1 + 1 + 8)/4 = 0, nên Cov(X, Y) = E[X³] − E[X]·E[X²] = 0, do đó ρ = 0. Tương quan chỉ đo quan hệ theo đường thẳng; ở đây quan hệ là một parabol đối xứng, phần tăng và phần giảm triệt tiêu nhau. X, Y không độc lập: biết X = 2 thì chắc chắn Y = 4, trong khi P(Y = 4) chỉ là 1/2.",
+      "code_snippet": "",
+      "options": [
+        "ρ(X, Y) = 1, vì Y tính được chính xác từ X",
+        "ρ(X, Y) = 0, dù Y hoàn toàn phụ thuộc X",
+        "X và Y độc lập, vì hệ số tương quan bằng 0",
+        "ρ(X, Y) > 0, vì X lớn thì Y cũng lớn"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Hiệp phương sai",
+      "question": "Var(X) = 4, Var(Y) = 9 và hệ số tương quan ρ(X, Y) = 0,5. Một bạn tính Var(X + Y) như ở dưới. Lời giải sai ở đâu, và đáp số đúng là gì?",
+      "hint": "Viết lại công thức khai triển Var(X + Y) từ định nghĩa phương sai, rồi so từng số hạng với dòng đầu của lời giải.",
+      "answer": "Công thức đúng là Var(X + Y) = Var(X) + Var(Y) + 2·Cov(X, Y); lời giải đã dùng ρ thay cho Cov. Cov = ρ·σ(X)·σ(Y) = 0,5·2·3 = 3, nên Var(X + Y) = 4 + 9 + 2·3 = 19. Nhân ρ với hai phương sai (ra 18) là quên lấy căn để được độ lệch chuẩn. Bỏ hẳn số hạng hiệp phương sai chỉ đúng khi X, Y không tương quan, mà ở đây ρ = 0,5 nên X, Y không độc lập.",
+      "code_snippet": "Var(X + Y) = Var(X) + Var(Y) + 2·ρ(X, Y)\n           = 4 + 9 + 2·0,5\n           = 14",
+      "options": [
+        "Thay ρ bằng Cov = ρ·σ(X)·σ(Y) = 3; được 19",
+        "Bỏ số hạng 2·ρ, vì X và Y độc lập; được 13",
+        "Thay ρ bằng Cov = ρ·Var(X)·Var(Y) = 18; được 49",
+        "Thừa hệ số 2; thay ρ bằng Cov = 3 thì được 16"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Luật số lớn",
+      "question": "Tung một đồng xu cân đối và đã ra ngửa 8 lần liên tiếp. Theo luật số lớn, phát biểu nào đúng về các lần tung tiếp theo?",
+      "hint": "Các lần tung có phụ thuộc nhau không? Luật số lớn nói về trung bình của nhiều lần tung: viết tỉ lệ ngửa sau n lần tung nữa theo n.",
+      "answer": "Các lần tung độc lập nên lần sau vẫn ngửa với xác suất 1/2, dù trước đó ra gì. Luật số lớn nói về tỉ lệ: sau n lần tung nữa, tỉ lệ ngửa (8 + số ngửa mới)/(8 + n) vẫn tiến về 1/2, vì 8 lần đầu bị pha loãng dần chứ không được 'bù' bằng nhiều lần sấp. Số lần ngửa trừ số lần sấp thì không nhỏ dần: kỳ vọng của nó vẫn là 8, còn độ lệch chuẩn tăng cỡ √n.",
+      "code_snippet": "",
+      "options": [
+        "Lần sau dễ ra sấp hơn, để tỉ lệ ngửa sớm kéo về 1/2",
+        "Số lần ngửa trừ số lần sấp sẽ nhỏ dần về 0",
+        "Lần sau dễ ra ngửa hơn, vì ngửa đang ra liên tiếp",
+        "Vẫn ngửa với xác suất 1/2; tỉ lệ ngửa dần về 1/2"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Sai số chuẩn của trung bình",
+      "question": "Đo n lần một đại lượng, các lần đo độc lập, mỗi lần có độ lệch chuẩn σ = 20. Cần n bằng bao nhiêu để độ lệch chuẩn của trung bình mẫu chỉ còn 1?",
+      "hint": "Viết độ lệch chuẩn của trung bình mẫu theo σ và n.",
+      "answer": "Trung bình của n quan sát độc lập có độ lệch chuẩn σ/√n. Cần 20/√n = 1, tức √n = 20 và n = 400. 20 là nhầm σ/√n thành σ/n. Vì có căn bậc hai, muốn sai số giảm 20 lần thì cần gấp 400 lần dữ liệu.",
+      "code_snippet": "",
+      "options": [
+        "20",
+        "200",
+        "400",
+        "40"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Định lý giới hạn trung tâm",
+      "question": "Phát biểu nào về định lý giới hạn trung tâm là đúng?",
+      "hint": "Định lý nói về phân phối của cái gì: từng quan sát, hay trung bình của nhiều quan sát? Và nó cần giả thiết gì?",
+      "answer": "Định lý nói về phân phối của tổng hay trung bình, không phải của từng quan sát: dữ liệu lệch vẫn lệch, nhưng trung bình của nhiều quan sát độc lập cùng phân phối thì gần chuẩn. Giả thiết phương sai hữu hạn không bỏ được: trung bình của các mẫu Cauchy có đúng phân phối Cauchy như một quan sát, không bao giờ tiến tới chuẩn. Trung bình mẫu chỉ dao động quanh kỳ vọng với độ lệch chuẩn σ/√n, không bao giờ 'luôn bằng đúng' kỳ vọng.",
+      "code_snippet": "",
+      "options": [
+        "Càng nhiều quan sát thì bản thân dữ liệu càng gần phân phối chuẩn",
+        "Dữ liệu độc lập, cùng phân phối, phương sai hữu hạn: trung bình mẫu xấp xỉ chuẩn khi n lớn",
+        "Định lý đúng với mọi phân phối, kể cả khi phương sai không hữu hạn",
+        "Khi n ≥ 30, trung bình mẫu luôn đúng bằng kỳ vọng của tổng thể"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    }
+  ]
+}

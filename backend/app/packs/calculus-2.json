@@ -1,0 +1,279 @@
+{
+  "id": "calculus-2",
+  "title": "Giải tích 2 · Hàm nhiều biến, tích phân bội",
+  "description": "Phần 2/3 lộ trình Giải tích, mức đại học, hàm nhiều biến: đạo hàm riêng và gradient, quy tắc hàm hợp và ma trận Jacobi, cực trị và nhân tử Lagrange, tích phân bội và đổi biến, tích phân đường, các định lý Green, Stokes, Gauss.",
+  "category": "Giải tích",
+  "order": 17,
+  "questions": [
+    {
+      "topic_tag": "Gradient",
+      "question": "Cho f(x, y) = x·eʸ + y². Gradient ∇f tại điểm (2; 0) là gì?",
+      "hint": "Lấy đạo hàm theo x khi coi y là hằng số, rồi theo y khi coi x là hằng số; thay điểm vào sau cùng.",
+      "answer": "f_x = eʸ và f_y = x·eʸ + 2y. Tại (2; 0): f_x = 1 và f_y = 2·1 + 0 = 2, nên ∇f = (1; 2). (2; 1) là đảo thứ tự hai thành phần. (1; 0) là quên rằng x·eʸ cũng phụ thuộc y khi lấy f_y.",
+      "code_snippet": "",
+      "options": [
+        "(2; 1)",
+        "(1; 0)",
+        "(1; 2)",
+        "(2; 2)"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Gradient",
+      "question": "Hàm f khả vi tại điểm P và ∇f(P) = (3; −4). Theo hướng nào f giảm nhanh nhất, và đạo hàm theo hướng đó (tính với vectơ đơn vị) bằng bao nhiêu?",
+      "hint": "Viết đạo hàm theo vectơ đơn vị u thành ∇f·u = |∇f|·cos θ, rồi tìm θ làm nó nhỏ nhất.",
+      "answer": "∇f·u = |∇f|·cos θ nhỏ nhất khi u ngược hướng gradient, tức theo −∇f = (−3; 4), và giá trị nhỏ nhất là −|∇f| = −√(9 + 16) = −5. Hướng (3; −4) là hướng tăng nhanh nhất, đạo hàm theo hướng đó là +5. Hướng (4; 3) vuông góc với gradient, tức đi dọc đường đồng mức, nên đạo hàm bằng 0. −7 là cộng trị tuyệt đối các thành phần thay vì tính độ dài vectơ.",
+      "code_snippet": "",
+      "options": [
+        "Hướng (−3; 4), đạo hàm theo hướng bằng −5",
+        "Hướng (3; −4), đạo hàm theo hướng bằng −5",
+        "Hướng (4; 3), đạo hàm theo hướng bằng 0",
+        "Hướng (−3; 4), đạo hàm theo hướng bằng −7"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Đạo hàm riêng",
+      "question": "Hàm f cho ở dưới. Phát biểu nào đúng tại gốc tọa độ?",
+      "hint": "Tính đạo hàm riêng tại gốc bằng định nghĩa trên từng trục, rồi cho (x, y) tiến về gốc dọc đường y = x.",
+      "answer": "Trên hai trục f bằng 0, nên f_x(0; 0) = lim (0 − 0)/h = 0, và tương tự f_y(0; 0) = 0. Nhưng dọc đường y = x thì f = x²/(2x²) = 1/2 với mọi x ≠ 0, không tiến về f(0; 0) = 0: f không liên tục tại gốc, do đó cũng không khả vi. Với hàm nhiều biến, đạo hàm riêng tồn tại không kéo theo khả vi, thậm chí không kéo theo liên tục; điều kiện đủ hay dùng là các đạo hàm riêng liên tục quanh điểm đó.",
+      "code_snippet": "f(x, y) = xy/(x² + y²)   nếu (x, y) ≠ (0; 0)\nf(0; 0)  = 0",
+      "options": [
+        "f khả vi tại gốc, vì hai đạo hàm riêng ở đó đều tồn tại",
+        "f liên tục tại gốc, vì f bằng 0 trên hai trục tọa độ Ox, Oy",
+        "Đạo hàm riêng tại gốc không tồn tại, vì mẫu số bằng 0",
+        "f_x = f_y = 0 tại gốc, nhưng f không liên tục tại gốc"
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Quy tắc hàm hợp",
+      "question": "Cho f(x, y) = x²y với x = t² và y = 3t + 1. Tính df/dt tại t = 1.",
+      "hint": "f phụ thuộc t qua cả x lẫn y; mỗi đường đóng góp một tích 'đạo hàm riêng × đạo hàm theo t'.",
+      "answer": "df/dt = f_x·dx/dt + f_y·dy/dt. Tại t = 1: x = 1, y = 4, f_x = 2xy = 8, f_y = x² = 1, dx/dt = 2t = 2, dy/dt = 3, nên df/dt = 8·2 + 1·3 = 19. Kiểm tra: f = t⁴(3t + 1) = 3t⁵ + t⁴ có đạo hàm 15t⁴ + 4t³, bằng 19 tại t = 1. 11 là quên nhân dx/dt; 16 là bỏ hẳn phần đi qua y.",
+      "code_snippet": "",
+      "options": [
+        "11",
+        "19",
+        "16",
+        "17"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Ma trận Jacobi",
+      "question": "Dùng ma trận Jacobi của F tại (1; 1) để ước lượng F(1,1; 1,2), với dữ kiện ở dưới.",
+      "hint": "Xấp xỉ tuyến tính: F(p + Δ) ≈ F(p) + J(p)·Δ, trong đó mỗi hàng của J là gradient của một thành phần của F.",
+      "answer": "Hàng 1 của J là gradient của x² + 3y, tức (2x; 3) = (2; 3); hàng 2 là gradient của xy, tức (y; x) = (1; 1). Với Δ = (0,1; 0,2): J·Δ = (2·0,1 + 3·0,2; 1·0,1 + 1·0,2) = (0,8; 0,3), nên F(1,1; 1,2) ≈ (4,8; 1,3); giá trị thật là (4,81; 1,32). (4,4; 1,5) là nhân với ma trận chuyển vị, tức xếp gradient thành cột. (0,8; 0,3) là quên cộng F(1; 1).",
+      "code_snippet": "F(x, y) = (x² + 3y;  xy)\nĐiểm đã biết:        (1; 1),  F(1; 1) = (4; 1)\nĐiểm cần ước lượng:  (1,1; 1,2)",
+      "options": [
+        "(4,8; 1,3)",
+        "(4,4; 1,5)",
+        "(4,2; 1,2)",
+        "(0,8; 0,3)"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Cực trị hàm hai biến",
+      "question": "Hàm f(x, y) = x³ − 3x + y² có hai điểm dừng là (1; 0) và (−1; 0). Phân loại đúng là gì?",
+      "hint": "Tính D = f_xx·f_yy − f_xy² tại từng điểm; xét dấu của D trước, dấu của f_xx sau.",
+      "answer": "f_xx = 6x, f_yy = 2, f_xy = 0, nên D = 12x. Tại (1; 0): D = 12 > 0 và f_xx = 6 > 0, cực tiểu địa phương. Tại (−1; 0): D = −12 < 0, điểm yên ngựa: theo hướng x hàm đạt cực đại (x³ − 3x có cực đại tại −1), theo hướng y hàm đạt cực tiểu. Phương án 'cực đại' là chỉ nhìn phần một biến x³ − 3x mà quên y².",
+      "code_snippet": "",
+      "options": [
+        "(1; 0) là cực tiểu, (−1; 0) là cực đại",
+        "(1; 0) là điểm yên ngựa, (−1; 0) là cực tiểu",
+        "(1; 0) là cực tiểu, (−1; 0) là điểm yên ngựa",
+        "(1; 0) là cực đại, (−1; 0) là điểm yên ngựa"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Cực trị hàm hai biến",
+      "question": "Hàm h(x, y) = x² + y³ có ∇h = 0 tại gốc, và tại đó D = h_xx·h_yy − h_xy² = 0. Kết luận nào đúng về gốc tọa độ?",
+      "hint": "Khi phép thử bằng D bất lực, nhìn thẳng vào giá trị của h gần gốc theo từng trục.",
+      "answer": "D = 0 chỉ có nghĩa là phép thử đạo hàm cấp hai không kết luận được; ta vẫn xét trực tiếp được hàm. Trên trục y, h = y³ âm khi y < 0 và dương khi y > 0, ngay sát gốc, trong khi h(0; 0) = 0. Vậy gốc không là cực tiểu cũng không là cực đại. h_xx = 2 > 0 chỉ cho biết dọc trục x hàm cong lên, còn h giảm theo chiều y âm cũng chỉ là thông tin của một hướng; cực trị thì phải đúng theo mọi hướng.",
+      "code_snippet": "",
+      "options": [
+        "Là cực tiểu, vì h_xx = 2 > 0 tại gốc",
+        "Không là cực trị: trên trục y, h = y³ đổi dấu",
+        "Là cực tiểu, vì x² ≥ 0 với mọi giá trị của x",
+        "Là cực đại, vì h giảm khi đi từ gốc theo chiều y âm"
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Nhân tử Lagrange",
+      "question": "Rào một mảnh vườn hình chữ nhật dựa vào một bức tường dài, chỉ rào ba cạnh bằng 8 m lưới: cạnh song song với tường dài x, hai cạnh vuông góc với tường mỗi cạnh dài y. Diện tích lớn nhất là bao nhiêu?",
+      "hint": "Viết tổng chiều dài lưới theo x và y thành ràng buộc g(x, y) = 8, rồi giải ∇(xy) = λ·∇g cùng với ràng buộc.",
+      "answer": "∇(xy) = (y; x) và ∇(x + 2y) = (1; 2), nên y = λ và x = 2λ. Thay vào ràng buộc: 2λ + 2λ = 8, λ = 2, tức x = 4 m, y = 2 m, diện tích 8 m². 64/9 là ép vườn thành hình vuông (x = y): 'hình vuông là tốt nhất' chỉ đúng khi rào đủ bốn cạnh. 16 m² là đọc nhầm ràng buộc thành x + y = 8.",
+      "code_snippet": "",
+      "options": [
+        "16 m²",
+        "64/9 m²",
+        "4 m²",
+        "8 m²"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Nhân tử Lagrange",
+      "question": "f, g khả vi liên tục và ∇g ≠ 0 trên đường cong g(x, y) = 0. Vì sao tại điểm cực trị của f trên đường cong này, ∇f phải song song với ∇g?",
+      "hint": "Thử từng lý do trên một ví dụ cụ thể: f = xy trên đường x + y = 10, có cực đại tại (5; 5).",
+      "answer": "∇g vuông góc với đường cong g = 0. Nếu ∇f có thành phần khác 0 theo phương tiếp tuyến của đường cong, thì đi dọc đường cong theo phương đó f tăng, đi ngược lại f giảm, nên điểm đang xét không phải cực trị. Vậy ∇f không có thành phần tiếp tuyến, tức ∇f = λ·∇g. ∇f = 0 là điều kiện của cực trị không ràng buộc: f = xy trên đường x + y = 10 đạt cực đại tại (5; 5), nơi ∇f = (5; 5) ≠ 0.",
+      "code_snippet": "",
+      "options": [
+        "Vì tại mọi điểm cực trị, dù có ràng buộc, đều có ∇f = 0",
+        "Vì ∇g = 0 tại mọi điểm nằm trên đường cong g(x, y) = 0",
+        "Nếu không, đi dọc đường cong f còn tăng hoặc giảm thêm",
+        "Vì f và g luôn có chung các đường đồng mức quanh điểm đó"
+      ],
+      "correct_index": 2,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Tích phân bội",
+      "question": "Đổi thứ tự lấy tích phân của I = ∫ từ x = 0 đến 1 [∫ từ y = x đến 1 của f(x, y) dy] dx. Kết quả nào đúng?",
+      "hint": "Vẽ miền {0 ≤ x ≤ 1, x ≤ y ≤ 1} trước, rồi đọc lại miền đó theo từng giá trị của y.",
+      "answer": "Miền lấy tích phân là tam giác 0 ≤ x ≤ y ≤ 1, nằm phía trên đường y = x. Theo thứ tự mới, y chạy từ 0 đến 1, và với mỗi y thì x chạy từ 0 đến y. 'x từ y đến 1' là tam giác phía dưới đường y = x, một miền khác. Cận của vòng ngoài cùng phải là hằng số, nên 'y từ x đến 1' ở vòng ngoài là vô nghĩa.",
+      "code_snippet": "",
+      "options": [
+        "∫ từ y = 0 đến 1 [∫ từ x = 0 đến y của f dx] dy",
+        "∫ từ y = 0 đến 1 [∫ từ x = y đến 1 của f dx] dy",
+        "∫ từ y = 0 đến 1 [∫ từ x = 0 đến 1 của f dx] dy",
+        "∫ từ y = x đến 1 [∫ từ x = 0 đến 1 của f dx] dy"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Tích phân bội",
+      "question": "Tính I = ∫ từ x = 0 đến 1 [∫ từ y = x đến 1 của exp(y²) dy] dx.",
+      "hint": "Vòng trong theo y không làm được bằng nguyên hàm sơ cấp. Đổi thứ tự để vòng trong là tích phân theo x.",
+      "answer": "Theo thứ tự đã cho phải tìm nguyên hàm của exp(y²), mà nguyên hàm này không viết được bằng hàm sơ cấp. Đổi thứ tự trên miền 0 ≤ x ≤ y ≤ 1: vòng trong ∫ từ 0 đến y của dx bằng y, nên I = ∫ từ 0 đến 1 của y·exp(y²) dy. Đặt t = y² được I = (1/2)·(e − 1) ≈ 0,86. Vậy 'không tính được' chỉ đúng với vòng trong theo thứ tự cũ, không đúng với cả tích phân; e − 1 là quên hệ số 1/2 khi đặt t = y².",
+      "code_snippet": "",
+      "options": [
+        "e − 1",
+        "e/2",
+        "Không tính được bằng hàm sơ cấp",
+        "(e − 1)/2"
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Tọa độ cực",
+      "question": "Lời giải ở dưới tính I = ∬ (x² + y²) dA trên hình tròn x² + y² ≤ 4 bằng tọa độ cực. Lời giải sai ở bước nào, và I đúng bằng bao nhiêu?",
+      "hint": "Áp dụng đúng các bước này cho hàm 1 trên hình tròn bán kính 1, rồi so kết quả với diện tích π đã biết.",
+      "answer": "Trong tọa độ cực, một ô nhỏ dr × dθ ứng với một mảnh hình quạt có diện tích xấp xỉ r·dr·dθ, nên dA = r dr dθ (định thức Jacobi bằng r). Khi đó I = ∫ từ 0 đến 2π ∫ từ 0 đến 2 của r³ dr dθ = 2π·(2⁴/4) = 8π. Bước (1) đúng: r² ≤ 4 nghĩa là 0 ≤ r ≤ 2, còn 0 ≤ r ≤ 4 là quên lấy căn. dA = r² dr dθ là nhầm với thừa số r²·sin φ của tọa độ cầu.",
+      "code_snippet": "D: x² + y² ≤ 4\n(1)  x² + y² = r²,  0 ≤ r ≤ 2,  0 ≤ θ ≤ 2π\n(2)  dA = dr dθ\n(3)  I = ∫ từ 0 đến 2π ∫ từ 0 đến 2 của r² dr dθ\n       = 2π·(8/3) = 16π/3",
+      "options": [
+        "Bước (1): phải là 0 ≤ r ≤ 4, I = 128π/3",
+        "Bước (2): phải là dA = r dr dθ, I = 8π",
+        "Bước (2): phải là dA = r² dr dθ, I = 64π/5",
+        "Không sai bước nào, I = 16π/3"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Đổi biến tích phân bội",
+      "question": "Miền D gồm các điểm thỏa 0 ≤ x + y ≤ 2 và 0 ≤ x − y ≤ 2. Đổi biến u = x + y, v = x − y để tính diện tích D. Diện tích bằng bao nhiêu?",
+      "hint": "Vẽ miền trong mặt phẳng (u, v). Một ô nhỏ du dv ứng với diện tích bao nhiêu trong mặt phẳng (x, y)?",
+      "answer": "Trong mặt phẳng (u, v), miền là hình vuông [0; 2] × [0; 2], diện tích 4. Ánh xạ ngược x = (u + v)/2, y = (u − v)/2 có định thức Jacobi ∂(x, y)/∂(u, v) = −1/2, nên dx dy = (1/2) du dv và diện tích D = 4·(1/2) = 2. Kết quả 8 là nhân với |∂(u, v)/∂(x, y)| = 2, tức dùng Jacobi theo chiều ngược lại; −2 là quên lấy trị tuyệt đối. Kiểm tra: D là hình vuông có đỉnh (0; 0), (1; 1), (2; 0), (1; −1), cạnh √2, diện tích 2.",
+      "code_snippet": "",
+      "options": [
+        "8",
+        "2",
+        "4",
+        "−2"
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Tích phân Gauss",
+      "question": "Biết ∫ từ −∞ đến ∞ của exp(−x²) dx = √π. Tính ∫ từ −∞ đến ∞ của exp(−x²/2) dx.",
+      "hint": "Đặt x = k·u với k chọn sao cho x²/2 = u², và nhớ đổi cả dx.",
+      "answer": "Đặt x = √2·u thì x²/2 = u² và dx = √2·du, nên tích phân bằng √2·√π = √(2π). Đây là lý do hàm mật độ chuẩn tắc có hệ số 1/√(2π). √π là quên đổi dx; √(π/2) là viết nhầm dx = du/√2.",
+      "code_snippet": "",
+      "options": [
+        "√(2π)",
+        "√π",
+        "√(π/2)",
+        "2√π"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Tích phân đường",
+      "question": "Trường lực F(x, y) = (y; x). Công của F khi đi dọc một đường cong trơn bất kỳ từ (0; 0) tới (2; 3) là bao nhiêu?",
+      "hint": "Thử tìm một hàm φ(x, y) có ∇φ = F.",
+      "answer": "F = ∇φ với φ(x, y) = xy, vì φ_x = y và φ_y = x. Với trường thế, công chỉ phụ thuộc hai đầu mút: W = φ(2; 3) − φ(0; 0) = 6, đi đường nào cũng vậy. Không phải trường lực nào cũng có tính chất này; ở đây có được là nhờ F có hàm thế trên cả mặt phẳng.",
+      "code_snippet": "",
+      "options": [
+        "6 nếu đi thẳng, đường khác thì khác",
+        "13, bằng 2² + 3²",
+        "6, với mọi đường đi",
+        "5, bằng 2 + 3"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Định lý Green",
+      "question": "C là đường tròn tâm gốc tọa độ, bán kính 3, đi một vòng ngược chiều kim đồng hồ. Dùng định lý Green, tính ∮ trên C của (−y dx + x dy).",
+      "hint": "Với P = −y và Q = x, tính Q_x − P_y; chiều ngược kim đồng hồ là chiều dương trong định lý Green.",
+      "answer": "Định lý Green: ∮ (P dx + Q dy) = ∬ (Q_x − P_y) dA. Ở đây Q_x − P_y = 1 − (−1) = 2, nên tích phân bằng 2·(diện tích hình tròn) = 2·9π = 18π. Đáp án 0 là nhầm rằng mọi tích phân trên đường cong kín đều bằng 0; điều đó chỉ đúng với trường thế, mà ở đây Q_x − P_y ≠ 0. −18π ứng với đi cùng chiều kim đồng hồ.",
+      "code_snippet": "",
+      "options": [
+        "9π",
+        "0",
+        "−18π",
+        "18π"
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Định lý Gauss",
+      "question": "Trường F(x, y, z) = (x; y; z), S là mặt cầu tâm gốc tọa độ bán kính 2, pháp tuyến hướng ra ngoài. Thông lượng của F qua S bằng bao nhiêu?",
+      "hint": "Đổi tích phân trên mặt kín thành tích phân khối của div F.",
+      "answer": "Định lý Gauss–Ostrogradsky: thông lượng qua mặt kín bằng ∭ div F dV. div F = 1 + 1 + 1 = 3 và thể tích quả cầu là (4/3)π·2³ = 32π/3, nên thông lượng bằng 3·32π/3 = 32π. Kiểm tra trực tiếp: trên mặt cầu F·n = 2, nhân với diện tích mặt cầu 16π cũng ra 32π. 32π/3 là quên nhân với div F = 3.",
+      "code_snippet": "",
+      "options": [
+        "32π",
+        "32π/3",
+        "16π",
+        "0"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Định lý Stokes",
+      "question": "S₁ là nửa mặt cầu x² + y² + z² = 1, z ≥ 0; S₂ là hình tròn x² + y² ≤ 1, z = 0. Hai mặt có chung biên là đường tròn đơn vị. Với trường F trơn trên ℝ³, so sánh thông lượng của rot F qua S₁ và qua S₂.",
+      "hint": "Theo Stokes, thông lượng của rot F qua một mặt bằng tích phân nào? Hai mặt này có gì chung?",
+      "answer": "Theo Stokes, thông lượng của rot F qua S bằng lưu số ∮ F·dr trên biên của S, đi theo chiều hợp với pháp tuyến đã chọn. S₁ và S₂ có chung biên, nên khi định hướng hợp với cùng một chiều đi trên đường tròn thì hai thông lượng bằng nhau. Phương án 'trái dấu' là lấy pháp tuyến hướng ra ngoài khối nửa cầu cho cả hai mặt (S₁ hướng lên, S₂ hướng xuống): hai định hướng đó ứng với hai chiều đi ngược nhau trên biên, không phải cùng một chiều. Diện tích của mặt không đóng vai trò gì; và lưu số nói chung khác 0, ví dụ F = (−y; x; 0) cho lưu số 2π.",
+      "code_snippet": "",
+      "options": [
+        "Qua S₁ lớn hơn, vì diện tích nửa mặt cầu lớn hơn hình tròn",
+        "Luôn bằng 0, vì hai mặt này có chung một đường biên khép kín",
+        "Bằng nhau, khi định hướng hợp với cùng chiều đi trên biên",
+        "Trái dấu nhau, khi định hướng hợp với cùng chiều đi trên biên"
+      ],
+      "correct_index": 2,
+      "difficulty": "advanced"
+    }
+  ]
+}

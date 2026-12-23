@@ -23,6 +23,10 @@ const CATEGORIES = [
   "OOP & Design Patterns",
   "Algorithms",
   "Next.js & React",
+  "Toán phổ thông",
+  "Giải tích",
+  "Xác suất – Thống kê",
+  "Đại số tuyến tính",
   "Custom Notes",
 ];
 

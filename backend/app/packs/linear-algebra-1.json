@@ -1,0 +1,294 @@
+{
+  "id": "linear-algebra-1",
+  "title": "Đại số tuyến tính 1 · Hệ phương trình và ma trận",
+  "description": "Phần 1/3 lộ trình Đại số tuyến tính, mức đại học: vectơ và tổ hợp tuyến tính, hệ phương trình và khử Gauss, phép nhân ma trận, ma trận nghịch đảo, định thức.",
+  "category": "Đại số tuyến tính",
+  "order": 21,
+  "questions": [
+    {
+      "topic_tag": "Tổ hợp tuyến tính",
+      "question": "Cho hai vectơ u = (2; −1) và v = (1; 3). Vectơ 3u − 2v bằng bao nhiêu?",
+      "hint": "Nhân từng vectơ với số trước, rồi trừ từng thành phần tương ứng.",
+      "answer": "3u = (6; −3) và 2v = (2; 6), nên 3u − 2v = (6 − 2; −3 − 6) = (4; −9). Phương án (4; 3) là lỗi dấu ở thành phần thứ hai: −3 − 6 bằng −9, không phải 3. Phương án (8; −9) là cộng 6 + 2 thay vì trừ ở thành phần đầu.",
+      "code_snippet": "",
+      "options": [
+        "(4; 3)",
+        "(8; −9)",
+        "(4; −9)",
+        "(1; −4)"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Tổ hợp tuyến tính",
+      "question": "Bánh A có 10 g đạm và 5 g béo, bánh B có 4 g đạm và 8 g béo. Muốn ăn đúng 32 g đạm và 34 g béo thì cần bao nhiêu chiếc mỗi loại?",
+      "hint": "Gọi số bánh là a và b, viết a·(10; 5) + b·(4; 8) = (32; 34) thành hai phương trình rồi giải.",
+      "answer": "Cần a·(10; 5) + b·(4; 8) = (32; 34), tức 10a + 4b = 32 và 5a + 8b = 34. Nhân phương trình đầu với 2 rồi trừ phương trình sau: 15a = 30, nên a = 2 và b = 3. Thử lại: 2·(10; 5) + 3·(4; 8) = (32; 34). Phương án 0 chiếc A và 8 chiếc B đủ 32 g đạm nhưng cho 64 g béo: phải thử cả hai thành phần.",
+      "code_snippet": "",
+      "options": [
+        "2 chiếc A và 3 chiếc B",
+        "3 chiếc A và 2 chiếc B",
+        "0 chiếc A và 8 chiếc B",
+        "4 chiếc A và 1 chiếc B"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Tổ hợp tuyến tính",
+      "question": "Trong ℝ³, tập hợp mọi tổ hợp tuyến tính c₁u + c₂v (c₁, c₂ là số thực bất kỳ) của u = (1; 2; 0) và v = (2; 4; 0) là gì?",
+      "hint": "Thử viết v theo u.",
+      "answer": "v = 2u, nên c₁u + c₂v = (c₁ + 2c₂)u: mọi tổ hợp đều là bội của u, tạo thành một đường thẳng qua gốc tọa độ. Hai vectơ chỉ sinh ra một mặt phẳng khi chúng không cùng phương. Đoạn thẳng nối u và v chỉ là một phần nhỏ, vì c₁, c₂ được lấy tùy ý, kể cả số âm.",
+      "code_snippet": "",
+      "options": [
+        "Một mặt phẳng qua gốc tọa độ, chứa cả u lẫn v",
+        "Toàn bộ không gian ba chiều ℝ³",
+        "Đoạn thẳng nối hai điểm u và v",
+        "Một đường thẳng qua gốc, cùng phương với u"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Khử Gauss",
+      "question": "Khi khử Gauss một hệ phương trình tuyến tính, thao tác nào có thể làm thay đổi tập nghiệm của hệ?",
+      "hint": "Một thao tác an toàn khi ta làm ngược lại được để quay về đúng hệ ban đầu.",
+      "answer": "Nhân một hàng với 0 xóa mất phương trình đó và không làm ngược lại được, nên hệ mới có thể có thêm nghiệm. Ba thao tác còn lại là phép biến đổi hàng sơ cấp: đổi chỗ hai hàng, nhân một hàng với số khác 0, cộng vào một hàng bội của hàng khác. Mỗi phép đều làm ngược lại được, nên không đổi tập nghiệm.",
+      "code_snippet": "",
+      "options": [
+        "Đổi chỗ hàng 1 và hàng 3",
+        "Nhân hàng 3 với 0",
+        "Nhân hàng 2 với −3",
+        "Cộng vào hàng 2 hai lần hàng 1"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Khử Gauss",
+      "question": "Giải hệ ở dưới bằng khử Gauss. Nghiệm (x; y; z) là gì?",
+      "hint": "Dùng hàng 1 khử x ở hai hàng dưới, rồi khử y ở hàng cuối và giải ngược từ z lên.",
+      "answer": "Hàng 2 trừ 2 lần hàng 1 cho y + z = 2; hàng 3 trừ hàng 1 cho y + 3z = 8. Trừ hai phương trình mới: 2z = 6, nên z = 3, y = −1, rồi x = 3 − 2·(−1) − 3 = 2. Phương án (1; 0; 2) thỏa hai phương trình đầu nhưng hàng 3 cho 1 + 0 + 8 = 9 ≠ 11: luôn thử lại đủ cả ba phương trình.",
+      "code_snippet": "H1:  x + 2y +  z =  3\nH2: 2x + 5y + 3z =  8\nH3:  x + 3y + 4z = 11",
+      "options": [
+        "(−2; 1; 3)",
+        "(1; 0; 2)",
+        "(2; −1; 3)",
+        "(5; −4; 6)"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Số nghiệm của hệ",
+      "question": "Hệ ở dưới có tham số k. Phát biểu nào đúng?",
+      "hint": "Lấy hàng 2 trừ 2 lần hàng 1, rồi xem vế trái còn lại gì.",
+      "answer": "Hàng 2 trừ 2 lần hàng 1 cho 0 = k − 6. Nếu k = 6 thì phương trình thứ hai trùng phương trình đầu (hai đường thẳng trùng nhau), hệ có vô số nghiệm. Nếu k ≠ 6 thì được 0 bằng một số khác 0 (hai đường thẳng song song), hệ vô nghiệm. Hệ 2 phương trình 2 ẩn không phải lúc nào cũng có đúng một nghiệm.",
+      "code_snippet": "H1:  x + 2y = 3\nH2: 2x + 4y = k",
+      "options": [
+        "k = 6: vô số nghiệm; k ≠ 6: vô nghiệm",
+        "k = 6: đúng một nghiệm; k ≠ 6: vô nghiệm",
+        "Với mọi k: đúng một nghiệm (2 ẩn, 2 phương trình)",
+        "k = 6: vô nghiệm; k ≠ 6: vô số nghiệm"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Khử Gauss",
+      "question": "Lời giải ở dưới cho nghiệm sai. Lỗi nằm ở đâu?",
+      "hint": "Phép trừ 2 lần hàng 1 áp dụng cho mọi số trong hàng 1, kể cả vế phải.",
+      "answer": "Ở bước 1, vế phải phải là 13 − 2·5 = 3, nên y = 3 chứ không phải 8. Thế vào hàng 1: x = 5 − 3 = 2, nghiệm đúng là (2; 3); thử lại 2·2 + 3·3 = 13. Bước 2 không sai về cách làm: thế vào hàng nào cũng được, chỉ là nó dùng giá trị y sai từ bước 1.",
+      "code_snippet": "Hệ:      x +  y =  5\n        2x + 3y = 13\nBước 1: H2 − 2·H1 cho  y = 13 − 5 = 8\nBước 2: thế vào H1:    x = 5 − 8 = −3\nKết luận: (x; y) = (−3; 8)",
+      "options": [
+        "Bước 1: phải lấy H1 − 2·H2 mới đúng quy tắc",
+        "Bước 2: phải thế y vào H2, không thế vào H1",
+        "Bước 1: hệ số của y phải là 3 + 2 = 5",
+        "Bước 1: vế phải phải là 13 − 2·5 = 3"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Phép nhân ma trận",
+      "question": "A là ma trận cỡ 2 × 3 (2 hàng, 3 cột), B là ma trận cỡ 3 × 4. Tích nào xác định được, và có cỡ bao nhiêu?",
+      "hint": "Tích XY chỉ xác định khi số cột của X bằng số hàng của Y.",
+      "answer": "AB xác định vì A có 3 cột và B có 3 hàng; kết quả lấy số hàng của A và số cột của B, tức 2 × 4. BA không xác định: B có 4 cột còn A chỉ có 2 hàng. Cỡ 3 × 3 là lấy nhầm hai số ở giữa thay vì hai số ở ngoài.",
+      "code_snippet": "",
+      "options": [
+        "AB, cỡ 3 × 3",
+        "AB, cỡ 2 × 4",
+        "BA, cỡ 3 × 3",
+        "BA, cỡ 4 × 2"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Phép nhân ma trận",
+      "question": "Với ma trận A và vectơ x ở dưới, tích Ax bằng bao nhiêu?",
+      "hint": "Nhìn theo cột: Ax là tổ hợp tuyến tính các cột của A, với hệ số lấy từ x.",
+      "answer": "Theo cột: Ax = 3·(2; 4) + (−1)·(1; 3) = (6 − 1; 12 − 3) = (5; 9). Theo hàng cũng ra như vậy: 2·3 + 1·(−1) = 5 và 4·3 + 3·(−1) = 9. Phương án (2; 0) là lấy nhầm hàng của A làm cột: 3·(2; 1) − (4; 3).",
+      "code_snippet": "A = [ 2  1 ]     x = [  3 ]\n    [ 4  3 ]         [ −1 ]",
+      "options": [
+        "(2; 0)",
+        "(7; 15)",
+        "(6; −3)",
+        "(5; 9)"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Phép nhân ma trận",
+      "question": "Với A và B ở dưới, hàng thứ hai của tích AB là gì?",
+      "hint": "Phần tử ở hàng i, cột j của AB là tích vô hướng của hàng i của A với cột j của B.",
+      "answer": "Hàng 2 của A là (1; 1). Nhân với cột 1 của B là (1; 0) được 1; nhân với cột 2 của B là (1; 1) được 2. Vậy hàng 2 của AB là (1; 2). Phương án (1; 1) là hàng 2 của BA: tính nhầm thứ tự, mà ở đây AB ≠ BA.",
+      "code_snippet": "A = [ 2  0 ]     B = [ 1  1 ]\n    [ 1  1 ]         [ 0  1 ]",
+      "options": [
+        "(1; 2)",
+        "(1; 1)",
+        "(0; 1)",
+        "(2; 2)"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Phép nhân ma trận",
+      "question": "A, B, C là các ma trận vuông cùng cỡ bất kỳ. Đẳng thức nào luôn đúng?",
+      "hint": "Khai triển từng vế bằng cách nhân từng cặp thừa số, giữ nguyên thứ tự trái phải của chúng.",
+      "answer": "A(B + C) = AB + AC luôn đúng vì phép nhân ma trận có tính phân phối. Khai triển (A + B)² = (A + B)(A + B) = A² + AB + BA + B², chỉ gộp được thành 2AB khi AB = BA. Tương tự, (AB)² = ABAB chỉ bằng A²B² khi đổi chỗ được, và (A + B)(A − B) = A² − AB + BA − B².",
+      "code_snippet": "",
+      "options": [
+        "(A + B)² = A² + 2AB + B²",
+        "(AB)² = A²B²",
+        "A(B + C) = AB + AC",
+        "(A + B)(A − B) = A² − B²"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Phép nhân ma trận",
+      "question": "Trong một game 2D, ma trận R quay hình 90° ngược chiều kim đồng hồ, ma trận S kéo giãn hình gấp đôi theo chiều ngang (x là vectơ cột, ma trận M đưa x thành Mx). Muốn mỗi điểm x được quay trước rồi mới kéo giãn, ta nhân x với ma trận nào?",
+      "hint": "Áp dụng lần lượt hai phép lên x, rồi viết kết quả thành một ma trận nhân với x.",
+      "answer": "Quay trước được Rx, rồi kéo giãn được S(Rx) = (SR)x: ma trận đứng sát x được làm trước. Hai thứ tự cho kết quả khác nhau: với x = (1; 0), SR cho (0; 1) còn RS cho (0; 2). R + S không phải là làm lần lượt hai phép; làm lần lượt là nhân ma trận.",
+      "code_snippet": "",
+      "options": [
+        "RS, vì đọc từ trái sang phải thì R đứng đầu",
+        "SR, vì ma trận đứng sát x được làm trước",
+        "RS hay SR đều được, vì hai phép đổi chỗ được",
+        "R + S, vì hai phép được làm lần lượt"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Ma trận nghịch đảo",
+      "question": "Ma trận A ở dưới có nghịch đảo A⁻¹. Phần tử ở hàng 2, cột 1 của A⁻¹ bằng bao nhiêu?",
+      "hint": "Với ma trận 2 × 2: đổi chỗ hai số trên đường chéo chính, đổi dấu hai số còn lại, rồi chia cho ad − bc.",
+      "answer": "ad − bc = 4·2 − 2·3 = 2. Theo công thức, A⁻¹ có hàng 1 là (2/2; −2/2) = (1; −1) và hàng 2 là (−3/2; 4/2) = (−3/2; 2), nên phần tử cần tìm là −3/2. Thử lại: hàng 2 của A⁻¹ nhân cột 1 của A được (−3/2)·4 + 2·3 = 0, đúng với ma trận đơn vị. Phương án −3 là quên chia cho định thức.",
+      "code_snippet": "A = [ 4  2 ]\n    [ 3  2 ]",
+      "options": [
+        "−3",
+        "3/2",
+        "−3/2",
+        "−1"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Ma trận nghịch đảo",
+      "question": "Ma trận P ở dưới chiếu mọi điểm (x; y) của mặt phẳng xuống trục Ox, thành (x; 0). Vì sao P không có ma trận nghịch đảo?",
+      "hint": "Nghịch đảo phải lấy lại được điểm ban đầu từ ảnh của nó.",
+      "answer": "Các điểm (2; 0), (2; 5), (2; −1) có chung ảnh (2; 0), nên từ ảnh không biết điểm ban đầu là điểm nào: phép chiếu làm mất thông tin, không đảo ngược được. Cũng thấy det P = 1·0 − 0·0 = 0. Có phần tử bằng 0 không phải lý do: ma trận đổi chỗ hai tọa độ, với hàng (0; 1) và (1; 0), có hai số 0 mà vẫn khả nghịch.",
+      "code_snippet": "P = [ 1  0 ]\n    [ 0  0 ]",
+      "options": [
+        "Nhiều điểm có chung một ảnh, nên không lấy lại được điểm gốc",
+        "Ma trận có một phần tử bằng 0 thì không thể có nghịch đảo",
+        "Ma trận chéo (chỉ có số trên đường chéo) không có nghịch đảo",
+        "P giữ nguyên các điểm trên Ox, nên P chính là ma trận đơn vị"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Ma trận nghịch đảo",
+      "question": "Một chương trình cần giải Ax = b, với A là ma trận vuông 1000 × 1000 khả nghịch. Cách nào thường được khuyên dùng trên máy tính?",
+      "hint": "So sánh khối lượng phép tính và sai số làm tròn của các cách.",
+      "answer": "Khử Gauss có đổi hàng khi cần (PA = LU), rồi thế xuôi và thế ngược, tốn khoảng 2n³/3 phép tính. Tính A⁻¹ tốn khoảng 2n³, gấp khoảng 3 lần, mà kết quả cũng không chính xác hơn. Lấy xᵢ = bᵢ/aᵢᵢ chỉ đúng khi A là ma trận chéo. Thử ngẫu nhiên các vectơ x không có gì bảo đảm sẽ tới gần nghiệm.",
+      "code_snippet": "",
+      "options": [
+        "Tính A⁻¹ trước rồi lấy x = A⁻¹b, vì chính xác hơn",
+        "Lấy xᵢ = bᵢ/aᵢᵢ, bỏ qua mọi số nằm ngoài đường chéo",
+        "Thử ngẫu nhiên nhiều x, giữ x có Ax gần b nhất",
+        "Khử Gauss (phân tích LU) rồi thế xuôi, thế ngược"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Định thức",
+      "question": "Ma trận A ở dưới biến hình vuông đơn vị (cạnh 1) thành một hình bình hành. Diện tích hình bình hành đó là bao nhiêu?",
+      "hint": "Hệ số mà A nhân diện tích lên chính là định thức của A (lấy giá trị tuyệt đối).",
+      "answer": "det A = 5·3 − 2·1 = 13, nên diện tích bị nhân lên 13 lần: hình vuông diện tích 1 thành hình bình hành diện tích 13. Phương án 17 là cộng ad + bc thay vì trừ. Phương án 8 là tổng hai số trên đường chéo, không phải hệ số diện tích.",
+      "code_snippet": "A = [ 5  2 ]\n    [ 1  3 ]",
+      "options": [
+        "17",
+        "13",
+        "8",
+        "15"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Định thức",
+      "question": "Ma trận A cỡ 2 × 2 có det A = −3. Phát biểu nào đúng?",
+      "hint": "Nhớ lại ý nghĩa hình học của định thức: con số nói gì, và điều gì xảy ra khi nó âm?",
+      "answer": "|det A| = 3 nên mọi hình qua A có diện tích gấp 3; dấu âm nghĩa là A lật ngược hướng, như soi gương. det A ≠ 0 nên A khả nghịch: chỉ det A = 0 mới làm A không khả nghịch, dấu âm thì không. Diện tích không bao giờ âm, nên −3 phải đọc thành gấp 3 kèm lật hướng.",
+      "code_snippet": "",
+      "options": [
+        "A thu nhỏ mọi diện tích còn 1/3 và giữ nguyên hướng",
+        "A không khả nghịch vì định thức của nó âm",
+        "A nhân diện tích lên 3 lần và lật ngược hướng",
+        "Ảnh của hình vuông đơn vị có diện tích −3"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Định thức",
+      "question": "A và B là hai ma trận 3 × 3 với det A = 2 và det B = 5. Tính det(2AB).",
+      "hint": "Dùng det(XY) = det X · det Y, và nhớ rằng nhân ma trận với 2 là nhân cả 3 hàng với 2.",
+      "answer": "det(AB) = 2·5 = 10. Ma trận 2AB có cả 3 hàng nhân với 2, mỗi hàng làm định thức gấp đôi, nên det(2AB) = 2³·10 = 80. Phương án 20 là lỗi hay gặp: coi det(2M) = 2·det M, điều chỉ luôn đúng với ma trận 1 × 1.",
+      "code_snippet": "",
+      "options": [
+        "20",
+        "40",
+        "7",
+        "80"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Định thức",
+      "question": "Với giá trị nào của m thì ma trận M ở dưới không khả nghịch?",
+      "hint": "Ma trận vuông không khả nghịch đúng khi định thức của nó bằng 0.",
+      "answer": "det M = m·m − 4·1 = m² − 4, bằng 0 khi m = 2 hoặc m = −2. Khi đó hai cột cùng phương, ví dụ m = 2 cho hai cột (2; 1) và (4; 2). Chỉ lấy m = 2 là quên nghiệm âm của m² = 4; còn m = 0 cho det M = −4 ≠ 0, M vẫn khả nghịch.",
+      "code_snippet": "M = [ m  4 ]\n    [ 1  m ]",
+      "options": [
+        "m = 4 hoặc m = −4",
+        "m = 2 hoặc m = −2",
+        "m = 0 hoặc m = 4",
+        "chỉ m = 2"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    }
+  ]
+}

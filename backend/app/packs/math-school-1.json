@@ -1,0 +1,279 @@
+{
+  "id": "math-school-1",
+  "title": "Toán phổ thông 1 · Số nguyên, phương trình, thống kê",
+  "description": "Phần 3/5 lộ trình Toán phổ thông, chặng 3 (lớp 6–7): số nguyên âm, ước và bội, lũy thừa, biểu thức và phương trình bậc nhất, tỉ lệ thuận và nghịch, thống kê mô tả, xác suất thực nghiệm, góc trong tam giác.",
+  "category": "Toán phổ thông",
+  "order": 13,
+  "questions": [
+    {
+      "topic_tag": "Số nguyên âm",
+      "question": "Buổi sáng nhiệt độ ở Sa Pa là −4°C. Đến trưa nhiệt độ tăng thêm 9°C. Nhiệt độ buổi trưa là bao nhiêu?",
+      "hint": "Trên trục số (hay trên nhiệt kế), bắt đầu ở −4 rồi đi lên 9 vạch.",
+      "answer": "Từ −4 đi lên 4 độ thì tới 0, đi tiếp 5 độ nữa thì tới 5°C: (−4) + 9 = 5. Đáp án 13°C là bỏ qua dấu trừ, lấy 4 + 9; còn −13°C là đi xuống thay vì đi lên.",
+      "code_snippet": "",
+      "options": [
+        "5°C",
+        "−13°C",
+        "13°C",
+        "−5°C"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Số nguyên âm",
+      "question": "Giá trị của biểu thức −5² là bao nhiêu?",
+      "hint": "Lũy thừa được tính trước dấu trừ đứng đằng trước. Không có dấu ngoặc thì cái gì được bình phương?",
+      "answer": "Không có ngoặc nên chỉ số 5 được bình phương: −5² = −(5²) = −25. Nếu viết (−5)² thì cả −5 được bình phương và bằng 25; đó là đáp án hay bị chọn nhầm. −10 là nhầm bình phương với nhân 2.",
+      "code_snippet": "",
+      "options": [
+        "25",
+        "−10",
+        "10",
+        "−25"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Số nguyên âm",
+      "question": "Xem dãy: 2 × (−3) = −6; 1 × (−3) = −3; 0 × (−3) = 0. Mỗi lần thừa số đầu giảm 1 thì kết quả tăng 3. Theo đúng quy luật đó, (−1) × (−3) bằng bao nhiêu?",
+      "hint": "Đi tiếp dãy thêm đúng một bước và giữ nguyên quy luật thay đổi của kết quả.",
+      "answer": "Bước tiếp theo: thừa số đầu giảm từ 0 xuống −1, kết quả tăng 3, từ 0 lên 3. Vậy (−1) × (−3) = 3, khớp với quy tắc âm nhân âm ra dương. Đáp án −3 là giữ dấu âm theo thói quen, nhưng khi đó kết quả đang tăng lại quay ra giảm, phá vỡ quy luật của dãy.",
+      "code_snippet": "",
+      "options": [
+        "−3",
+        "−4",
+        "3",
+        "−2"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Ước, bội, số nguyên tố",
+      "question": "Câu nào đúng về số nguyên tố?",
+      "hint": "Nhớ lại định nghĩa số nguyên tố, rồi thử tìm phản ví dụ cho từng phát biểu.",
+      "answer": "2 chỉ có hai ước là 1 và 2 nên là số nguyên tố, còn mọi số chẵn lớn hơn 2 đều chia hết cho 2 nên không phải. 1 không phải số nguyên tố vì nó chỉ có một ước. 51 = 3 × 17 nên không nguyên tố, dù không chia hết cho 2 hay 5. Các số lẻ như 9 và 15 cũng không nguyên tố.",
+      "code_snippet": "",
+      "options": [
+        "1 là số nguyên tố nhỏ nhất",
+        "Mọi số lẻ lớn hơn 1 đều là số nguyên tố",
+        "51 là số nguyên tố vì không chia hết cho 2 hay 5",
+        "2 là số nguyên tố chẵn duy nhất"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Ước, bội, số nguyên tố",
+      "question": "Phân tích 72 ra thừa số nguyên tố, ta được kết quả nào?",
+      "hint": "Chia liên tiếp cho số nguyên tố nhỏ nhất có thể (2, rồi 3, …) cho tới khi còn 1.",
+      "answer": "72 = 2 · 36 = 2 · 2 · 18 = 2 · 2 · 2 · 9 = 2³ · 3². Cách viết 8 · 9 đúng giá trị nhưng 8 và 9 không phải số nguyên tố, nên chưa phải phân tích ra thừa số nguyên tố. 2² · 3³ = 4 · 27 = 108, không phải 72.",
+      "code_snippet": "",
+      "options": [
+        "2² · 3³",
+        "2³ · 3²",
+        "8 · 9",
+        "2³ · 9"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Ước, bội, số nguyên tố",
+      "question": "Có 48 cái bút và 36 quyển vở. Chia đều vào các phần quà giống hệt nhau, không thừa cái nào. Chia được nhiều nhất bao nhiêu phần quà?",
+      "hint": "Số phần quà phải là ước của cả 48 và 36. Đề hỏi số phần nhiều nhất.",
+      "answer": "Số phần quà phải chia hết cả 48 và 36 và lớn nhất có thể, tức ƯCLN(48; 36). 48 = 2⁴ · 3 và 36 = 2² · 3², nên ƯCLN = 2² · 3 = 12; mỗi phần có 4 bút và 3 vở. 6 phần cũng chia đều được nhưng chưa phải nhiều nhất; 144 là BCNN, còn lớn hơn cả số bút.",
+      "code_snippet": "",
+      "options": [
+        "6 phần",
+        "144 phần",
+        "12 phần",
+        "36 phần"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Ước, bội, số nguyên tố",
+      "question": "Xe buýt tuyến A cứ 12 phút có một chuyến, tuyến B cứ 18 phút có một chuyến. Lúc 7 giờ, hai tuyến cùng xuất bến. Lần tiếp theo hai tuyến cùng xuất bến là lúc mấy giờ?",
+      "hint": "Số phút cho tới lần cùng xuất bến phải là bội của cả 12 và 18. Lấy bội chung nào?",
+      "answer": "Số phút phải là bội chung của 12 và 18. 12 = 2² · 3 và 18 = 2 · 3², nên BCNN = 2² · 3² = 36: lần tiếp theo là 7 giờ 36 phút. 7 giờ 6 phút dùng ƯCLN là 6, nhưng sau 6 phút tuyến A chưa có chuyến nào. 10 giờ 36 phút dùng 12 × 18 = 216 phút, là một bội chung nhưng không phải nhỏ nhất.",
+      "code_snippet": "",
+      "options": [
+        "7 giờ 6 phút",
+        "7 giờ 36 phút",
+        "7 giờ 30 phút",
+        "10 giờ 36 phút"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Lũy thừa",
+      "question": "Viết 3² · 3⁴ thành một lũy thừa của 3.",
+      "hint": "Viết hết các thừa số ra rồi đếm xem có tất cả bao nhiêu thừa số 3.",
+      "answer": "3² · 3⁴ = (3 · 3) · (3 · 3 · 3 · 3) có sáu thừa số 3, nên bằng 3⁶. Nhân hai lũy thừa cùng cơ số thì cộng số mũ, không nhân số mũ (3⁸ sai) và không nhân hai cơ số (9⁶ sai). Thử số: 9 · 81 = 729 = 3⁶.",
+      "code_snippet": "",
+      "options": [
+        "3⁶",
+        "3⁸",
+        "9⁶",
+        "9⁸"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Lũy thừa",
+      "question": "Lý do nào giải thích đúng vì sao 7⁰ = 1?",
+      "hint": "Chia một lũy thừa của 7 cho chính nó theo hai cách: tính trực tiếp, và dùng quy tắc chia hai lũy thừa cùng cơ số.",
+      "answer": "7² : 7² = 49 : 49 = 1. Theo quy tắc chia hai lũy thừa cùng cơ số (trừ số mũ), 7² : 7² = 7²⁻² = 7⁰. Hai cách phải ra cùng kết quả nên 7⁰ = 1. Lý do “7⁰ = 7 × 0” sai từ đầu: số mũ không có nghĩa là nhân cơ số với số mũ, và 7 × 0 = 0 chứ không phải 1.",
+      "code_snippet": "",
+      "options": [
+        "7² : 7² = 1, mà theo quy tắc trừ số mũ thì 7² : 7² = 7⁰",
+        "7⁰ = 7 × 0, mà số nào nhân với 0 cũng đều bằng 1",
+        "Số mũ 0 nghĩa là bỏ cơ số đi, chỉ còn lại số 1 ở trước",
+        "Vì 1⁷ = 1, mà đổi chỗ cơ số và số mũ thì kết quả không đổi"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Biểu thức và phương trình",
+      "question": "Tính giá trị của biểu thức 20 − 2 × 3².",
+      "hint": "Thứ tự thực hiện: lũy thừa trước, rồi nhân chia, cuối cùng mới cộng trừ.",
+      "answer": "Lũy thừa trước: 3² = 9. Rồi nhân: 2 × 9 = 18. Cuối cùng trừ: 20 − 18 = 2. Đáp án 162 là làm từ trái sang phải (20 − 2 = 18 rồi nhân 9); −16 là bình phương cả 2 × 3 thành 36.",
+      "code_snippet": "",
+      "options": [
+        "162",
+        "2",
+        "−16",
+        "14"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Biểu thức và phương trình",
+      "question": "Giải phương trình 4x − 9 = x + 9.",
+      "hint": "Đưa các hạng tử chứa x về một vế, các số về vế kia. Chuyển vế thực chất là cộng hay trừ cùng một số ở hai vế.",
+      "answer": "Trừ x ở hai vế: 3x − 9 = 9. Cộng 9 ở hai vế: 3x = 18, nên x = 6. Thử lại: 4 · 6 − 9 = 15 và 6 + 9 = 15. Đáp án x = 0 là chuyển −9 sang vế phải mà quên đổi dấu, thành 3x = 9 − 9.",
+      "code_snippet": "",
+      "options": [
+        "x = 0",
+        "x = 18/5",
+        "x = 6",
+        "x = −6"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Biểu thức và phương trình",
+      "question": "Lời giải phương trình ở dưới sai ở bước nào?",
+      "hint": "Thay một số cụ thể, chẳng hạn x = 0, vào hai dòng đầu xem hai vế trái có còn bằng nhau không.",
+      "answer": "Phải nhân 2 với cả hai số hạng trong ngoặc: 2(x − 3) = 2x − 6. Từ 2x − 6 = 10 được 2x = 16 và x = 8; thử lại 2(8 − 3) = 10. Bước 2 và bước 3 biến đổi đúng, chỉ là đi tiếp từ một dòng đã sai. Thay x = 13/2 vào đề: 2(13/2 − 3) = 7, không bằng 10.",
+      "code_snippet": "2(x − 3) = 10\n2x − 3   = 10      (bước 1)\n2x       = 13      (bước 2)\nx        = 13/2    (bước 3)",
+      "options": [
+        "Bước 2: chuyển vế −3 thì phải được 2x = 10 − 3",
+        "Bước 3: phải nhân 13 với 2 chứ không được chia",
+        "Không sai: thay x = 13/2 vào thì hai vế bằng nhau",
+        "Bước 1: phải nhân 2 với cả −3, được 2x − 6 = 10"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Tỉ lệ thuận, tỉ lệ nghịch",
+      "question": "4 người thợ (làm nhanh như nhau) sơn xong một ngôi nhà trong 9 ngày. Nếu có 6 người thợ như thế thì sơn xong trong mấy ngày?",
+      "hint": "Tính tổng số “ngày công” cần cho cả ngôi nhà, rồi chia cho số thợ.",
+      "answer": "Tổng công là 4 × 9 = 36 ngày công, nên 6 thợ cần 36 : 6 = 6 ngày. Số thợ và số ngày tỉ lệ nghịch: thêm thợ thì xong sớm hơn. Đáp án 13,5 ngày là tính như tỉ lệ thuận (9 × 6/4), tức đông thợ hơn lại làm lâu hơn, vô lý.",
+      "code_snippet": "",
+      "options": [
+        "6 ngày",
+        "13,5 ngày",
+        "11 ngày",
+        "7 ngày"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Tỉ lệ thuận, tỉ lệ nghịch",
+      "question": "Cặp đại lượng nào dưới đây tỉ lệ nghịch với nhau?",
+      "hint": "Tỉ lệ nghịch: đại lượng này gấp đôi thì đại lượng kia giảm còn một nửa, vì tích của chúng không đổi.",
+      "answer": "Quãng đường 60 km cố định nên vận tốc × thời gian = 60: đi nhanh gấp đôi thì thời gian còn một nửa, đó là tỉ lệ nghịch. Gạo và tiền, giờ làm và tiền công là tỉ lệ thuận: gấp đôi cái này thì gấp đôi cái kia. Tuổi và chiều cao không tỉ lệ thuận cũng không tỉ lệ nghịch.",
+      "code_snippet": "",
+      "options": [
+        "Số ki-lô-gam gạo mua vào và số tiền phải trả cho người bán",
+        "Số giờ làm việc và tổng tiền công khi trả theo giờ",
+        "Vận tốc và thời gian đi hết quãng đường 60 km",
+        "Tuổi và chiều cao của một em bé"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Thống kê mô tả",
+      "question": "Số tiền tiết kiệm (triệu đồng) của 6 người là: 4; 5; 5; 6; 8; 50. Số trung bình và trung vị lần lượt là bao nhiêu?",
+      "hint": "Trung bình: tổng chia cho số người. Trung vị: xếp theo thứ tự; số người chẵn thì lấy trung bình của hai số đứng giữa.",
+      "answer": "Tổng 4 + 5 + 5 + 6 + 8 + 50 = 78, chia 6 được trung bình 13. Có 6 số nên trung vị là trung bình của số thứ ba và số thứ tư: (5 + 6) : 2 = 5,5. Đáp án “13 và 5” lấy mốt (5) thay cho trung vị. Một người tiết kiệm 50 triệu kéo trung bình lên 13, nên trung vị 5,5 phản ánh người điển hình đúng hơn.",
+      "code_snippet": "",
+      "options": [
+        "13 và 5",
+        "5,5 và 13",
+        "13 và 6",
+        "13 và 5,5"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Thống kê mô tả",
+      "question": "Một công ty công bố: “Lương trung bình của nhân viên là 25 triệu đồng.” Từ câu này, điều nào chắc chắn đúng?",
+      "hint": "Nhớ đúng cách tính số trung bình. Trung vị và mốt là hai số đo khác.",
+      "answer": "Số trung bình cộng là tổng chia cho số người, nên chỉ câu về tổng lương chắc chắn đúng. “Một nửa số nhân viên lương trên 25 triệu” là nói về trung vị; “mức nhiều người nhận nhất” là mốt. Vài người lương rất cao có thể kéo trung bình lên, nên đa số nhân viên có thể nhận ít hơn 25 triệu khá nhiều.",
+      "code_snippet": "",
+      "options": [
+        "Tổng lương chia cho số người bằng 25 triệu đồng",
+        "Đa số nhân viên có mức lương gần 25 triệu đồng",
+        "Một nửa số nhân viên có lương trên 25 triệu đồng",
+        "Mức lương nhiều người nhận nhất là 25 triệu đồng"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Xác suất thực nghiệm",
+      "question": "Tung một đồng xu 20 lần thì được 13 lần mặt ngửa. Câu nào đúng?",
+      "hint": "Xác suất thực nghiệm bằng số lần sự kiện xảy ra chia cho tổng số lần thử.",
+      "answer": "Xác suất thực nghiệm của mặt ngửa là 13/20 = 0,65. 20 lần tung còn ít, lệch khỏi 10 lần ngửa vài lần là bình thường, nên chưa kết luận được đồng xu bị lệch. Đồng xu không “nhớ” các lần trước, nên lần thứ 21 vẫn có thể ra ngửa. 13/7 là tỉ số ngửa : sấp, không chia cho tổng số lần tung.",
+      "code_snippet": "",
+      "options": [
+        "Đồng xu này chắc chắn bị lệch, vì 13 khác 10 lần",
+        "Xác suất thực nghiệm của mặt ngửa là 13/20",
+        "Xác suất thực nghiệm của mặt ngửa là 13/7",
+        "Lần tung thứ 21 chắc chắn sẽ ra mặt sấp"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Góc và tam giác",
+      "question": "Một tam giác có hai góc bằng 48° và 65°. Góc còn lại bằng bao nhiêu?",
+      "hint": "Tổng ba góc của mọi tam giác là một số cố định.",
+      "answer": "Tổng ba góc của tam giác là 180°, nên góc còn lại là 180° − 48° − 65° = 67°. 113° là tổng hai góc đã cho chứ chưa phải góc còn lại. 247° là lấy 360° trừ 113°, nhầm 180° với 360° (một vòng tròn).",
+      "code_snippet": "",
+      "options": [
+        "113°",
+        "247°",
+        "67°",
+        "77°"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner"
+    }
+  ]
+}

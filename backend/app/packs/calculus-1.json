@@ -1,0 +1,309 @@
+{
+  "id": "calculus-1",
+  "title": "Giải tích 1 · Giới hạn, đạo hàm, tích phân, chuỗi",
+  "description": "Phần 1/3 lộ trình Giải tích, mức đại học, hàm một biến: số thực và cận trên đúng, giới hạn ε–N và ε–δ, liên tục, đạo hàm, định lý Lagrange, L'Hôpital, Taylor, phương pháp Newton, kỹ thuật tích phân, tích phân suy rộng, chuỗi số và chuỗi lũy thừa.",
+  "category": "Giải tích",
+  "order": 16,
+  "questions": [
+    {
+      "topic_tag": "Số thực và supremum",
+      "question": "Xét tập A = {x ∈ ℚ : x² < 2} (các số hữu tỉ có bình phương nhỏ hơn 2) như một tập con của ℝ. Phát biểu nào đúng?",
+      "hint": "Nhớ lại định nghĩa cận trên đúng (supremum) và phần tử lớn nhất (max): hai khái niệm này khác nhau ở chỗ nào?",
+      "answer": "sup A = √2: mọi x ∈ A đều nhỏ hơn √2, và với mọi b < √2 luôn có một số hữu tỉ nằm giữa b và √2 thuộc A, nên không cận trên nào nhỏ hơn √2. A không có phần tử lớn nhất vì √2 không hữu tỉ nên không thuộc A, và giữa một phần tử bất kỳ của A với √2 luôn còn một số hữu tỉ khác thuộc A. Số 2 cũng là một cận trên nhưng không phải cận trên nhỏ nhất. Câu 'không có cận trên đúng' chỉ đúng khi xét trong ℚ; trong ℝ, tính đầy đủ bảo đảm sup tồn tại.",
+      "code_snippet": "",
+      "options": [
+        "sup A = 2, vì mọi x thuộc A đều có x² < 2",
+        "sup A = √2 và A không có phần tử lớn nhất",
+        "A không có cận trên đúng, vì √2 không thuộc ℚ",
+        "max A = √2, vì A chứa các số tiến sát tới √2"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Số thực và supremum",
+      "question": "Chứng minh √3 không hữu tỉ bằng phản chứng: giả sử √3 = p/q với p/q tối giản, suy ra p² = 3q². Bước tiếp theo đúng là gì?",
+      "hint": "Bài √2 dùng 'p² chẵn thì p chẵn'. Với số 3, cần tính chất nào của số nguyên tố?",
+      "answer": "Vì 3 là số nguyên tố, 3 chia hết tích p·p thì 3 chia hết p, tức p chia hết cho 3. Đặt p = 3k được 9k² = 3q², tức q² = 3k², nên q cũng chia hết cho 3, trái với giả thiết p/q tối giản. 'p = 3q' là lấy căn sai: từ p² = 3q² chỉ suy ra p = √3·q. Còn 'p chẵn' là chép máy móc bài √2: p² chia hết cho 3 không nói gì về tính chẵn lẻ của p.",
+      "code_snippet": "",
+      "options": [
+        "p² = 3q² nên p = 3q, vô lý vì khi đó p/q = 3",
+        "p² chia hết cho 3 nên p chẵn, giống bài √2",
+        "q² = p²/3 không phải số nguyên, vô lý",
+        "p² chia hết cho 3 nên p chia hết cho 3"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Giới hạn dãy ε–N",
+      "question": "Chứng minh uₙ = 3/(n + 1) → 0 (n ≥ 1) theo định nghĩa ε–N: với mỗi ε > 0 cần một N sao cho mọi n > N đều có 3/(n + 1) < ε. Cách chọn N nào dùng được với mọi ε > 0?",
+      "hint": "Giải bất phương trình 3/(n + 1) < ε theo n, rồi thử từng cách chọn với một ε nhỏ như 0,1.",
+      "answer": "3/(n + 1) < ε tương đương n + 1 > 3/ε, tức n > 3/ε − 1; vậy nếu N ≥ 3/ε − 1 thì mọi n > N đều thỏa. Chọn N ≥ 1/ε − 1 (bắt chước ví dụ 1/n) chỉ cho 3/(n + 1) < 3ε, chưa đủ: với ε = 0,1 và n = 10 thì 3/11 ≈ 0,27 > 0,1. N = 3 cố định là lỗi thứ tự lượng từ: N phải được chọn sau ε và được phép phụ thuộc ε.",
+      "code_snippet": "",
+      "options": [
+        "N là một số tự nhiên bất kỳ ≥ 3/ε − 1",
+        "N là một số tự nhiên bất kỳ ≥ ε/3 − 1",
+        "N là một số tự nhiên bất kỳ ≥ 1/ε − 1",
+        "N = 3, không phụ thuộc vào ε"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Giới hạn dãy ε–N",
+      "question": "Đảo thứ tự lượng từ trong định nghĩa giới hạn thành: 'tồn tại N sao cho với mọi ε > 0 và mọi n > N: |uₙ − L| < ε'. Điều kiện này tương đương với điều gì?",
+      "hint": "Cố định một n > N. Bất đẳng thức |uₙ − L| < ε phải đúng với những ε nào?",
+      "answer": "Với mỗi n > N, |uₙ − L| là một số không âm nhỏ hơn mọi ε > 0, nên bằng 0, tức uₙ = L. Vậy điều kiện đảo nói dãy 'dừng' tại L từ chỉ số N, mạnh hơn hội tụ rất nhiều. Định nghĩa đúng là 'với mọi ε tồn tại N', trong đó N được phép phụ thuộc ε. Dãy 1/n hội tụ về 0 nhưng không thỏa điều kiện đảo, nên hai điều kiện không tương đương.",
+      "code_snippet": "",
+      "options": [
+        "uₙ → L, giống hệt định nghĩa giới hạn",
+        "Dãy (uₙ) bị chặn, nhưng có thể không hội tụ",
+        "uₙ = L với mọi n lớn hơn một N nào đó",
+        "uₙ → L và |uₙ − L| ≤ 1/n từ một lúc nào đó"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Giới hạn hàm ε–δ",
+      "question": "Trong định nghĩa lim f(x) = L khi x → a, điều kiện được viết là 0 < |x − a| < δ. Phần '0 <' có tác dụng gì?",
+      "hint": "Viết |x − a| > 0 thành một điều kiện đơn giản hơn về x, rồi nghĩ tới hàm sin x/x quanh 0.",
+      "answer": "0 < |x − a| nghĩa là x ≠ a: giới hạn chỉ nhìn các điểm gần a, không nhìn chính a. Nhờ vậy f không cần xác định tại a (như sin x/x tại 0), và đổi giá trị f(a) cũng không làm đổi giới hạn. Điều kiện δ > 0 được viết riêng trong phần 'tồn tại δ > 0'. |x − a| > 0 đúng cho cả x < a lẫn x > a, nên đây không phải giới hạn một phía.",
+      "code_snippet": "",
+      "options": [
+        "Bảo đảm δ là số dương, nếu không định nghĩa vô nghĩa",
+        "Chỉ cho x tiến tới a từ bên phải, tức là x > a",
+        "Bỏ điểm x = a ra, để giới hạn không phụ thuộc f(a)",
+        "Buộc f phải liên tục tại a thì mới có giới hạn"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Liên tục",
+      "question": "Hàm f liên tục trên đoạn [0; 2], f(0) = 3 và f(2) = −1. Kết luận nào chắc chắn đúng?",
+      "hint": "Định lý giá trị trung gian hứa hẹn điều gì, và không hứa điều gì?",
+      "answer": "f liên tục và đổi dấu từ 3 sang −1, nên theo định lý giá trị trung gian có c ∈ (0; 2) với f(c) = 0. Định lý chỉ cho 'ít nhất một': f có thể cắt trục hoành ba lần, ví dụ đi xuống, lên rồi xuống lại. Cũng vì vậy f không nhất thiết nghịch biến, và giá trị lớn nhất có thể lớn hơn 3 tại một điểm bên trong đoạn.",
+      "code_snippet": "",
+      "options": [
+        "f(x) = 0 có ít nhất một nghiệm trong (0; 2)",
+        "f(x) = 0 có đúng một nghiệm trong (0; 2)",
+        "f nghịch biến trên cả đoạn [0; 2], vì f(2) < f(0)",
+        "Giá trị lớn nhất của f trên [0; 2] là 3"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Liên tục",
+      "question": "Hàm nào dưới đây KHÔNG đạt giá trị lớn nhất trên miền đã cho?",
+      "hint": "Định lý Weierstrass là điều kiện đủ, không phải điều kiện cần. Với từng hàm, thử tìm điểm đạt giá trị lớn nhất.",
+      "answer": "f(x) = x trên (0; 1) có cận trên đúng là 1 nhưng không đạt, vì 1 không thuộc khoảng. Hai hàm trên đoạn đóng thỏa định lý Weierstrass: x² đạt 4 tại x = −2, còn 1/x đạt 1 tại x = 1. cos x trên (−1; 1) là bẫy: miền mở nên định lý không áp dụng, nhưng hàm vẫn đạt giá trị lớn nhất 1 tại x = 0. Thiếu giả thiết chỉ có nghĩa là không được bảo đảm, chứ không có nghĩa là chắc chắn không đạt.",
+      "code_snippet": "",
+      "options": [
+        "f(x) = x² trên đoạn [−2; 1]",
+        "f(x) = 1/x trên đoạn [1; 3]",
+        "f(x) = cos x trên khoảng (−1; 1)",
+        "f(x) = x trên khoảng (0; 1)"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Đạo hàm",
+      "question": "Với f(x) = |x|, phát biểu nào đúng tại x = 0?",
+      "hint": "Viết tỉ số (f(0 + h) − f(0))/h, xét riêng h > 0 và h < 0.",
+      "answer": "Tỉ số (|h| − 0)/h bằng 1 khi h > 0 và bằng −1 khi h < 0, nên không có giới hạn khi h → 0: f không có đạo hàm tại 0. f vẫn liên tục tại 0 vì |h| → 0. Có đạo hàm hai bên là chưa đủ, hai đạo hàm một phía phải bằng nhau. Cực tiểu tại 0 chỉ buộc f'(0) = 0 khi f có đạo hàm ở đó (định lý Fermat).",
+      "code_snippet": "",
+      "options": [
+        "f'(0) = 0, vì 0 là điểm cực tiểu",
+        "f liên tục nhưng không có đạo hàm",
+        "f không liên tục, vì đồ thị gãy góc",
+        "f có đạo hàm, vì có đạo hàm hai bên"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Định lý Lagrange",
+      "question": "Với f(x) = |x| trên đoạn [−1; 2], tỉ số (f(2) − f(−1))/(2 − (−1)) = 1/3, nhưng không có c nào trong (−1; 2) với f'(c) = 1/3. Vì sao điều này không trái định lý Lagrange?",
+      "hint": "Liệt kê đủ các giả thiết của định lý Lagrange rồi kiểm tra từng cái với |x|.",
+      "answer": "Định lý Lagrange cần f liên tục trên [a; b] và khả vi tại mọi điểm trong (a; b). |x| liên tục nhưng không khả vi tại 0 ∈ (−1; 2), nên thiếu giả thiết và định lý không hứa gì. Điều kiện f(a) = f(b) là của định lý Rolle, một trường hợp riêng; Lagrange không cần điều kiện đó.",
+      "code_snippet": "",
+      "options": [
+        "f không liên tục trên đoạn [−1; 2]",
+        "Định lý cần f(−1) = f(2), mà ở đây f(−1) ≠ f(2)",
+        "f không khả vi tại 0, điểm nằm trong (−1; 2)",
+        "Định lý chỉ áp dụng cho các hàm đa thức"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "L'Hôpital",
+      "question": "Xét giới hạn của (2x − sin x)/x khi x → +∞. Đạo hàm tử và mẫu cho (2 − cos x)/1, biểu thức này không có giới hạn. Kết luận nào đúng?",
+      "hint": "Chia tử cho mẫu trước, rồi dùng |sin x| ≤ 1.",
+      "answer": "(2x − sin x)/x = 2 − (sin x)/x, mà |sin x/x| ≤ 1/x → 0, nên giới hạn bằng 2. L'Hôpital chỉ nói: nếu lim f'/g' tồn tại thì lim f/g bằng nó. Khi lim f'/g' không tồn tại, quy tắc không kết luận gì, chứ không có nghĩa là lim f/g không tồn tại. Xấp xỉ sin x ≈ x chỉ đúng khi x gần 0, không dùng được khi x → +∞.",
+      "code_snippet": "",
+      "options": [
+        "Không tồn tại, vì 2 − cos x dao động mãi",
+        "Bằng 2; L'Hôpital không kết luận được ở đây",
+        "Bằng 1, vì sin x ≈ x nên tử số xấp xỉ bằng x",
+        "Bằng 3, vì 2 − cos x lớn nhất bằng 3"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Khai triển Taylor",
+      "question": "Dùng đa thức Taylor bậc hai của ln(1 + x) quanh x = 0 để ước lượng ln(1,2). Kết quả là bao nhiêu?",
+      "hint": "Tính f(0), f'(0), f''(0) của f(x) = ln(1 + x), rồi viết f(0) + f'(0)·x + f''(0)·x²/2.",
+      "answer": "f(0) = 0, f'(0) = 1, f''(0) = −1, nên ln(1 + x) ≈ x − x²/2. Với x = 0,2: 0,2 − 0,04/2 = 0,18; giá trị thật là 0,1823… 0,22 là lỗi dấu: đạo hàm cấp hai −1/(1 + x)² âm nên số hạng bậc hai mang dấu trừ. 0,2 chỉ là xấp xỉ bậc một, còn 1,18 là thêm nhầm số hạng hằng 1 trong khi ln 1 = 0.",
+      "code_snippet": "",
+      "options": [
+        "0,22",
+        "0,2",
+        "1,18",
+        "0,18"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Phương pháp Newton",
+      "question": "Dùng phương pháp Newton tìm nghiệm dương của x² − 5 = 0, bắt đầu từ x₀ = 2. Giá trị x₁ là bao nhiêu?",
+      "hint": "Viết công thức Newton xₙ₊₁ = xₙ − f(xₙ)/f'(xₙ) với f(x) = x² − 5, rồi thay x₀ = 2.",
+      "answer": "x₁ = x₀ − f(x₀)/f'(x₀) = 2 − (4 − 5)/4 = 2 + 0,25 = 2,25, đã khá gần √5 ≈ 2,236. 1,75 là lỗi dấu: f(2) = −1 âm, trừ đi một số âm thì x tăng. 3 là quên chia cho f'(x₀) = 4: Newton sửa x₀ một lượng f/f' (đi theo tiếp tuyến), không phải một lượng f.",
+      "code_snippet": "",
+      "options": [
+        "1,75",
+        "3",
+        "2,5",
+        "2,25"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Lồi lõm và điểm uốn",
+      "question": "Với f(x) = x⁴ ta có f'(0) = 0 và f''(0) = 0. Phát biểu nào đúng về điểm x = 0?",
+      "hint": "Điểm uốn đòi f'' đổi dấu. Xét dấu của f''(x) = 12x² ở hai bên 0, và so sánh f(x) với f(0).",
+      "answer": "x⁴ ≥ 0 = f(0) nên 0 là điểm cực tiểu. f''(x) = 12x² ≥ 0 ở cả hai phía, đồ thị luôn cong lên, nên 0 không phải điểm uốn: điểm uốn cần f'' đổi dấu, f''(0) = 0 là chưa đủ. f''(0) = 0 chỉ có nghĩa là phép thử đạo hàm cấp hai không kết luận được; khi đó phải xét dấu f' hoặc nhìn thẳng vào hàm.",
+      "code_snippet": "",
+      "options": [
+        "Điểm uốn, vì f''(0) = 0",
+        "Cực tiểu, không phải điểm uốn",
+        "Không là cực trị, vì f''(0) = 0",
+        "Cực đại, vì f''(0) không dương"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Định lý cơ bản của giải tích",
+      "question": "Cho F(x) = ∫ từ 0 đến x² của cos t dt. Đạo hàm F'(x) bằng gì?",
+      "hint": "Cận trên là một hàm của x. Viết F thành hợp của G(u) = ∫ từ 0 đến u của cos t dt với u = x².",
+      "answer": "G'(u) = cos u theo định lý cơ bản (phần 1), và F(x) = G(x²). Theo quy tắc hàm hợp, F'(x) = cos(x²)·2x. cos(x²) là lỗi quên nhân đạo hàm của cận trên x². sin(x²) là chính F(x), chưa lấy đạo hàm.",
+      "code_snippet": "",
+      "options": [
+        "cos(x²)",
+        "sin(x²)",
+        "2x·cos(x²)",
+        "2x·sin(x²)"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Đổi biến",
+      "question": "Lời giải ở dưới sai ở bước nào, và I đúng bằng bao nhiêu?",
+      "hint": "Tính I theo cách khác: tìm nguyên hàm theo x của 2x/(x² + 1), thay cận 1 và 2, rồi so với từng bước.",
+      "answer": "Đổi biến thì phải đổi cận theo t: x = 1 cho t = 2, x = 2 cho t = 5. Vậy I = [ln t] từ 2 đến 5 = ln 5 − ln 2 = ln(5/2) ≈ 0,92. Bước (1) đúng, vì t = x² + 1 có dt = 2x dx. Giữ nguyên cận cũ của x là lỗi hay gặp nhất khi đổi biến trong tích phân xác định.",
+      "code_snippet": "I = ∫ từ 1 đến 2 của 2x/(x² + 1) dx\n(1)  Đặt t = x² + 1, dt = 2x dx\n(2)  I = ∫ từ 1 đến 2 của dt/t\n(3)  I = [ln t] từ 1 đến 2 = ln 2",
+      "options": [
+        "Bước (2): cận mới là 2 và 5, I = ln(5/2)",
+        "Bước (1): phải là dt = x dx, I = 2·ln 2",
+        "Bước (3): nguyên hàm của 1/t là −1/t², I = 3/4",
+        "Không sai bước nào, I = ln 2"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Tích phân từng phần",
+      "question": "Tính ∫ x·ln x dx với x > 0.",
+      "hint": "Chọn u là hàm có đạo hàm đơn giản hơn chính nó, rồi dùng ∫ u dv = uv − ∫ v du.",
+      "answer": "Đặt u = ln x, dv = x dx, được du = dx/x và v = x²/2. Khi đó ∫ x·ln x dx = (x²/2)·ln x − ∫ (x²/2)·(1/x) dx = (x²/2)·ln x − x²/4 + C. Phương án −x²/2 là quên rằng ∫ x/2 dx = x²/4. Kiểm tra bằng đạo hàm: x·ln x + x/2 − x/2 = x·ln x.",
+      "code_snippet": "",
+      "options": [
+        "(x²/2)·ln x − x²/2 + C",
+        "(x²/2)·ln x + x²/4 + C",
+        "(x²/2)·ln x − x²/4 + C",
+        "x·ln x − x + C"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Phân thức đơn giản",
+      "question": "Tính ∫ từ 2 đến 3 của dx/(x(x − 1)) bằng cách tách phân thức. Cách tách và kết quả nào đúng?",
+      "hint": "Viết 1/(x(x − 1)) = A/x + B/(x − 1), quy đồng, rồi thay những giá trị x làm một mẫu số bằng 0 để tìm A và B.",
+      "answer": "Quy đồng: 1 = A(x − 1) + Bx; thay x = 0 được A = −1, thay x = 1 được B = 1, nên 1/(x(x − 1)) = 1/(x − 1) − 1/x. Do đó tích phân bằng [ln(x − 1) − ln x] từ 2 đến 3 = (ln 2 − ln 3) − (0 − ln 2) = ln(4/3) ≈ 0,29. Cách tách 1/x − 1/(x − 1) đổi dấu cả hai hệ số và cho ln(3/4) < 0, vô lý vì hàm dưới dấu tích phân dương trên [2; 3]; còn 1/x + 1/(x − 1) quy đồng ra (2x − 1)/(x(x − 1)), không phải phân thức ban đầu. Thừa số 1/2 chỉ xuất hiện khi tách 1/(x² − 1) = (1/2)·(1/(x − 1) − 1/(x + 1)), nơi hai mẫu số cách nhau 2.",
+      "code_snippet": "",
+      "options": [
+        "1/(x − 1) − 1/x, được ln(4/3)",
+        "1/x − 1/(x − 1), được ln(3/4)",
+        "1/x + 1/(x − 1), được ln 3",
+        "(1/(x − 1) − 1/x)/2, được ln(4/3)/2"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Tích phân suy rộng",
+      "question": "Tích phân suy rộng nào dưới đây hội tụ?",
+      "hint": "Tìm nguyên hàm của x⁻ᵖ, rồi xem nó có giới hạn hữu hạn ở đầu có vấn đề (0 hoặc ∞) không.",
+      "answer": "∫ từ 0 đến 1 của dx/√x là giới hạn của [2√x] từ a đến 1 khi a → 0⁺, bằng 2: hội tụ dù hàm tiến ra vô cùng tại 0. Quy tắc: ∫ dx/xᵖ hội tụ ở gần 0 khi p < 1, và hội tụ ở ∞ khi p > 1. Vì vậy dx/√x (p = 1/2) phân kỳ trên [1; ∞), dx/x² (p = 2) phân kỳ trên (0; 1], còn dx/x (p = 1) phân kỳ ở cả hai đầu.",
+      "code_snippet": "",
+      "options": [
+        "∫ từ 0 đến 1 của dx/√x",
+        "∫ từ 1 đến ∞ của dx/√x",
+        "∫ từ 0 đến 1 của dx/x²",
+        "∫ từ 1 đến ∞ của dx/x"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Chuỗi số",
+      "question": "Mọi chuỗi dưới đây (n chạy từ 1) đều có số hạng tiến về 0. Chuỗi nào phân kỳ?",
+      "hint": "So sánh từng chuỗi với chuỗi điều hòa Σ 1/n, với chuỗi Σ 1/n², hoặc với một cấp số nhân.",
+      "answer": "1/√n ≥ 1/n với mọi n ≥ 1, mà chuỗi điều hòa Σ 1/n phân kỳ, nên Σ 1/√n phân kỳ theo tiêu chuẩn so sánh. Σ 1/n² hội tụ (tổng bằng π²/6), Σ 1/2ⁿ là cấp số nhân công bội 1/2, Σ n/2ⁿ hội tụ theo tiêu chuẩn tỉ số (tỉ số → 1/2 < 1). Số hạng tiến về 0 chỉ là điều kiện cần để chuỗi hội tụ.",
+      "code_snippet": "",
+      "options": [
+        "Σ 1/n²",
+        "Σ 1/2ⁿ",
+        "Σ n/2ⁿ",
+        "Σ 1/√n"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Chuỗi lũy thừa",
+      "question": "Chuỗi lũy thừa Σ xⁿ/(n²·2ⁿ), n chạy từ 1. Miền hội tụ (tập tất cả các x làm chuỗi hội tụ) là gì?",
+      "hint": "Tìm bán kính hội tụ bằng tiêu chuẩn tỉ số, rồi thay riêng x = 2 và x = −2 vào chuỗi.",
+      "answer": "|uₙ₊₁/uₙ| = |x|·n²/(2(n + 1)²) → |x|/2, nên chuỗi hội tụ khi |x| < 2 và phân kỳ khi |x| > 2: bán kính R = 2. Tại x = ±2 thì |uₙ| = 1/n², mà Σ 1/n² hội tụ, nên chuỗi hội tụ tuyệt đối ở cả hai đầu mút. Đáp án (−2; 2) quên xét đầu mút: ở đó tỉ số tiến về 1, tiêu chuẩn tỉ số không kết luận được nên phải xét riêng.",
+      "code_snippet": "",
+      "options": [
+        "(−2; 2)",
+        "[−2; 2]",
+        "[−2; 2)",
+        "(−1/2; 1/2)"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    }
+  ]
+}

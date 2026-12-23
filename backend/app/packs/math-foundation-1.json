@@ -1,0 +1,279 @@
+{
+  "id": "math-foundation-1",
+  "title": "Toán nền tảng 1 · Đếm và bốn phép tính",
+  "description": "Phần 1/5 lộ trình Toán phổ thông, chặng 0–1 (mẫu giáo tới lớp 3): đếm, so sánh, gộp và bớt, hình, quy luật, giá trị theo hàng, bốn phép tính, đo lường, phân số đầu tiên, biểu đồ tranh.",
+  "category": "Toán phổ thông",
+  "order": 11,
+  "questions": [
+    {
+      "topic_tag": "Đếm",
+      "question": "Bé chạm vào từng cái kẹo và đếm đúng “một, hai, ba, bốn”. Hỏi “Vậy có mấy cái kẹo?”, bé lại đếm từ đầu chứ không trả lời “bốn cái”. Bé chưa hiểu điều nào của việc đếm?",
+      "hint": "Bé đã đếm đủ và đọc số đúng thứ tự. Điều còn thiếu là hiểu con số cuối cùng nói lên điều gì.",
+      "answer": "Bé chưa hiểu rằng số cuối cùng đọc ra (“bốn”) chính là số kẹo của cả nhóm. Bé đã chạm mỗi cái kẹo đúng một lần và đọc các số đúng thứ tự, nên hai điều đó bé đã làm được. Điều “đếm theo thứ tự nào cũng ra cùng một số” cũng cần học, nhưng tình huống này không đổi thứ tự đếm nên chưa kiểm tra điều đó.",
+      "code_snippet": "",
+      "options": [
+        "Mỗi cái kẹo chỉ được đếm đúng một lần",
+        "Các số phải đọc theo cùng một thứ tự",
+        "Đếm theo thứ tự nào cũng ra cùng một số",
+        "Số cuối cùng đọc ra là số lượng cả nhóm"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "So sánh nhiều hơn, ít hơn",
+      "question": "Hàng trên có 5 viên kẹo xếp sát nhau. Hàng dưới có 4 viên kẹo xếp thưa nên trông dài hơn. Cách nào cho biết chắc hàng nào nhiều kẹo hơn mà không cần đếm?",
+      "hint": "Độ dài của hàng phụ thuộc vào cách xếp. Hãy tìm cách so từng viên với từng viên.",
+      "answer": "Ghép cặp: đặt mỗi viên hàng trên cạnh một viên hàng dưới. Hàng dưới hết kẹo mà hàng trên còn thừa 1 viên, vậy hàng trên nhiều hơn. Độ dài hàng không cho biết số kẹo, vì hàng 4 viên xếp thưa vẫn có thể dài hơn hàng 5 viên xếp sát.",
+      "code_snippet": "",
+      "options": [
+        "Ghép mỗi viên trên với một viên dưới; hàng còn thừa thì nhiều hơn",
+        "So độ dài; hàng nào dài hơn thì hàng đó có nhiều kẹo hơn",
+        "So khoảng trống; hàng nào thưa hơn thì hàng đó có nhiều kẹo hơn",
+        "So hai đầu hàng; hàng nào thò ra ngoài thì hàng đó nhiều kẹo hơn"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Gộp và bớt",
+      "question": "Trong đĩa có 8 cái bánh. Cả nhà ăn 3 cái, sau đó mẹ mua thêm 4 cái bỏ vào đĩa. Trong đĩa bây giờ có mấy cái bánh?",
+      "hint": "Làm lần lượt từng việc: bớt phần đã ăn trước, rồi gộp thêm phần mới mua.",
+      "answer": "Ăn 3 cái thì còn 8 − 3 = 5 cái, mua thêm 4 cái thì có 5 + 4 = 9 cái. Đáp án 15 cái là cộng cả ba số, quên rằng 3 cái đã ăn là bớt đi chứ không phải thêm vào.",
+      "code_snippet": "",
+      "options": [
+        "15 cái",
+        "1 cái",
+        "9 cái",
+        "5 cái"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Hình và vị trí",
+      "question": "Một tấm bìa hình vuông được xoay nghiêng cho đứng trên một góc. Bây giờ tấm bìa là hình gì?",
+      "hint": "Xoay tấm bìa có làm thay đổi độ dài các cạnh hay độ lớn các góc không?",
+      "answer": "Tấm bìa vẫn là hình vuông: bốn cạnh vẫn bằng nhau, bốn góc vẫn vuông, chỉ có tư thế đặt là thay đổi. Nhiều người thấy hình đứng trên một góc thì gọi là hình thoi rồi nghĩ nó không còn là hình vuông. Thật ra hình vuông cũng là một hình thoi đặc biệt, nên xoay đi nó vẫn là hình vuông.",
+      "code_snippet": "",
+      "options": [
+        "Thành hình thoi, nên không còn là hình vuông",
+        "Thành hình tam giác, vì đứng trên một góc",
+        "Vẫn là hình vuông, vì cạnh và góc không đổi",
+        "Thành hình khác, vì các góc không còn vuông"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Quy luật",
+      "question": "Một chuỗi hạt được xâu theo quy luật: đỏ, đỏ, xanh, đỏ, đỏ, xanh, … Trong 12 hạt đầu tiên có bao nhiêu hạt xanh?",
+      "hint": "Tìm nhóm hạt lặp lại, xem mỗi nhóm có mấy hạt xanh, rồi đếm xem 12 hạt gồm mấy nhóm.",
+      "answer": "Nhóm lặp lại là “đỏ, đỏ, xanh”: mỗi nhóm 3 hạt, trong đó 1 hạt xanh. 12 hạt là 4 nhóm, nên có 4 hạt xanh. Đáp án 6 hạt là đoán một nửa số hạt màu xanh, nhưng ở đây cứ 3 hạt mới có 1 hạt xanh; còn 8 là số hạt đỏ.",
+      "code_snippet": "",
+      "options": [
+        "6 hạt",
+        "8 hạt",
+        "3 hạt",
+        "4 hạt"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Giá trị theo hàng",
+      "question": "Số “bốn trăm linh năm” viết bằng chữ số là số nào?",
+      "hint": "Số này có mấy trăm, mấy chục, mấy đơn vị? Mỗi hàng chỉ có đúng một chữ số.",
+      "answer": "Bốn trăm linh năm gồm 4 trăm, 0 chục và 5 đơn vị, viết là 405. Viết 4005 là ghép “400” với “5”; số đó là bốn nghìn không trăm linh năm. Chữ số 0 ở giữa giữ chỗ cho hàng chục, bỏ nó đi thì thành 45.",
+      "code_snippet": "",
+      "options": [
+        "4005",
+        "45",
+        "405",
+        "450"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Giá trị theo hàng",
+      "question": "Trong số 582, chữ số 8 có giá trị bằng bao nhiêu?",
+      "hint": "Chữ số 8 đứng ở hàng nào: hàng đơn vị, hàng chục hay hàng trăm?",
+      "answer": "Chữ số 8 đứng ở hàng chục nên có giá trị 8 chục, tức 80, vì 582 = 500 + 80 + 2. Trả lời 8 là chỉ đọc chữ số mà quên vị trí của nó; 800 là nhầm sang hàng trăm.",
+      "code_snippet": "",
+      "options": [
+        "8",
+        "80",
+        "800",
+        "82"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Cộng và trừ có nhớ",
+      "question": "Mẹ mua rau hết 47 nghìn đồng và mua thịt hết 36 nghìn đồng. Mẹ đã tiêu tất cả bao nhiêu nghìn đồng?",
+      "hint": "Cộng hàng đơn vị trước. Nếu được từ 10 trở lên thì đổi 10 đơn vị thành 1 chục.",
+      "answer": "Hàng đơn vị 7 + 6 = 13, tức 1 chục và 3 đơn vị: viết 3, nhớ 1 sang hàng chục. Hàng chục 4 + 3 + 1 = 8. Tổng là 83 nghìn đồng. Đáp án 73 là quên cộng số nhớ; 713 là viết cả 13 xuống thay vì đổi 10 đơn vị thành 1 chục.",
+      "code_snippet": "",
+      "options": [
+        "83 nghìn đồng",
+        "73 nghìn đồng",
+        "713 nghìn đồng",
+        "11 nghìn đồng"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Cộng và trừ có nhớ",
+      "question": "Bạn Nam tính 63 − 28 như sau: hàng đơn vị lấy 8 − 3 = 5, hàng chục lấy 6 − 2 = 4, ra 45. Nhận xét nào đúng?",
+      "hint": "Ở hàng đơn vị, số bị trừ là 3 hay 8? Thử lại bằng cách cộng kết quả với 28.",
+      "answer": "Hàng đơn vị là 3 − 8, không trừ được, nên mượn 1 chục: 13 − 8 = 5. Hàng chục còn 5, và 5 − 2 = 3. Kết quả là 35; thử lại 35 + 28 = 63. Cách “lấy số lớn trừ số nhỏ” ở mỗi hàng là lỗi rất hay gặp: thử lại 45 + 28 = 73, không phải 63.",
+      "code_snippet": "",
+      "options": [
+        "Sai: 3 không trừ được 8, phải mượn 1 chục; đúng là 35",
+        "Đúng: ở mỗi hàng cứ lấy số lớn trừ đi số nhỏ là ra kết quả",
+        "Sai: phải nhớ thêm 1 vào hàng chục như phép cộng; đúng là 55",
+        "Sai: lấy 63 − 30 rồi trừ tiếp 2; đúng là 31"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Phép nhân",
+      "question": "Nhân với 4 có thể làm bằng cách gấp đôi hai lần. Dãy bước nào tính đúng 8 × 4?",
+      "hint": "Gấp đôi một số là cộng số đó với chính nó. Làm như vậy hai lần liền, bắt đầu từ 8.",
+      "answer": "Gấp đôi 8 được 16, gấp đôi 16 được 32, vậy 8 × 4 = 32. Gấp đôi hai lần là nhân 2 rồi nhân 2 nữa, tức nhân 4. Dãy 8 → 16 → 24 sai ở bước hai: cộng thêm 8 thay vì gấp đôi 16, nên chỉ ra 8 × 3.",
+      "code_snippet": "",
+      "options": [
+        "8 → 16 → 24",
+        "8 → 12 → 16",
+        "8 → 16 → 32",
+        "4 → 8 → 16"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Phép nhân",
+      "question": "Vì sao 4 × 7 và 7 × 4 có cùng kết quả?",
+      "hint": "Thử xếp các chấm thành một hình chữ nhật rồi xoay hình đó đi.",
+      "answer": "Xếp chấm thành hình chữ nhật 4 hàng, mỗi hàng 7 chấm. Xoay hình một góc vuông thì được 7 hàng, mỗi hàng 4 chấm, mà số chấm vẫn là 28. Lý do “đổi chỗ hai số thì phép tính nào cũng không đổi” sai: 7 − 4 = 3, còn 4 − 7 thì không ra 3.",
+      "code_snippet": "",
+      "options": [
+        "Vì nhân thật ra là cộng 4 với 7, mà 4 + 7 cũng bằng 7 + 4",
+        "Vì đổi chỗ hai số thì phép tính nào, kể cả phép trừ, cũng ra kết quả không đổi",
+        "Vì 4 và 7 đều nhỏ hơn 10, mà hai số nhỏ hơn 10 thì đổi chỗ cho nhau được",
+        "Xếp 4 hàng 7 chấm rồi xoay hình, được 7 hàng 4 chấm, số chấm không đổi"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Phép chia",
+      "question": "Có 23 quả trứng, xếp vào các hộp, mỗi hộp 6 quả. Được mấy hộp đầy và thừa mấy quả?",
+      "hint": "6 nhân mấy thì gần 23 nhất mà không vượt quá 23? Số trứng thừa phải ít hơn 6.",
+      "answer": "6 × 3 = 18 và 23 − 18 = 5, nên được 3 hộp đầy, thừa 5 quả. Số thừa 5 nhỏ hơn 6 nên không xếp thêm được hộp nào. “4 hộp” sai vì 4 hộp đầy cần 6 × 4 = 24 quả, nhiều hơn 23 quả.",
+      "code_snippet": "",
+      "options": [
+        "4 hộp, thừa 1 quả",
+        "3 hộp, thừa 5 quả",
+        "2 hộp, thừa 11 quả",
+        "3 hộp, thừa 3 quả"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Phép chia",
+      "question": "Bạn Lan viết 29 : 4 = 6 dư 5. Nhận xét nào đúng?",
+      "hint": "So số dư với số chia.",
+      "answer": "Số dư phải nhỏ hơn số chia. Dư 5 nghĩa là vẫn còn đủ 4 để chia thêm một phần: 4 × 7 = 28, 29 − 28 = 1, nên 29 : 4 = 7 dư 1. Phép thử 4 × 6 + 5 = 29 đúng về con số, nhưng chưa đủ: phép chia có dư còn đòi số dư nhỏ hơn số chia.",
+      "code_snippet": "",
+      "options": [
+        "Sai, số dư phải nhỏ hơn 4; đúng là 7 dư 1",
+        "Đúng, vì thử lại 4 × 6 + 5 = 29 là khớp với đề",
+        "Sai, vì 4 × 6 = 24; đúng là 6 dư 3",
+        "Sai, vì 4 × 7 = 28; đúng là 7 dư 3"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Đo lường",
+      "question": "Một bộ phim bắt đầu lúc 7 giờ 40 và kết thúc lúc 9 giờ 15. Phim dài bao lâu?",
+      "hint": "Đếm từ 7 giờ 40 tới 8 giờ trước, rồi từ 8 giờ tới 9 giờ 15. Một giờ có 60 phút.",
+      "answer": "Từ 7 giờ 40 tới 8 giờ là 20 phút, từ 8 giờ tới 9 giờ 15 là 1 giờ 15 phút. Cộng lại: 1 giờ 35 phút. Đáp án “1 giờ 75 phút” là lấy 9,15 − 7,40 như số thập phân; một giờ chỉ có 60 phút, không phải 100.",
+      "code_snippet": "",
+      "options": [
+        "1 giờ 75 phút",
+        "2 giờ 25 phút",
+        "1 giờ 25 phút",
+        "1 giờ 35 phút"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Đo lường",
+      "question": "Một sợi dây dài 2 m 5 cm. Sợi dây dài bao nhiêu xăng-ti-mét?",
+      "hint": "1 m = 100 cm. Đổi phần mét ra xăng-ti-mét rồi cộng thêm phần xăng-ti-mét lẻ.",
+      "answer": "2 m = 200 cm, cộng thêm 5 cm được 205 cm. Viết 25 cm là ghép chữ số 2 với 5 mà quên 2 m là 200 cm; 250 cm là hiểu nhầm 5 cm thành 50 cm.",
+      "code_snippet": "",
+      "options": [
+        "25 cm",
+        "205 cm",
+        "250 cm",
+        "2005 cm"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Phân số đầu tiên",
+      "question": "Hai cái bánh pizza to bằng nhau. Cái thứ nhất cắt đều thành 6 miếng, cái thứ hai cắt đều thành 8 miếng. Lấy một miếng của mỗi cái thì sao?",
+      "hint": "Cắt cùng một cái bánh thành càng nhiều phần bằng nhau thì mỗi phần to lên hay nhỏ đi?",
+      "answer": "Chia cùng một cái bánh thành nhiều phần hơn thì mỗi phần nhỏ hơn, nên 1/6 cái bánh lớn hơn 1/8 cái bánh. Người hay chọn “bánh cắt 8 miếng to hơn” vì so mẫu số như số đếm: 8 lớn hơn 6. Vẽ hai cái bánh ra là thấy ngay miếng 1/8 nhỏ hơn.",
+      "code_snippet": "",
+      "options": [
+        "Miếng của bánh cắt 8 to hơn, vì số 8 lớn hơn số 6",
+        "Miếng của bánh cắt 6 to hơn, vì 1/6 lớn hơn 1/8",
+        "Hai miếng bằng nhau, vì đều là một miếng",
+        "Không so được, vì hai bánh cắt khác nhau"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Phân số đầu tiên",
+      "question": "Một cái bánh được cắt thành 4 miếng: 1 miếng to và 3 miếng nhỏ bằng nhau. Một miếng nhỏ có phải là 1/4 cái bánh không?",
+      "hint": "Phân số 1/4 đòi hỏi điều gì ở 4 phần được chia ra?",
+      "answer": "Không. 1/4 cái bánh là một phần khi chia bánh thành 4 phần bằng nhau. Ở đây 4 miếng không bằng nhau, và miếng to chiếm nhiều hơn, nên mỗi miếng nhỏ nhỏ hơn 1/4 cái bánh. Chỉ đếm đủ “4 miếng” là chưa đủ: chữ “đều” trong “chia đều” mới là điều quan trọng.",
+      "code_snippet": "",
+      "options": [
+        "Không, vì 1/4 là một trong 4 phần bằng nhau",
+        "Có, vì cái bánh đã được cắt ra thành đúng 4 miếng",
+        "Có, vì miếng nhỏ là 1 trong 4 miếng của cái bánh",
+        "Không, vì miếng nhỏ là đúng 1/3 cái bánh"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Bảng và biểu đồ tranh",
+      "question": "Biểu đồ tranh ở dưới cho biết số bánh mì một cửa hàng bán được. Thứ Ba bán nhiều hơn thứ Tư bao nhiêu cái bánh?",
+      "hint": "Đếm số hình của mỗi ngày trước, rồi nhớ mỗi hình ứng với mấy cái bánh.",
+      "answer": "Thứ Ba có 5 hình, thứ Tư có 2 hình, hơn nhau 3 hình. Mỗi hình là 2 cái bánh, nên thứ Ba bán nhiều hơn 3 × 2 = 6 cái. Đáp án 3 cái là đếm số hình mà quên mỗi hình ứng với 2 cái bánh.",
+      "code_snippet": "Mỗi ● là 2 cái bánh\n\nThứ Hai : ● ● ●\nThứ Ba  : ● ● ● ● ●\nThứ Tư  : ● ●",
+      "options": [
+        "3 cái",
+        "10 cái",
+        "14 cái",
+        "6 cái"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner"
+    }
+  ]
+}

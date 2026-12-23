@@ -68,13 +68,14 @@ Mỗi tuần 4–5 buổi.
 
 **Tiêu chuẩn "xong"** (dùng cho mỗi chủ đề và mỗi chặng): làm đúng khoảng 80–90% bài kiểm tra, làm **sau ít nhất hai ngày không xem lại**, bằng bài **mới** cùng dạng: đổi số trong bài tự kiểm tra, hoặc lấy bài tập của Khan Academy, OpenStax. Làm lại đúng bài đã xem đáp án chỉ đo được trí nhớ về đáp án đó. Kiểm tra sau hai ngày đo được nhớ lâu, không chỉ nhớ tạm.
 
-## 4. Đưa vào Learning Lab (đề xuất, chưa làm)
-Mỗi chặng thành một hay hai gói câu hỏi, cùng khuôn với các gói Giải thuật 1–3 (`backend/app/packs/*.json`): câu hỏi, gợi ý, lời giải, bốn phương án, độ khó.
-- Nền tảng: `math-foundation-1` (chặng 0–1), `math-foundation-2` (chặng 2).
-- Phổ thông: `math-school-1`, `math-school-2`, `math-school-3` (chặng 3, 4, 5).
-- Đại học: `calculus-1…3`, `probability-statistics-1…2`, `linear-algebra-1…3`.
-- Bộ lọc màn Learn thêm nhóm "Toán".
-- App chưa hiện được công thức LaTeX. Câu hỏi trong gói viết công thức bằng ký tự Unicode (x², √, ∫, Σ, ≤).
+## 4. Ôn trong Learning Lab
+Mỗi chặng có một hay hai gói câu hỏi trắc nghiệm (P16): câu hỏi, gợi ý, lời giải, bốn phương án, độ khó. Vào **Thư viện** cài gói, rồi ôn ở màn **Learn**; app tự xếp lịch ôn bằng SM-2 (mục 2).
+- Toán phổ thông: `math-foundation-1` (chặng 0–1), `math-foundation-2` (chặng 2), `math-school-1`, `math-school-2`, `math-school-3` (chặng 3, 4, 5).
+- Giải tích: `calculus-1`, `calculus-2`, `calculus-3`.
+- Xác suất – Thống kê: `probability-statistics-1` (XS 1–9), `probability-statistics-2` (TK 10–16).
+- Đại số tuyến tính: `linear-algebra-1` (ĐS 1–5), `linear-algebra-2` (ĐS 6–9), `linear-algebra-3` (ĐS 10–13).
+
+Bộ lọc màn Learn có bốn nhóm cùng tên. Câu hỏi trong gói khác bài tự kiểm tra ở đây (đổi số, đổi tình huống), nên dùng được làm "bài mới cùng dạng" cho tiêu chuẩn "xong" ở mục 3. Thẻ trong app chỉ hiện văn bản thuần, không hiện công thức, nên công thức viết bằng ký tự Unicode (x², √, ∫, Σ, ≤) thay cho LaTeX.
 
 ## 5. Nguồn
 

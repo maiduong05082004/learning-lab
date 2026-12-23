@@ -18,6 +18,15 @@ from app.seed import STARTER_QUESTIONS
 
 REPO = Path(__file__).resolve().parents[2]
 LEARN_SCREENS = ("web/src/pages/LearnPage.tsx", "mobile/src/screens/LearnScreen.tsx")
+# P16: the math curriculum in docs/math, one path per Learn category, parts in learning order.
+MATH_PATHS = {
+    "Toán phổ thông": [
+        "math-foundation-1", "math-foundation-2", "math-school-1", "math-school-2", "math-school-3",
+    ],
+    "Giải tích": ["calculus-1", "calculus-2", "calculus-3"],
+    "Xác suất – Thống kê": ["probability-statistics-1", "probability-statistics-2"],
+    "Đại số tuyến tính": ["linear-algebra-1", "linear-algebra-2", "linear-algebra-3"],
+}
 
 
 def learn_categories(relative_path: str) -> set[str]:
@@ -69,6 +78,8 @@ def test_packs_load_in_learning_order_with_learn_categories():
     assert list(PACKS) == [
         "php-basics", "oop", "solid", "laravel", "sql", "design-patterns",
         "algorithms-1", "algorithms-2", "algorithms-3", "nextjs",  # P15
+        *MATH_PATHS["Toán phổ thông"], *MATH_PATHS["Giải tích"],  # P16
+        *MATH_PATHS["Xác suất – Thống kê"], *MATH_PATHS["Đại số tuyến tính"],
     ]
     screens = {path: learn_categories(path) for path in LEARN_SCREENS}
     assert screens[LEARN_SCREENS[0]] == screens[LEARN_SCREENS[1]]
@@ -78,14 +89,25 @@ def test_packs_load_in_learning_order_with_learn_categories():
         assert 10 <= len(pack.questions) <= 30, pack.id
 
 
-def test_the_algorithms_path_goes_from_basic_to_advanced():
-    """P15: the three algorithm packs are parts 1-3 of one path, so each part is harder on average than the last."""
+@pytest.mark.parametrize("category", ["Algorithms", *MATH_PATHS])
+def test_each_path_goes_from_basic_to_advanced(category: str):
+    """P15, P16: the packs of a path are its parts in order, so each part is harder on average than the last."""
     rank = {"beginner": 0, "intermediate": 1, "advanced": 2}
-    parts = [PACKS[f"algorithms-{n}"] for n in (1, 2, 3)]
+    ids = MATH_PATHS.get(category, [f"algorithms-{n}" for n in (1, 2, 3)])
+    parts = [PACKS[pack_id] for pack_id in ids]
     assert [p.order for p in parts] == sorted(p.order for p in parts)
-    assert {p.category for p in parts} == {"Algorithms"}
+    assert {p.category for p in parts} == {category}
     averages = [sum(rank[q.difficulty] for q in p.questions) / len(p.questions) for p in parts]
-    assert averages == sorted(averages) and len(set(averages)) == 3, averages
+    assert averages == sorted(averages) and len(set(averages)) == len(parts), averages
+
+
+def test_math_packs_write_formulas_in_unicode_not_latex():
+    """P16: cards show plain text, so a LaTeX formula such as $\\frac{1}{2}$ would show its source."""
+    for ids in MATH_PATHS.values():
+        for pack_id in ids:
+            for q in PACKS[pack_id].questions:
+                for text in (q.question, q.hint, q.answer, q.code_snippet, *q.options):
+                    assert "$" not in text and "\\" not in text, (pack_id, q.question)
 
 
 def test_correct_answers_are_not_always_the_first_option():

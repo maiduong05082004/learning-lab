@@ -1,0 +1,309 @@
+{
+  "id": "probability-statistics-2",
+  "title": "Xác suất – Thống kê 2 · Thống kê suy luận",
+  "description": "Phần 2/2 lộ trình Xác suất – Thống kê, mức đại học, phần thống kê: mẫu và ước lượng, độ chệch, khoảng tin cậy, kiểm định giả thuyết và p-value, t-test, khi bình phương, ANOVA, hồi quy tuyến tính, hợp lý cực đại, thống kê Bayes và bootstrap.",
+  "category": "Xác suất – Thống kê",
+  "order": 20,
+  "questions": [
+    {
+      "topic_tag": "Phương sai mẫu",
+      "question": "Mẫu gồm bốn số 2; 4; 6; 8. Phương sai mẫu s² (chia cho n − 1) bằng bao nhiêu?",
+      "hint": "Tính trung bình, cộng bình phương các độ lệch khỏi trung bình, rồi chia cho n − 1.",
+      "answer": "x̄ = 5, tổng bình phương độ lệch là (−3)² + (−1)² + 1² + 3² = 20, chia cho n − 1 = 3 được s² = 20/3 ≈ 6,67. 5 là chia cho n = 4: đó là độ tản của chính bốn số này, nhưng dùng để ước lượng phương sai tổng thể thì bị chệch xuống. √(20/3) là độ lệch chuẩn s, không phải phương sai.",
+      "code_snippet": "",
+      "options": [
+        "5",
+        "20/3",
+        "20",
+        "√(20/3)"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Ước lượng không chệch",
+      "question": "Mẫu gồm các quan sát độc lập, cùng phân phối, phương sai tổng thể σ² hữu hạn; s² là phương sai mẫu chia cho n − 1. Phát biểu nào đúng?",
+      "hint": "'Không chệch' là tính chất của trung bình qua nhiều mẫu. Phép lấy căn bậc hai có giữ được tính chất đó không?",
+      "answer": "Không chệch nghĩa là đúng tính trung bình trên nhiều mẫu: E[s²] = σ², còn với từng mẫu thì s² dao động quanh σ². Phép lấy căn không giữ được tính không chệch: theo bất đẳng thức Jensen E[s] ≤ √(E[s²]) = σ, và nói chung E[s] < σ. Chia cho n − 1 thay vì n làm s² lớn hơn, để bù việc tổng bình phương độ lệch quanh x̄ của mẫu không bao giờ lớn hơn tổng bình phương độ lệch quanh trung bình thật μ.",
+      "code_snippet": "",
+      "options": [
+        "Với mẫu đủ ngẫu nhiên, s² luôn bằng đúng phương sai tổng thể σ²",
+        "s cũng là ước lượng không chệch của độ lệch chuẩn tổng thể σ",
+        "Chia cho n − 1 làm s² nhỏ hơn, để bù phần bị lệch lên của mẫu",
+        "E[s²] = σ², nhưng với một mẫu cụ thể s² vẫn có thể lệch xa σ²"
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Chọn mẫu",
+      "question": "Muốn biết sinh viên ngủ trung bình mấy giờ mỗi đêm, một nhóm đăng phiếu khảo sát lên một diễn đàn game lúc 2 giờ sáng và thu được 20.000 phiếu. Nhận xét nào đúng?",
+      "hint": "Phân biệt sai số ngẫu nhiên, thứ giảm khi mẫu lớn, với độ chệch do cách chọn người trả lời.",
+      "answer": "Người vào diễn đàn game lúc 2 giờ sáng là nhóm hay thức khuya, không đại diện cho mọi sinh viên, nên kết quả lệch có hệ thống. Cỡ mẫu lớn chỉ làm giảm sai số ngẫu nhiên, không làm giảm độ chệch do chọn mẫu: 20.000 phiếu lệch vẫn lệch. Khoảng tin cậy cũng chỉ tính sai số ngẫu nhiên, với giả định mẫu được chọn ngẫu nhiên.",
+      "code_snippet": "",
+      "options": [
+        "Mẫu lệch, và tăng số phiếu cũng không sửa được lệch đó",
+        "20.000 phiếu là rất lớn nên kết quả chắc chắn đáng tin",
+        "Chỉ cần báo kèm khoảng tin cậy là bù được cách chọn mẫu",
+        "Kết quả chỉ có thể sai nếu người trả lời cố tình nói dối"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Độ chệch và phương sai",
+      "question": "Ước lượng A không chệch, phương sai 9. Ước lượng B chệch 2 đơn vị, phương sai 1. Dùng sai số bình phương trung bình MSE = phương sai + (độ chệch)², kết luận nào đúng?",
+      "hint": "Thay số vào công thức cho từng ước lượng; nhớ bình phương độ chệch.",
+      "answer": "MSE(A) = 9 + 0² = 9 và MSE(B) = 1 + 2² = 5, nên sai số bình phương trung bình của B nhỏ hơn. Đây là đánh đổi chệch–phương sai: một ước lượng hơi chệch mà ít dao động có thể tốt hơn một ước lượng không chệch nhưng dao động mạnh. Phương án 'MSE của B là 3' quên bình phương độ chệch; 'MSE của A là 3' lấy nhầm độ lệch chuẩn √9 thay cho phương sai.",
+      "code_snippet": "",
+      "options": [
+        "A tốt hơn: ước lượng chệch luôn phải loại",
+        "B tốt hơn: MSE của B là 3, của A là 9",
+        "B tốt hơn: MSE của B là 5, của A là 9",
+        "A tốt hơn: MSE của A là 3, của B là 5"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Khoảng tin cậy",
+      "question": "Cân 64 sản phẩm được x̄ = 50 g; độ lệch chuẩn tổng thể đã biết là σ = 16 g. Khoảng tin cậy 95% cho khối lượng trung bình là gì?",
+      "hint": "Tính sai số chuẩn σ/√n trước, rồi nhân với 1,96.",
+      "answer": "Sai số chuẩn của x̄ là σ/√n = 16/8 = 2, nên khoảng tin cậy 95% là 50 ± 1,96·2 = 50 ± 3,92 g. 50 ± 0,49 là chia σ cho n thay vì √n. 50 ± 31,36 là quên chia cho √n, tức nhầm độ tản của một sản phẩm với độ tản của trung bình. 50 ± 2 là quên nhân với 1,96.",
+      "code_snippet": "",
+      "options": [
+        "50 ± 0,49 g",
+        "50 ± 31,36 g",
+        "50 ± 3,92 g",
+        "50 ± 2 g"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Khoảng tin cậy",
+      "question": "Một nghiên cứu báo cáo khoảng tin cậy 95% cho chiều cao trung bình của sinh viên là (163; 167) cm. Theo cách hiểu tần suất, phát biểu nào đúng về khoảng này?",
+      "hint": "Trong cách hiểu tần suất, trung bình thật là hằng số hay biến ngẫu nhiên? Cái gì thay đổi khi lấy mẫu lại?",
+      "answer": "Theo cách hiểu tần suất, trung bình thật là một hằng số: nó nằm trong (163; 167) hoặc không, không có '95% xác suất'. Con số 95% nói về phương pháp: lặp lại việc lấy mẫu rồi lập khoảng nhiều lần thì khoảng 95% số khoảng chứa trung bình thật. Khoảng tin cậy nói về trung bình, không nói về chiều cao của từng sinh viên, nên phần lớn sinh viên có thể nằm ngoài khoảng hẹp này. Phương án về trung bình của các mẫu mới cũng sai, vì chính khoảng (163; 167) cũng dao động theo mẫu đã lấy.",
+      "code_snippet": "",
+      "options": [
+        "Lặp lại cách lấy mẫu nhiều lần, khoảng 95% số khoảng chứa trung bình thật",
+        "Có 95% xác suất trung bình thật nằm trong đúng khoảng (163; 167) này",
+        "Khoảng 95% sinh viên có chiều cao trong khoảng từ 163 cm tới 167 cm",
+        "Lấy mẫu lại thì 95% số trung bình mẫu mới sẽ rơi vào (163; 167)"
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Phân phối t",
+      "question": "Mẫu 10 quan sát từ một tổng thể gần chuẩn; không biết σ nên dùng s. Khi lập khoảng tin cậy 95% cho trung bình, thay 1,96 bằng gì?",
+      "hint": "s được tính quanh đại lượng nào của mẫu? Điều đó làm mất bao nhiêu bậc tự do?",
+      "answer": "Khi thay σ bằng s, (x̄ − μ)/(s/√n) có phân phối t với n − 1 = 9 bậc tự do (với tổng thể chuẩn). Giá trị tới hạn 95% hai phía của phân phối t 9 bậc tự do là khoảng 2,26, lớn hơn 1,96 vì s cũng có sai số nên khoảng phải rộng hơn. Bậc tự do là n − 1 chứ không phải n, vì s được tính quanh x̄ của chính mẫu. 1,645 là giá trị cho khoảng 90% hai phía.",
+      "code_snippet": "",
+      "options": [
+        "Giá trị t với 10 bậc tự do, khoảng 2,23",
+        "Vẫn dùng 1,96, vì độ tin cậy vẫn là 95%",
+        "Giá trị 1,645, vì chỉ có 10 quan sát",
+        "Giá trị t với 9 bậc tự do, khoảng 2,26"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Khoảng tin cậy",
+      "question": "Giữ nguyên dữ liệu, đổi từ khoảng tin cậy 95% (dùng 1,96) sang khoảng tin cậy 99% (dùng 2,576). Khoảng thay đổi thế nào?",
+      "hint": "Độ rộng của khoảng tỉ lệ với hệ số đứng trước sai số chuẩn.",
+      "answer": "Độ rộng tỉ lệ với giá trị tới hạn: 2,576/1,96 ≈ 1,31, nên khoảng rộng ra khoảng 1,3 lần. Muốn chắc chắn hơn rằng khoảng chứa trung bình thật thì phải chấp nhận khoảng rộng hơn. 'Hẹp lại' là nhầm độ tin cậy cao với độ chính xác cao. Muốn khoảng hẹp lại mà vẫn giữ độ tin cậy 99% thì phải tăng cỡ mẫu (độ rộng tỉ lệ với 1/√n).",
+      "code_snippet": "",
+      "options": [
+        "Hẹp lại khoảng 1,3 lần",
+        "Rộng ra khoảng 1,3 lần",
+        "Rộng ra đúng 99/95 lần",
+        "Giữ nguyên, vì dữ liệu không đổi"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "p-value",
+      "question": "Thử nghiệm một loại thuốc với giả thuyết H₀: 'thuốc không có tác dụng', được p-value = 0,02. Phát biểu nào đúng?",
+      "hint": "p-value là một xác suất có điều kiện. Điều kiện ở đây là gì?",
+      "answer": "p-value được tính khi giả sử H₀ đúng: đó là xác suất gặp dữ liệu lệch khỏi H₀ ít nhất như dữ liệu đã thấy. Nó không phải xác suất H₀ đúng; muốn có xác suất đó phải dùng Bayes với một tiên nghiệm. p nhỏ cũng không có nghĩa là hiệu ứng lớn: với mẫu rất lớn, một tác dụng nhỏ không đáng kể vẫn cho p rất nhỏ.",
+      "code_snippet": "",
+      "options": [
+        "Xác suất H₀ đúng, tức thuốc không có tác dụng, chỉ là 2%",
+        "Nếu H₀ đúng, dữ liệu lệch ít nhất như vậy có xác suất 2%",
+        "Thuốc có tác dụng với xác suất 98%, vì 1 − 0,02 = 0,98",
+        "Thuốc có tác dụng rất lớn, vì p-value nhỏ hơn hẳn 0,05"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Kiểm định giả thuyết",
+      "question": "Tung một đồng xu 400 lần, được 230 lần ngửa. Kiểm định hai phía H₀: p = 0,5 bằng xấp xỉ chuẩn. Giá trị z và kết luận ở mức 5% là gì?",
+      "hint": "Nếu H₀ đúng, số ngửa xấp xỉ chuẩn với kỳ vọng np và độ lệch chuẩn √(np(1 − p)).",
+      "answer": "Nếu H₀ đúng, số ngửa có kỳ vọng 400·0,5 = 200 và độ lệch chuẩn √(400·0,5·0,5) = 10, nên z = (230 − 200)/10 = 3. p-value hai phía khoảng 0,003 < 0,05, nên bác bỏ H₀. z = 1,5 là chia cho √400 = 20, quên nhân p(1 − p) dưới dấu căn. 0,997 là xác suất |Z| < 3, phần bù của p-value.",
+      "code_snippet": "",
+      "options": [
+        "z = 3; bác bỏ H₀ ở mức 5%",
+        "z = 1,5; chưa đủ cơ sở bác bỏ H₀",
+        "z = 0,075; chưa đủ cơ sở bác bỏ H₀",
+        "z = 3; p-value ≈ 0,997 nên giữ H₀"
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Sai lầm loại I và II",
+      "question": "Giữ nguyên cỡ mẫu, hạ mức ý nghĩa α từ 0,05 xuống 0,01. Điều gì xảy ra với hai loại sai lầm?",
+      "hint": "α là xác suất của loại sai lầm nào? Ngưỡng bác bỏ khắt khe hơn ảnh hưởng gì khi H₀ thật ra sai?",
+      "answer": "α chính là xác suất sai lầm loại I (bác bỏ H₀ khi nó đúng), nên hạ α làm sai lầm loại I giảm. Nhưng ngưỡng bác bỏ khắt khe hơn thì khi H₀ sai ta cũng khó bác bỏ hơn, nên sai lầm loại II (không bác bỏ H₀ khi nó sai) tăng. Muốn giảm đồng thời hai loại sai lầm thì cách thường dùng là tăng cỡ mẫu.",
+      "code_snippet": "",
+      "options": [
+        "Giảm đồng thời sai lầm loại I và loại II",
+        "Sai lầm loại I tăng, sai lầm loại II giảm",
+        "Sai lầm loại I giảm, sai lầm loại II tăng",
+        "Sai lầm loại I giảm, loại II không đổi"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Kiểm định nhiều lần",
+      "question": "Một nhóm làm 20 kiểm định độc lập, mỗi kiểm định ở mức 0,05, và mọi H₀ đều đúng. Xác suất có ít nhất một kết quả 'có ý nghĩa' là khoảng bao nhiêu? (0,95²⁰ ≈ 0,36)",
+      "hint": "Tính xác suất không kiểm định nào bác bỏ H₀, rồi lấy phần bù.",
+      "answer": "Mỗi kiểm định không bác bỏ với xác suất 0,95; các kiểm định độc lập nên cả 20 cùng không bác bỏ với xác suất 0,95²⁰ ≈ 0,36. Vậy xác suất có ít nhất một 'phát hiện' giả là 1 − 0,36 ≈ 0,64. 1 = 20·0,05 là cộng xác suất của các biến cố không xung khắc. Đây là lý do khi so sánh nhiều nhóm người ta dùng ANOVA (hoặc hiệu chỉnh mức ý nghĩa) thay vì làm nhiều t-test rời.",
+      "code_snippet": "",
+      "options": [
+        "0,05",
+        "1",
+        "≈ 0,36",
+        "≈ 0,64"
+      ],
+      "correct_index": 3,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Chọn kiểm định",
+      "question": "Đo huyết áp của cùng 15 bệnh nhân trước và sau một tháng dùng thuốc, muốn biết huyết áp trung bình có thay đổi không. Nên dùng kiểm định nào?",
+      "hint": "Hai nhóm số liệu ở đây có độc lập với nhau không?",
+      "answer": "Hai số đo đến từ cùng một người nên không độc lập: người có huyết áp cao lúc trước thường vẫn cao lúc sau. t-test ghép cặp lấy hiệu 'sau − trước' của từng người rồi kiểm định trung bình của hiệu bằng 0, nhờ vậy loại được khác biệt giữa người này với người khác. t-test hai mẫu độc lập bỏ qua việc ghép cặp, nên sai giả định và thường kém nhạy hơn. χ² dùng cho biến phân loại, không dùng để so sánh trung bình của một số đo.",
+      "code_snippet": "",
+      "options": [
+        "t-test ghép cặp trên các hiệu số",
+        "t-test hai mẫu độc lập",
+        "Kiểm định χ² về tính độc lập",
+        "ANOVA một nhân tố cho hai nhóm trước và sau"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Kiểm định khi bình phương",
+      "question": "Gieo một con xúc xắc 60 lần, kết quả ở dưới. Kiểm định xúc xắc cân đối bằng χ² phù hợp. Thống kê χ² và số bậc tự do là bao nhiêu?",
+      "hint": "Tính tần số kỳ vọng của mỗi mặt, cộng các (O − E)²/E; bậc tự do bằng số ô trừ số ràng buộc.",
+      "answer": "Nếu xúc xắc cân đối, mỗi mặt kỳ vọng 60/6 = 10 lần. χ² = Σ (O − E)²/E = (25 + 4 + 1 + 4 + 0 + 100)/10 = 13,4. Có 6 ô và một ràng buộc (tổng bằng 60), nên bậc tự do là 6 − 1 = 5. 134 là quên chia cho E; với 5 bậc tự do, ngưỡng 5% khoảng 11,07, nên 13,4 (p ≈ 0,02) đủ để bác bỏ giả thuyết xúc xắc cân đối ở mức 5%.",
+      "code_snippet": "Mặt:      1   2   3   4   5   6\nSố lần:   5   8   9   8  10  20",
+      "options": [
+        "χ² = 13,4 với 6 bậc tự do",
+        "χ² = 134 với 5 bậc tự do",
+        "χ² = 0 với 5 bậc tự do",
+        "χ² = 13,4 với 5 bậc tự do"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Hồi quy tuyến tính",
+      "question": "Dữ liệu có x̄ = 3, ȳ = 10, cov(x, y) = 6 và var(x) = 4. Đường hồi quy bình phương tối thiểu ŷ = a + bx là gì?",
+      "hint": "Tính hệ số góc từ cov và var, rồi dùng tính chất đường hồi quy đi qua điểm trung bình.",
+      "answer": "Hệ số góc b = cov(x, y)/var(x) = 6/4 = 1,5. Đường bình phương tối thiểu luôn đi qua (x̄; ȳ), nên a = ȳ − b·x̄ = 10 − 4,5 = 5,5. ŷ = 8 + (2/3)x là lật ngược tỉ số thành var/cov; ŷ = 14,5 + 1,5x là sai dấu khi tính a.",
+      "code_snippet": "",
+      "options": [
+        "ŷ = 8 + (2/3)x",
+        "ŷ = 5,5 + 1,5x",
+        "ŷ = 10 + 1,5x",
+        "ŷ = 14,5 + 1,5x"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "R² và phần dư",
+      "question": "Hồi quy y theo x được R² = 0,64. Phát biểu nào đúng?",
+      "hint": "R² tính từ những tổng bình phương nào? Công thức đó có chứa thông tin về nguyên nhân hay hình dạng quan hệ không?",
+      "answer": "R² là tỉ lệ tổng bình phương độ lệch của y quanh ȳ mà đường hồi quy giải thích được; 36% còn lại nằm trong phần dư. R² không nói gì về nhân quả, và cũng không bảo đảm quan hệ thật sự tuyến tính: bộ bốn Anscombe có cùng R² và cùng đường hồi quy, nhưng một bộ là đường cong, một bộ bị một điểm ngoại lai kéo lệch. Vì vậy luôn vẽ dữ liệu và phần dư trước khi tin con số.",
+      "code_snippet": "",
+      "options": [
+        "Khoảng 64% số điểm dữ liệu nằm đúng trên đường hồi quy",
+        "x là nguyên nhân tạo ra 64% giá trị của biến y",
+        "Đường hồi quy giải thích 64% biến động của y",
+        "R² = 0,64 chứng tỏ quan hệ giữa x và y là đường thẳng"
+      ],
+      "correct_index": 2,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Hợp lý cực đại",
+      "question": "Số lỗi in trên mỗi trang sách theo phân phối Poisson(λ). Kiểm 5 trang được 2; 4; 3; 0; 1 lỗi. Ước lượng hợp lý cực đại của λ là bao nhiêu?",
+      "hint": "Viết log của tích các xác suất Poisson, đạo hàm theo λ rồi cho bằng 0.",
+      "answer": "Log-hợp lý là ℓ(λ) = Σ (xᵢ·ln λ − λ − ln xᵢ!) = 10·ln λ − 5λ + hằng số. Đạo hàm 10/λ − 5 = 0 cho λ̂ = 2, đúng bằng trung bình mẫu. 2,5 là phương sai mẫu s²: với Poisson kỳ vọng và phương sai cùng bằng λ, nhưng MLE dùng trung bình. 10 là tổng số lỗi, quên chia cho số trang.",
+      "code_snippet": "",
+      "options": [
+        "λ̂ = 10",
+        "λ̂ = 2,5",
+        "λ̂ = 1/2",
+        "λ̂ = 2"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Hợp lý cực đại",
+      "question": "Bốn số 2,1; 3,7; 0,8; 3,2 là mẫu độc lập từ phân phối đều U(0; θ), với θ > 0 chưa biết. Ước lượng hợp lý cực đại của θ là bao nhiêu?",
+      "hint": "Viết L(θ) và để ý: nếu θ nhỏ hơn một điểm dữ liệu nào đó thì L(θ) bằng bao nhiêu?",
+      "answer": "Hàm hợp lý L(θ) = 1/θ⁴ khi θ ≥ max xᵢ = 3,7, và bằng 0 khi θ nhỏ hơn (lúc đó có điểm dữ liệu nằm ngoài [0; θ]). L giảm theo θ trên [3,7; ∞), nên đạt lớn nhất tại đầu mút θ̂ = 3,7. Cực đại không nhất thiết nằm ở nơi đạo hàm bằng 0: ở đây nó nằm ở biên của miền. 4,9 = 2x̄ là ước lượng theo phương pháp mô-men, dùng được nhưng không phải MLE.",
+      "code_snippet": "",
+      "options": [
+        "θ̂ = 3,7",
+        "θ̂ = 4,9",
+        "θ̂ = 2,45",
+        "Không tồn tại, vì L'(θ) = 0 vô nghiệm khi θ ≥ 3,7"
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Thống kê Bayes",
+      "question": "Tiên nghiệm cho xác suất ngửa p của một đồng xu là Beta(2; 2). Tung 10 lần được 7 ngửa. Hậu nghiệm và trung bình hậu nghiệm của p là gì?",
+      "hint": "Beta đi cặp với nhị thức: số ngửa cộng vào tham số thứ nhất, số sấp cộng vào tham số thứ hai.",
+      "answer": "Với tiên nghiệm Beta(a; b) và k ngửa trong n lần, hậu nghiệm là Beta(a + k; b + n − k) = Beta(2 + 7; 2 + 3) = Beta(9; 5). Trung bình của Beta(a; b) là a/(a + b), nên trung bình hậu nghiệm là 9/14 ≈ 0,64, nằm giữa trung bình tiên nghiệm 0,5 và tỉ lệ quan sát 0,7. Beta(7; 3) là chỉ dùng số đếm, bỏ quên tiên nghiệm; 9/5 là chia a cho b thay vì cho a + b, nên lớn hơn 1.",
+      "code_snippet": "",
+      "options": [
+        "Beta(7; 3), trung bình đúng bằng 0,7",
+        "Beta(9; 5), trung bình 9/14 ≈ 0,64",
+        "Beta(9; 5), trung bình bằng 9/5",
+        "Beta(2; 2), trung bình vẫn giữ là 0,5"
+      ],
+      "correct_index": 1,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Bootstrap",
+      "question": "Chỉ có một mẫu 50 quan sát và không có công thức đơn giản cho sai số chuẩn của trung vị. Phương pháp bootstrap ước lượng sai số chuẩn đó thế nào?",
+      "hint": "Bootstrap bắt chước việc lấy nhiều mẫu từ tổng thể nhưng chỉ dùng dữ liệu đang có. Rút theo cách nào thì các mẫu mới khác nhau?",
+      "answer": "Bootstrap coi dữ liệu như một tổng thể thu nhỏ: rút ngẫu nhiên có hoàn lại 50 giá trị, tính trung vị, lặp lại vài nghìn lần, rồi lấy độ lệch chuẩn của các trung vị đó. Phải có hoàn lại: rút không hoàn lại đủ 50 từ 50 giá trị chỉ là xáo lại chính dữ liệu, nên lần nào trung vị cũng như nhau. Thu thêm mẫu mới là cách lý tưởng nhưng ở đây không làm được, và bootstrap ra đời để thay thế việc đó.",
+      "code_snippet": "",
+      "options": [
+        "Rút không hoàn lại 50 giá trị từ dữ liệu nhiều lần, lấy độ lệch chuẩn của các trung vị",
+        "Thu thêm nhiều mẫu mới cỡ 50 từ tổng thể, lấy độ lệch chuẩn của các trung vị",
+        "Rút có hoàn lại 50 giá trị từ dữ liệu nhiều lần, lấy độ lệch chuẩn của các trung vị",
+        "Dùng công thức s/√n của trung bình cho trung vị, vì hai số thường gần nhau"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "id": "math-foundation-2",
+  "title": "Toán nền tảng 2 · Phân số, phần trăm, diện tích",
+  "description": "Phần 2/5 lộ trình Toán phổ thông, chặng 2 (lớp 4–5): phân số, số thập phân, phần trăm, tỉ số và tỉ lệ bản đồ, chu vi, diện tích, thể tích, trung bình cộng.",
+  "category": "Toán phổ thông",
+  "order": 12,
+  "questions": [
+    {
+      "topic_tag": "Phân số",
+      "question": "Phân số nào bằng 3/4?",
+      "hint": "Phân số không đổi khi nhân (hoặc chia) cả tử và mẫu với cùng một số khác 0.",
+      "answer": "Nhân cả tử và mẫu của 3/4 với 3 được 9/12, nên 9/12 = 3/4: cùng là ba phần tư cái bánh, chỉ cắt nhỏ hơn. 4/5 và 12/13 là cộng cùng một số vào tử và mẫu; phép cộng như vậy làm đổi giá trị, chẳng hạn 4/5 lớn hơn 3/4. 9/16 là nhân tử với 3 nhưng nhân mẫu với 4, nên giá trị đã đổi.",
+      "code_snippet": "",
+      "options": [
+        "4/5",
+        "9/12",
+        "12/13",
+        "9/16"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Phân số",
+      "question": "Buổi sáng An ăn 1/3 cái bánh, buổi chiều ăn thêm 1/4 cái bánh. Cả ngày An ăn bao nhiêu phần cái bánh?",
+      "hint": "Muốn cộng hai phân số khác mẫu, đưa chúng về cùng một mẫu trước, giống như đổi về cùng một đơn vị.",
+      "answer": "Quy đồng mẫu 12: 1/3 = 4/12 và 1/4 = 3/12, tổng là 7/12 cái bánh. Đáp án 2/7 là cộng tử với tử, mẫu với mẫu; 2/7 còn nhỏ hơn 1/3, tức nhỏ hơn cả phần ăn buổi sáng, nên không thể là tổng.",
+      "code_snippet": "",
+      "options": [
+        "2/12",
+        "7/12",
+        "2/7",
+        "1/7"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Phân số",
+      "question": "Bạn Minh tính 1/2 + 1/4 = 2/6. Lý do nào cho thấy ngay kết quả này sai?",
+      "hint": "Không cần tính lại: so 2/6 với từng số hạng của tổng.",
+      "answer": "2/6 bằng 1/3, nhỏ hơn 1/2, trong khi 1/2 + 1/4 phải lớn hơn 1/2 vì có thêm 1/4. Vậy 2/6 chắc chắn sai. Cách đúng: 1/2 = 2/4, nên 1/2 + 1/4 = 3/4. Câu “2/6 lớn hơn 1/2” sai ngay từ phép so sánh, vì 2/6 = 1/3.",
+      "code_snippet": "",
+      "options": [
+        "2/6 = 1/3, nhỏ hơn 1/2; thêm 1/4 thì không thể nhỏ đi",
+        "2/6 lớn hơn 1/2, nên tổng đã bị tính dư ra",
+        "Phải nhân hai mẫu với nhau trước khi cộng, nên tổng đúng là 2/8",
+        "Tổng của hai phân số bao giờ cũng phải lớn hơn 1, mà 2/6 nhỏ hơn 1"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Nhân và chia phân số",
+      "question": "Một chai có 4/5 lít nước. Bạn Hà uống hết 3/4 số nước trong chai. Hà đã uống bao nhiêu lít nước?",
+      "hint": "“3/4 của một lượng” nghĩa là nhân lượng đó với 3/4.",
+      "answer": "3/4 của 4/5 lít là 3/4 × 4/5 = 12/20 = 3/5 lít. Đáp án 1/20 lít là lấy 4/5 − 3/4, tức coi 3/4 như một lượng nước riêng; nhưng 3/4 ở đây là một phần của số nước trong chai, không phải 3/4 lít.",
+      "code_snippet": "",
+      "options": [
+        "1/20 lít",
+        "31/20 lít",
+        "7/9 lít",
+        "3/5 lít"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Nhân và chia phân số",
+      "question": "Có 3 lít nước mắm, rót đầy vào các chai loại 1/4 lít. Cách nghĩ nào đúng để biết được mấy chai?",
+      "hint": "Trong 1 lít có mấy phần 1/4 lít?",
+      "answer": "1 lít có 4 phần 1/4 lít, nên 3 lít có 3 × 4 = 12 phần, tức 12 chai. Đó chính là 3 : 1/4 = 3 × 4 = 12: chia cho một phân số là nhân với phân số đảo ngược. Lấy 3 × 1/4 là nhầm chia thành nhân; 3/4 lít là một phần tư của 3 lít, không phải số chai.",
+      "code_snippet": "",
+      "options": [
+        "Lấy 3 × 1/4 = 3/4, nên chỉ rót được 3/4 chai",
+        "Mỗi lít rót được 4 chai, nên 3 lít được 3 × 4 = 12 chai",
+        "Lấy 3 + 4 = 7, vì mỗi lít được chia ra làm 4 phần bằng nhau",
+        "Lấy 4 : 3, nên rót được hơn 1 chai một chút"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Nhân và chia phân số",
+      "question": "Câu nào dưới đây đúng về phép nhân và phép chia với phân số?",
+      "hint": "Nhân với 3/4 là lấy 3/4 của số đó. Chia cho 1/2 là hỏi trong số đó có bao nhiêu nửa.",
+      "answer": "10 × 3/4 = 30/4 = 7,5, tức ba phần tư của 10, nên nhỏ hơn 10. Với các số lớn hơn 0, nhân với số nhỏ hơn 1 làm số nhỏ đi, còn chia cho số nhỏ hơn 1 làm số lớn lên: 10 : 1/2 = 20, vì trong 10 có 20 nửa. Đáp án “10 : 1/2 bằng 5” là nhầm chia cho 1/2 với chia cho 2.",
+      "code_snippet": "",
+      "options": [
+        "10 × 3/4 lớn hơn 10, vì phép nhân làm số lớn lên",
+        "10 : 1/2 nhỏ hơn 10, vì phép chia làm số nhỏ đi",
+        "10 × 3/4 nhỏ hơn 10",
+        "10 : 1/2 bằng 5"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Số thập phân",
+      "question": "Bạn Hoa nói: “0,36 lớn hơn 0,4 vì 36 lớn hơn 4.” Cách sửa nào đúng?",
+      "hint": "Viết hai số cho có cùng số chữ số sau dấu phẩy rồi mới so sánh.",
+      "answer": "Viết 0,4 thành 0,40 thì hai số cùng có hai chữ số sau dấu phẩy: 0,40 = 40/100 và 0,36 = 36/100, nên 0,4 lớn hơn 0,36. Phần sau dấu phẩy không đọc như số nguyên: chữ số 4 trong 0,4 là 4 phần mười, còn chữ số 3 trong 0,36 chỉ là 3 phần mười.",
+      "code_snippet": "",
+      "options": [
+        "Hoa nói đúng, vì số nào có nhiều chữ số hơn thì số đó lớn hơn",
+        "Viết 0,36 = 0,360 thì thấy 0,36 vẫn lớn hơn 0,4",
+        "Viết 0,4 thành 0,40 rồi so: 40 phần trăm lớn hơn 36 phần trăm",
+        "Hai số bằng nhau, vì phần nguyên của chúng đều là 0"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Số thập phân",
+      "question": "Số thập phân 0,25 bằng phân số nào?",
+      "hint": "Chữ số thứ hai sau dấu phẩy là hàng phần trăm. Viết thành phân số có mẫu 100 rồi rút gọn.",
+      "answer": "0,25 = 25/100, chia cả tử và mẫu cho 25 được 1/4. 25/10 sai mẫu, vì 25/10 = 2,5. 2/5 là đọc 0,25 thành “2 và 5”; thật ra 2/5 = 0,4.",
+      "code_snippet": "",
+      "options": [
+        "25/10",
+        "1/25",
+        "2/5",
+        "1/4"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Số thập phân",
+      "question": "Một túi gạo nặng 1,5 kg. Túi gạo nặng bao nhiêu gam?",
+      "hint": "1 kg = 1.000 g. Phần 0,5 kg là bao nhiêu phần của 1 kg?",
+      "answer": "0,5 kg là nửa ki-lô-gam, tức 500 g, nên 1,5 kg = 1.000 g + 500 g = 1.500 g. Đáp án 1.005 g là đọc 0,5 thành “5 gam”; chữ số 5 đứng ở hàng phần mười nên là 5 phần mười ki-lô-gam.",
+      "code_snippet": "",
+      "options": [
+        "1.005 g",
+        "1.500 g",
+        "150 g",
+        "15 g"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Phần trăm",
+      "question": "Một đôi giày giá 200.000 đ được giảm 15%. Giá sau khi giảm là bao nhiêu?",
+      "hint": "Tính 15% của 200.000 đ là bao nhiêu tiền, rồi trừ số tiền đó khỏi giá gốc.",
+      "answer": "15% của 200.000 đ là 200.000 × 15/100 = 30.000 đ, nên giá còn 200.000 − 30.000 = 170.000 đ. Đáp án 185.000 đ là trừ thẳng 15.000 đ, coi 15% như 15 nghìn đồng; 30.000 đ là số tiền được giảm chứ không phải giá phải trả.",
+      "code_snippet": "",
+      "options": [
+        "185.000 đ",
+        "30.000 đ",
+        "230.000 đ",
+        "170.000 đ"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Phần trăm",
+      "question": "Một món hàng giá 200.000 đ. Tháng trước giá tăng 20%, tháng này giá lại giảm 20%. Giá bây giờ là bao nhiêu?",
+      "hint": "Mỗi lần tăng hay giảm, phần trăm được tính trên giá đang có ở lúc đó.",
+      "answer": "Tăng 20%: 200.000 + 40.000 = 240.000 đ. Giảm 20% của 240.000 đ là bớt 48.000 đ, còn 192.000 đ. Đáp án 200.000 đ là nghĩ tăng rồi giảm cùng 20% thì về như cũ; nhưng lần giảm tính trên 240.000 đ nên bớt nhiều hơn 40.000 đ.",
+      "code_snippet": "",
+      "options": [
+        "200.000 đ",
+        "160.000 đ",
+        "208.000 đ",
+        "192.000 đ"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Tỉ số và tỉ lệ",
+      "question": "Một lớp có 15 bạn nam và 10 bạn nữ. Số bạn nữ chiếm bao nhiêu phần của cả lớp?",
+      "hint": "“Phần của cả lớp” thì mẫu số là số học sinh của cả lớp.",
+      "answer": "Cả lớp có 15 + 10 = 25 bạn, nữ chiếm 10/25 = 2/5. Đáp án 2/3 là tỉ số nữ : nam = 10 : 15, tức so nữ với nam chứ không so với cả lớp. 3/5 là phần của các bạn nam.",
+      "code_snippet": "",
+      "options": [
+        "2/3",
+        "3/5",
+        "3/2",
+        "2/5"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Tỉ số và tỉ lệ",
+      "question": "Bản đồ có tỉ lệ 1 : 50.000. Hai địa điểm cách nhau 4 cm trên bản đồ. Ngoài thực tế chúng cách nhau bao xa?",
+      "hint": "1 cm trên bản đồ ứng với 50.000 cm ngoài thực tế. Tính ra xăng-ti-mét rồi đổi sang ki-lô-mét (1 km = 100.000 cm).",
+      "answer": "4 cm trên bản đồ ứng với 4 × 50.000 = 200.000 cm ngoài thực tế. Vì 1 km = 100.000 cm, nên 200.000 cm = 2 km. Các đáp án 20 km và 200 m nhân đúng nhưng đổi đơn vị sai; 125 m là lấy 50.000 chia cho 4 thay vì nhân.",
+      "code_snippet": "",
+      "options": [
+        "2 km",
+        "20 km",
+        "200 m",
+        "125 m"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Chu vi, diện tích, thể tích",
+      "question": "Một mảnh vườn hình chữ nhật dài 8 m, rộng 5 m. Muốn rào kín xung quanh vườn thì cần bao nhiêu mét hàng rào?",
+      "hint": "Hàng rào chạy dọc theo đường bao quanh vườn: cộng độ dài của cả bốn cạnh.",
+      "answer": "Hàng rào dài bằng chu vi: 8 + 5 + 8 + 5 = 26 m. Số 40 là diện tích (8 × 5 = 40 m²), tức số ô vuông 1 m × 1 m phủ kín vườn, không phải độ dài đường bao. 13 m mới là một chiều dài cộng một chiều rộng, chỉ rào được nửa vòng.",
+      "code_snippet": "",
+      "options": [
+        "26 m",
+        "40 m",
+        "13 m",
+        "40 m²"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Chu vi, diện tích, thể tích",
+      "question": "Một tam giác có đáy 10 cm và chiều cao 6 cm. Diện tích tam giác là bao nhiêu?",
+      "hint": "Hai tam giác như thế ghép lại thành một hình bình hành có cùng đáy và cùng chiều cao.",
+      "answer": "Diện tích tam giác = đáy × chiều cao : 2 = 10 × 6 : 2 = 30 cm². Đáp án 60 cm² là quên chia 2, tức đã tính diện tích của hình bình hành ghép từ hai tam giác. Diện tích đo bằng cm², nên “30 cm” sai đơn vị.",
+      "code_snippet": "",
+      "options": [
+        "60 cm²",
+        "30 cm",
+        "30 cm²",
+        "16 cm"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Chu vi, diện tích, thể tích",
+      "question": "Gạch lát nền loại nhỏ là hình vuông cạnh 20 cm. Loại lớn là hình vuông có cạnh dài gấp đôi, 40 cm. Diện tích một viên gạch lớn gấp mấy lần một viên gạch nhỏ?",
+      "hint": "Vẽ viên gạch lớn rồi thử xếp các viên gạch nhỏ vào trong nó.",
+      "answer": "Viên nhỏ có diện tích 20 × 20 = 400 cm², viên lớn 40 × 40 = 1.600 cm², gấp 4 lần. Nhìn hình: viên lớn chứa vừa 2 hàng, mỗi hàng 2 viên nhỏ. Chu vi chỉ gấp đôi, nên nhiều người trả lời nhầm “2 lần”; 8 lần là con số của thể tích khối lập phương khi cạnh gấp đôi.",
+      "code_snippet": "",
+      "options": [
+        "4 lần",
+        "2 lần",
+        "8 lần",
+        "16 lần"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Chu vi, diện tích, thể tích",
+      "question": "Một cái hộp hình hộp chữ nhật dài 5 cm, rộng 4 cm, cao 3 cm. Cần bao nhiêu khối lập phương cạnh 1 cm để xếp đầy hộp?",
+      "hint": "Đếm số khối ở lớp dưới cùng trước, rồi xem hộp có bao nhiêu lớp như thế.",
+      "answer": "Lớp dưới cùng có 5 × 4 = 20 khối; hộp cao 3 cm nên có 3 lớp: 20 × 3 = 60 khối, tức thể tích 60 cm³. 20 khối mới chỉ là một lớp. 12 là cộng 5 + 4 + 3, trong khi thể tích phải nhân ba kích thước.",
+      "code_snippet": "",
+      "options": [
+        "60 khối",
+        "12 khối",
+        "20 khối",
+        "94 khối"
+      ],
+      "correct_index": 0,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Trung bình cộng",
+      "question": "Ba bạn lần lượt có 2 viên, 5 viên và 8 viên bi. Nếu gộp hết bi lại rồi chia đều cho ba bạn thì mỗi bạn được mấy viên?",
+      "hint": "Trung bình cộng là “san đều”: gộp tất cả lại rồi chia cho số người.",
+      "answer": "Gộp lại: 2 + 5 + 8 = 15 viên, chia đều cho 3 bạn: 15 : 3 = 5 viên. Đó chính là trung bình cộng của 2; 5 và 8. Đáp án 15 viên là mới gộp mà chưa chia.",
+      "code_snippet": "",
+      "options": [
+        "15 viên",
+        "3 viên",
+        "5 viên",
+        "8 viên"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Trung bình cộng",
+      "question": "Điểm trung bình 3 bài kiểm tra đầu của Lan là 7. Bài thứ tư Lan được 9 điểm. Điểm trung bình của cả 4 bài là bao nhiêu?",
+      "hint": "Điểm trung bình 7 của 3 bài cho biết tổng điểm 3 bài đó là bao nhiêu?",
+      "answer": "Trung bình 3 bài là 7 nên tổng 3 bài là 7 × 3 = 21 điểm. Cộng bài thứ tư: 21 + 9 = 30 điểm, chia cho 4 được 7,5. Đáp án 8 là lấy trung bình của 7 và 9, coi một bài mới nặng ngang cả ba bài cũ.",
+      "code_snippet": "",
+      "options": [
+        "8",
+        "4",
+        "7,5",
+        "7"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    }
+  ]
+}

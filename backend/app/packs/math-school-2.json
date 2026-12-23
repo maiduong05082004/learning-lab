@@ -1,0 +1,309 @@
+{
+  "id": "math-school-2",
+  "title": "Toán phổ thông 2 · Hằng đẳng thức, phương trình bậc hai, Pythagore",
+  "description": "Phần 4/5 lộ trình Toán phổ thông, chặng 4 (lớp 8–9): hằng đẳng thức, căn bậc hai, hàm số bậc nhất, hệ phương trình, phương trình bậc hai, Pythagore, tam giác đồng dạng và lượng giác, xác suất cổ điển.",
+  "category": "Toán phổ thông",
+  "order": 14,
+  "questions": [
+    {
+      "topic_tag": "Hằng đẳng thức",
+      "question": "Khai triển (x + 5)².",
+      "hint": "Viết (x + 5)² = (x + 5)(x + 5) rồi nhân từng hạng tử, hoặc nghĩ tới hình vuông cạnh x + 5 chia thành bốn mảnh.",
+      "answer": "(x + 5)² = x² + 2 · x · 5 + 5² = x² + 10x + 25. Đáp án x² + 25 quên hai hình chữ nhật 5x ở giữa. Thử x = 1: (1 + 5)² = 36, còn 1 + 25 = 26.",
+      "code_snippet": "",
+      "options": [
+        "x² + 25",
+        "x² + 5x + 25",
+        "x² + 10x + 25",
+        "x² + 10x + 10"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Hằng đẳng thức",
+      "question": "Dùng hằng đẳng thức để tính nhanh 98².",
+      "hint": "Viết 98 thành hiệu của một số tròn trăm và một số nhỏ, rồi dùng (a − b)² = a² − 2ab + b².",
+      "answer": "98² = (100 − 2)² = 10.000 − 2 · 100 · 2 + 4 = 10.000 − 400 + 4 = 9.604. Đáp án 9.996 là tính 100² − 2², quên hạng tử ở giữa 2ab; 9.600 là quên cộng 2² = 4. 10.404 là (100 + 2)², sai dấu.",
+      "code_snippet": "",
+      "options": [
+        "9.604",
+        "9.996",
+        "9.600",
+        "10.404"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Hằng đẳng thức",
+      "question": "Bạn Tú viết (2x + 3)² = 4x² + 9. Thay x = 1 vào hai vế để kiểm tra. Kết luận nào đúng?",
+      "hint": "Tính riêng từng vế với x = 1, rồi nhớ hằng đẳng thức (a + b)² có mấy hạng tử.",
+      "answer": "Với x = 1: vế trái (2 + 3)² = 25, vế phải 4 + 9 = 13, nên Tú sai. Đúng là (2x + 3)² = 4x² + 2 · 2x · 3 + 9 = 4x² + 12x + 9; thử lại với x = 1 được 4 + 12 + 9 = 25. Đáp án “thiếu 6x” quên số 2 trong 2ab.",
+      "code_snippet": "",
+      "options": [
+        "Vế trái 25, vế phải 13; Tú thiếu hạng tử 6x",
+        "Vế trái 25, vế phải 13; Tú thiếu hạng tử 12x",
+        "Hai vế cùng bằng 13; Tú viết đúng",
+        "Vế trái 13, vế phải 25; Tú thừa hạng tử 12x"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Căn bậc hai",
+      "question": "Giá trị của √((−6)²) là bao nhiêu?",
+      "hint": "Làm từng bước: tính trong dấu căn trước, rồi nhớ định nghĩa của √.",
+      "answer": "(−6)² = 36 và √36 = 6, vì √ là số không âm có bình phương bằng 36. Tổng quát √(a²) = |a|, không phải a. Đáp án −6 coi căn và bình phương “triệt tiêu nhau”, điều chỉ đúng khi a ≥ 0; ±6 là hai nghiệm của x² = 36, khác với √36.",
+      "code_snippet": "",
+      "options": [
+        "−6",
+        "±6",
+        "36",
+        "6"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Căn bậc hai",
+      "question": "Với mọi số a ≥ 0 và b ≥ 0, đẳng thức nào luôn đúng?",
+      "hint": "Thử từng đẳng thức với vài cặp số dễ tính, chẳng hạn a = 9 và b = 16.",
+      "answer": "√(a · b) = √a · √b đúng với mọi a, b ≥ 0, ví dụ √(9 · 16) = √144 = 12 = 3 · 4. Căn không tách được qua dấu cộng: √(9 + 16) = 5, còn √9 + √16 = 7. Tương tự √(a² + b²) = a + b sai (a = b = 1 cho √2 và 2), và √(4a) = 2√a chứ không phải 4√a.",
+      "code_snippet": "",
+      "options": [
+        "√(a · b) = √a · √b",
+        "√(a + b) = √a + √b",
+        "√(a² + b²) = a + b",
+        "√(4a) = 4√a"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Hàm số bậc nhất",
+      "question": "Một gói cước điện thoại: phí cố định 50.000 đ mỗi tháng, cộng thêm 1.000 đ cho mỗi phút gọi. Gọi x phút trong tháng thì phải trả y đồng. Công thức nào đúng?",
+      "hint": "Phần nào thay đổi theo số phút gọi, phần nào vẫn phải trả dù không gọi phút nào?",
+      "answer": "Mỗi phút thêm 1.000 đ nên phần thay đổi là 1.000x; phí cố định 50.000 đ phải trả cả khi x = 0. Vậy y = 1.000x + 50.000: hệ số góc là 1.000, còn 50.000 là giá trị của y khi x = 0. Công thức y = 50.000x + 1.000 đổi vai hai số, khiến mỗi phút gọi tốn 50.000 đ.",
+      "code_snippet": "",
+      "options": [
+        "y = 50.000x + 1.000",
+        "y = 51.000x",
+        "y = 1.000x + 50.000",
+        "y = 50.000 − 1.000x"
+      ],
+      "correct_index": 2,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Hàm số bậc nhất",
+      "question": "Cho đường thẳng y = −2x + 3. Câu nào đúng?",
+      "hint": "Hệ số a cho biết y thay đổi bao nhiêu khi x tăng 1. Trên trục tung thì x bằng bao nhiêu?",
+      "answer": "Hệ số góc a = −2: x tăng 1 thì y thay đổi −2, tức giảm 2. Trên trục tung x = 0 nên y = 3: đồ thị cắt trục tung tại (0; 3). Điểm (3; 0) nằm trên trục hoành, và cũng không thuộc đường thẳng này (với x = 3 thì y = −3).",
+      "code_snippet": "",
+      "options": [
+        "x tăng 1 thì y tăng 2; đồ thị cắt trục tung tại (0; 3)",
+        "x tăng 1 thì y giảm 2; đồ thị cắt trục tung tại (3; 0)",
+        "x tăng 1 thì y giảm 3; đồ thị cắt trục tung tại (0; −2)",
+        "x tăng 1 thì y giảm 2; đồ thị cắt trục tung tại (0; 3)"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Hệ phương trình bậc nhất",
+      "question": "Hệ phương trình ở dưới có bao nhiêu nghiệm?",
+      "hint": "Nhân phương trình thứ nhất với 2 rồi so với phương trình thứ hai.",
+      "answer": "Nhân phương trình đầu với 2 được 2x + 4y = 8, trong khi phương trình thứ hai đòi 2x + 4y = 10. Không cặp (x; y) nào thỏa mãn cùng lúc, nên hệ vô nghiệm: hai đường thẳng cùng hệ số góc nhưng không trùng nhau, tức song song. Hệ chỉ vô số nghiệm khi vế phải cũng tỉ lệ, chẳng hạn 2x + 4y = 8.",
+      "code_snippet": "x + 2y  = 4\n2x + 4y = 10",
+      "options": [
+        "Vô số nghiệm, vì hai phương trình tỉ lệ với nhau",
+        "Vô nghiệm, vì hai đường thẳng song song",
+        "Đúng một nghiệm, vì các hệ số khác nhau",
+        "Hai nghiệm, vì hệ có hai phương trình"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Hệ phương trình bậc nhất",
+      "question": "Vé xem phim: người lớn 50.000 đ, trẻ em 30.000 đ. Một nhóm 9 người trả tất cả 370.000 đ. Nhóm có bao nhiêu người lớn?",
+      "hint": "Gọi số người lớn là x, số trẻ em là y. Viết một phương trình về số người và một phương trình về số tiền.",
+      "answer": "Hệ: x + y = 9 và 50.000x + 30.000y = 370.000, tức 5x + 3y = 37. Thay y = 9 − x: 5x + 27 − 3x = 37, nên 2x = 10, x = 5 và y = 4. Thử lại: 5 · 50.000 + 4 · 30.000 = 370.000 đ. Đáp án 4 là số trẻ em, lỗi hay gặp khi đặt ẩn xong lại quên ẩn nào là của ai.",
+      "code_snippet": "",
+      "options": [
+        "5 người lớn",
+        "4 người lớn",
+        "6 người lớn",
+        "7 người lớn"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Phương trình bậc hai",
+      "question": "Phương trình 2x² − 4x + 5 = 0 có bao nhiêu nghiệm thực?",
+      "hint": "Tính Δ = b² − 4ac, cẩn thận với dấu của b và của tích 4ac.",
+      "answer": "Δ = (−4)² − 4 · 2 · 5 = 16 − 40 = −24 < 0, nên phương trình không có nghiệm thực. Đáp án Δ = 56 là cộng 16 + 40 do sai dấu của 4ac. Nhận xét về dấu chỉ đúng theo chiều ngược lại: a · c < 0 thì có hai nghiệm trái dấu.",
+      "code_snippet": "",
+      "options": [
+        "Hai nghiệm, vì Δ = 56 > 0",
+        "Một nghiệm kép, vì Δ = 0",
+        "Vô nghiệm, vì Δ = −24 < 0",
+        "Hai nghiệm trái dấu, vì a · c > 0"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Phương trình bậc hai",
+      "question": "Giải phương trình x² − 7x + 12 = 0.",
+      "hint": "Tìm hai số có tổng bằng 7 và tích bằng 12 (định lý Viète), hoặc dùng Δ.",
+      "answer": "Δ = 49 − 48 = 1, x = (7 ± 1)/2, tức x = 4 hoặc x = 3. Kiểm tra bằng Viète: 3 + 4 = 7 = −b/a và 3 · 4 = 12 = c/a. Cặp 2 và 6 có tích 12 nhưng tổng là 8; cặp −3 và −4 sai dấu (tổng là −7).",
+      "code_snippet": "",
+      "options": [
+        "x = −3 hoặc x = −4",
+        "x = 3 hoặc x = 4",
+        "x = 2 hoặc x = 6",
+        "x = 1 hoặc x = 12"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Phương trình bậc hai",
+      "question": "Bạn Bình giải x² = 5x bằng cách chia hai vế cho x, được x = 5. Nhận xét nào đúng?",
+      "hint": "Chỉ được chia cho một số khác 0. Bình đã chắc x khác 0 chưa? Thử chuyển hết về một vế rồi đặt nhân tử chung.",
+      "answer": "Chỉ chia được cho x khi x ≠ 0, nên bước chia đã bỏ mất trường hợp x = 0. Giải đúng: x² − 5x = 0, x(x − 5) = 0, nên x = 0 hoặc x = 5; thử lại cả hai đều đúng (0 = 0 và 25 = 25). x = −5 không phải nghiệm: (−5)² = 25 nhưng 5 · (−5) = −25.",
+      "code_snippet": "",
+      "options": [
+        "Đúng: x = 5 là nghiệm duy nhất của phương trình",
+        "Sai: phải lấy căn hai vế, được x = √5",
+        "Sai: nghiệm đúng là x = 5 và x = −5",
+        "Sai: chia cho x làm mất nghiệm x = 0"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Phương trình bậc hai",
+      "question": "Phương trình x² − 6x + 4 = 0 có hai nghiệm x₁ và x₂. Không giải phương trình, hãy tính x₁² + x₂².",
+      "hint": "Viết x₁² + x₂² qua tổng x₁ + x₂ và tích x₁x₂, rồi dùng định lý Viète.",
+      "answer": "Δ = 36 − 16 = 20 > 0 nên có hai nghiệm, và theo Viète x₁ + x₂ = 6, x₁x₂ = 4. Ta có x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂ = 36 − 8 = 28. Đáp án 36 coi (x₁ + x₂)² bằng luôn x₁² + x₂², quên hạng tử 2x₁x₂; 44 là cộng 2x₁x₂ thay vì trừ.",
+      "code_snippet": "",
+      "options": [
+        "28",
+        "36",
+        "44",
+        "32"
+      ],
+      "correct_index": 0,
+      "difficulty": "advanced"
+    },
+    {
+      "topic_tag": "Định lý Pythagore",
+      "question": "Một cái thang dài 2,5 m dựa vào bức tường thẳng đứng, chân thang đặt trên nền phẳng, cách chân tường 0,7 m. Đầu thang chạm tường ở độ cao bao nhiêu?",
+      "hint": "Thang, tường và nền nhà tạo thành một tam giác vuông. Cái thang là cạnh nào của tam giác đó?",
+      "answer": "Thang là cạnh huyền, nên độ cao h thỏa h² + 0,7² = 2,5², tức h² = 6,25 − 0,49 = 5,76 và h = 2,4 m. Đáp án 1,8 m là lấy 2,5 − 0,7, nhưng Pythagore nói về bình phương các cạnh, không trừ thẳng độ dài. 5,76 là h², quên lấy căn.",
+      "code_snippet": "",
+      "options": [
+        "1,8 m",
+        "3,2 m",
+        "2,4 m",
+        "5,76 m"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Định lý Pythagore",
+      "question": "Trên mặt phẳng tọa độ, khoảng cách giữa hai điểm A(1; 1) và B(7; 9) là bao nhiêu?",
+      "hint": "Vẽ tam giác vuông có cạnh huyền AB và hai cạnh góc vuông song song với hai trục tọa độ.",
+      "answer": "Hai cạnh góc vuông dài 7 − 1 = 6 và 9 − 1 = 8, nên AB = √(6² + 8²) = √100 = 10. Đáp án 14 là cộng thẳng 6 + 8; 100 là AB², quên lấy căn.",
+      "code_snippet": "",
+      "options": [
+        "14",
+        "10",
+        "100",
+        "48"
+      ],
+      "correct_index": 1,
+      "difficulty": "beginner"
+    },
+    {
+      "topic_tag": "Lượng giác trong tam giác vuông",
+      "question": "Tam giác ABC vuông tại A có AB = 3, AC = 4, BC = 5. Giá trị của sin B là bao nhiêu?",
+      "hint": "sin của một góc nhọn = cạnh đối / cạnh huyền. Cạnh nào nằm đối diện với góc B?",
+      "answer": "Cạnh đối diện góc B là AC = 4, cạnh huyền là BC = 5, nên sin B = 4/5. Đáp án 3/5 là cos B (cạnh kề AB chia cạnh huyền); 4/3 là tan B (cạnh đối chia cạnh kề).",
+      "code_snippet": "",
+      "options": [
+        "3/5",
+        "4/3",
+        "3/4",
+        "4/5"
+      ],
+      "correct_index": 3,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Lượng giác trong tam giác vuông",
+      "question": "Đứng cách chân một tòa nhà 30 m, nhìn lên nóc theo góc 40° so với phương nằm ngang (bỏ qua chiều cao của mắt). Tòa nhà cao khoảng bao nhiêu? Cho sin 40° ≈ 0,64; cos 40° ≈ 0,77; tan 40° ≈ 0,84.",
+      "hint": "Chiều cao tòa nhà là cạnh đối của góc 40°, khoảng cách 30 m là cạnh kề. Tỉ số nào nối cạnh đối với cạnh kề?",
+      "answer": "tan 40° = chiều cao / 30, nên chiều cao ≈ 30 × 0,84 = 25,2 m. Đáp án 19,2 m dùng sin, nhưng sin cần cạnh huyền (đường nhìn từ mắt tới nóc), mà 30 m là cạnh kề. 35,7 m là lấy 30 chia cho 0,84, đảo ngược tỉ số.",
+      "code_snippet": "",
+      "options": [
+        "25,2 m",
+        "19,2 m",
+        "23,1 m",
+        "35,7 m"
+      ],
+      "correct_index": 0,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Tam giác đồng dạng",
+      "question": "Cùng một lúc, một cây cột cao 2 m có bóng dài 3 m trên mặt đất phẳng, còn bóng của một cái cây dài 12 m. Cây cao bao nhiêu mét?",
+      "hint": "Tia nắng song song nên tam giác (cột, bóng cột) và tam giác (cây, bóng cây) đồng dạng: tỉ số chiều cao / bóng như nhau.",
+      "answer": "Hai tam giác đồng dạng nên chiều cao / bóng bằng nhau: 2/3 = h/12, suy ra h = 12 × 2/3 = 8 m. Đáp án 18 m dùng tỉ số đảo ngược (bóng / chiều cao), khiến cây cao hơn bóng của nó, trong khi cây cột thì thấp hơn bóng. 11 m là trừ đi chênh lệch 1 m thay vì giữ tỉ số.",
+      "code_snippet": "",
+      "options": [
+        "18 m",
+        "8 m",
+        "11 m",
+        "24 m"
+      ],
+      "correct_index": 1,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Xác suất cổ điển",
+      "question": "Tung cùng lúc hai con xúc xắc cân đối. Xác suất để tổng số chấm bằng 9 là bao nhiêu?",
+      "hint": "Đếm trên 36 cặp (xúc xắc thứ nhất; xúc xắc thứ hai) đồng khả năng, trong đó (3; 6) và (6; 3) là hai kết quả khác nhau.",
+      "answer": "Có 6 × 6 = 36 kết quả đồng khả năng. Tổng bằng 9 có 4 kết quả: (3; 6), (4; 5), (5; 4), (6; 3), nên xác suất là 4/36 = 1/9. Đáp án 1/11 coi 11 giá trị tổng (từ 2 tới 12) có khả năng như nhau, nhưng tổng 9 có nhiều cách ra hơn tổng 2. 1/18 là quên đếm cả hai thứ tự, như (3; 6) và (6; 3).",
+      "code_snippet": "",
+      "options": [
+        "1/11",
+        "1/18",
+        "1/9",
+        "1/6"
+      ],
+      "correct_index": 2,
+      "difficulty": "intermediate"
+    },
+    {
+      "topic_tag": "Xác suất cổ điển",
+      "question": "Một hộp có 3 viên bi đỏ, 5 viên bi xanh và 2 viên bi vàng, giống nhau trừ màu. Lấy ngẫu nhiên một viên. Xác suất lấy được viên không phải màu xanh là bao nhiêu?",
+      "hint": "Kết quả đồng khả năng là từng viên bi, không phải từng màu.",
+      "answer": "Có 10 viên, viên nào cũng có khả năng được lấy như nhau. Viên không xanh gồm 3 đỏ + 2 vàng = 5 viên, nên xác suất là 5/10 = 1/2. Đáp án 2/3 đếm theo màu (2 trong 3 màu không phải xanh), nhưng ba màu không đồng khả năng vì số viên mỗi màu khác nhau.",
+      "code_snippet": "",
+      "options": [
+        "2/3",
+        "1/5",
+        "3/10",
+        "1/2"
+      ],
+      "correct_index": 3,
+      "difficulty": "beginner"
+    }
+  ]
+}
