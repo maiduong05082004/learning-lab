@@ -66,3 +66,15 @@ Chủ dự án đã duyệt cập nhật nhánh riêng `feature/vinuni-ai-sprint
 - Telegram: bridge báo thiếu TELEGRAM_BOT_TOKEN trong .env; không thể gửi thông báo nhóm từ môi trường này.
 
 Cách áp dụng sau khi nhánh được triển khai: Profile → Thư viện câu hỏi → VinUni AI Thực chiến → **Thêm 160 câu còn thiếu** (nếu đã cài 40) hoặc **Thêm 200 câu** → Học ngay. 26/12 ôn lỗi nhẹ, kiểm tra giờ thi và giấy tờ. Học hết 200 câu và đạt 32/40 là mốc luyện tự đặt, không bảo đảm đủ điều kiện hoặc đỗ.
+
+## Deploy production — 23/12/2026 (Claude)
+Bản main `6bedd46` (P16 + VinUni sau review), theo `deploy/cpanel/README.md` mục "Cập nhật bản mới". Đăng nhập bằng API token cPanel do anh Dương tạo; không dùng mật khẩu.
+
+- Bước 0, sao lưu: cron tạm chạy đúng lệnh sao lưu hằng ngày, `cron.log` có dòng `backup: …/backups/learning_lab-20261223-121702.db.gz`; đã gỡ cron tạm, còn lại đúng 2 cron cũ.
+- API: upload zip (`passenger_wsgi.py`, `requirements.txt`, `app/`), Extract, xoá zip. Trên server có 24 gói `.json`; `vinuni-ai-sprint.json` và `routers/study.py` khớp sha256 với bản build. `requirements.txt` không đổi từ lần deploy đầu nên không chạy pip.
+- Restart bằng `tmp/restart.txt`; `/api/health` trả `ok`; `stderr.log` giữ nguyên 598 byte (không có lỗi mới).
+- Web: `npx vite build --base=/learn/`, upload vào `public_html/learn/`, Extract, xoá zip; `/learn/` trả bản mới (`assets/index-BL_yJah2.js`).
+- `node deploy/cpanel/smoke.mjs https://nhomkinhphuonghong.com`: 7/7 PASS (health, khách mới, 24 gói, đáp án khởi đầu, web `/learn/`, xoá khách tạm).
+- Kiểm riêng VinUni trên production (khách tạm, đã xoá): cài gói thêm 200 câu; hàng đợi theo ngày 22/12, 23/12, 24/12 trả 50 câu (trần `limit` của API), 25/12 trả 40 câu, mỗi ngày chỉ chứa câu của ngày đó.
+- Chưa kiểm: làm đề thử 90 phút trên trình duyệt hoặc máy thật.
+
